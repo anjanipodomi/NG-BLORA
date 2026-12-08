@@ -61,7 +61,7 @@
         if ($paket) {
             return data_get($paket, 'nama_paket')
                 ?? data_get($paket, 'nama_paket_bundling')
-                ?? 'Paket Bundling';
+                ?? 'Paket Outing';
         }
 
         return data_get($detail, 'nama_produk') ?? data_get($detail, 'nama') ?? 'Produk';
@@ -69,671 +69,486 @@
 
     $jenisItem = function ($detail) {
         if (data_get($detail, 'menu')) return 'Menu';
-        if (data_get($detail, 'tiketWahana')) return 'Wahana';
+        if (data_get($detail, 'tiketWahana')) {
+            return data_get($detail, 'tiketWahana.kategori') === 'HTM'
+                ? 'Tiket Masuk (HTM)'
+                : 'Tiket Wahana';
+        }
         if (data_get($detail, 'olehOleh')) return 'Oleh-Oleh';
-        if (data_get($detail, 'paketBundling')) return 'Paket Bundling';
+        if (data_get($detail, 'paketBundling')) return 'Paket Outing';
         return 'Produk';
     };
 
-    if ($isQris) {
-        $pesanWa = "Halo Admin Noyo Gimbal 👋
+    $pesanWa = "Halo Admin Noyo Gimbal 👋\n\n";
 
-";
-        $pesanWa .= "*PERTANYAAN STATUS PEMBAYARAN QRIS*
-";
-        $pesanWa .= "────────────────────
-
-";
-        $pesanWa .= "Nama pelanggan : {$namaPelanggan}
-";
-        $pesanWa .= "No. WhatsApp   : {$noWa}
-";
-        $pesanWa .= "Kode pesanan   : {$kodePesanan}
-";
-        $pesanWa .= "Total pesanan  : {$formatRupiah($totalHarga)}
-";
-        $pesanWa .= "Status sistem  : {$statusPesanan}
-
-";
-        $pesanWa .= $isPaid
-            ? "Pembayaran QRIS saya sudah terkonfirmasi. Mohon informasi proses selanjutnya.
-
-"
-            : "Saya ingin meminta bantuan untuk mengecek status pembayaran QRIS pesanan ini.
-
-";
-        $pesanWa .= "Terima kasih. 🙏";
+    if ($isQris && $isPaid) {
+        $pesanWa .= "*KONFIRMASI PESANAN ONLINE*\n";
+    } elseif ($isQris) {
+        $pesanWa .= "*PENGECEKAN PEMBAYARAN QRIS*\n";
     } else {
-        $pesanWa = "Halo Admin Noyo Gimbal 👋
-
-";
-        $pesanWa .= "*KONFIRMASI PESANAN CASH*
-";
-        $pesanWa .= "────────────────────
-
-";
-        $pesanWa .= "Nama pelanggan : {$namaPelanggan}
-";
-        $pesanWa .= "No. WhatsApp   : {$noWa}
-";
-        $pesanWa .= "Kode pesanan   : {$kodePesanan}
-";
-        $pesanWa .= "Pembayaran     : Cash
-";
-        $pesanWa .= "Status         : {$statusPesanan}
-";
-        $pesanWa .= "Total pesanan  : {$formatRupiah($totalHarga)}
-
-";
-        $pesanWa .= "Saya akan melakukan pembayaran Cash di Noyo Gimbal. Mohon bantu konfirmasi pesanan saya.
-
-";
-        $pesanWa .= "Terima kasih. 🙏";
+        $pesanWa .= "*KONFIRMASI PESANAN CASH*\n";
     }
+
+    $pesanWa .= "────────────────────\n\n";
+
+    $pesanWa .= "*Informasi Pelanggan*\n";
+    $pesanWa .= "Nama: {$namaPelanggan}\n";
+    $pesanWa .= "No. WhatsApp: {$noWa}\n\n";
+
+    $pesanWa .= "Kode Pesanan: {$kodePesanan}\n\n";
+    $pesanWa .= "*Detail Pesanan*\n";
+
+    foreach ($detailPesanan as $index => $detail) {
+        $nama = $namaItem($detail);
+        $qty = (int) ($detail->qty ?? 1);
+        $subtotal = $formatRupiah($detail->subtotal ?? 0);
+
+        $pesanWa .= ($index + 1) . ". {$nama}\n";
+        $pesanWa .= "   Jumlah: {$qty}\n";
+        $pesanWa .= "   Subtotal: {$subtotal}\n";
+
+        if ($detail->id_tiket_wahana && $detail->tanggal_kunjungan) {
+            $tanggal = \Carbon\Carbon::parse(
+                $detail->tanggal_kunjungan
+            )->format('d/m/Y');
+
+            $pesanWa .= "   Tanggal kunjungan: {$tanggal}\n";
+        }
+
+        $pesanWa .= "\n";
+    }
+
+    $pesanWa .= "────────────────────\n";
+    $pesanWa .= "*Total: {$formatRupiah($totalHarga)}*\n";
+    $pesanWa .= "Metode pembayaran: {$metodePembayaran}\n";
+
+    $statusWa = $isPaymentFailed
+        ? $statusPesanan
+        : ($isPaid ? 'Pembayaran Berhasil' : 'Menunggu Pembayaran');
+
+    $pesanWa .= "Status: {$statusWa}\n\n";
+
+    if ($isQris && $isPaid) {
+        $pesanWa .= "Saya sudah melakukan pembayaran dan ingin mengonfirmasi pesanan saya kepada Admin Noyo Gimbal.\n\n";
+    } elseif ($isQris) {
+        $pesanWa .= "Mohon bantuan untuk memeriksa status pembayaran pesanan saya.\n\n";
+    } else {
+        $pesanWa .= "Saya ingin mengonfirmasi pesanan dengan pembayaran tunai.\n\n";
+    }
+
+    $pesanWa .= "Terima kasih. 🙏";
 
     $nomorWhatsAppNoyo = preg_replace('/\D+/', '', $nomorWhatsAppNoyo);
     $whatsappUrl = 'https://wa.me/' . $nomorWhatsAppNoyo
         . '?text=' . rawurlencode($pesanWa);
 
     if ($isQris && $isPaid) {
-        $pageTitle = 'Pembayaran Terkonfirmasi';
-        $pageDescription = 'Pembayaran QRIS kamu sudah terkonfirmasi. Simpan kode pesanan ini untuk keperluan pengambilan atau pengecekan pesanan.';
+
+        $pageTitle = 'Pembayaran Berhasil';
+
+        $pageDescription = 'Terima kasih telah melakukan pemesanan di Noyo Gimbal. Silakan konfirmasi pesanan melalui WhatsApp Admin untuk informasi kunjungan selanjutnya.';
+
     } elseif ($isQris && $isPaymentFailed) {
+
         $pageTitle = 'Status Pembayaran Perlu Diperiksa';
+
         $pageDescription = 'Pesanan tercatat, tetapi status pembayaran QRIS belum berhasil. Hubungi admin untuk memeriksa transaksi sebelum mencoba membayar kembali.';
+
     } elseif ($isQris) {
+
         $pageTitle = 'Pesanan Berhasil Dibuat';
-        $pageDescription = 'Pesanan kamu sudah dibuat. Status pembayaran QRIS masih menunggu konfirmasi dari Midtrans. Simpan kode pesanan ini dan periksa status sebelum melakukan pembayaran ulang.';
+
+        $pageDescription = 'Pesanan kamu sudah dibuat. Status pembayaran QRIS masih menunggu konfirmasi dari Midtrans. Jangan melakukan pembayaran ulang sebelum status transaksi dipastikan.';
+
     } elseif ($isPaymentFailed) {
+
         $pageTitle = 'Pesanan Tidak Aktif';
-        $pageDescription = 'Pesanan ini berstatus dibatalkan atau pembayaran gagal. Hubungi admin apabila kamu membutuhkan bantuan untuk memeriksa pesanan.';
+
+        $pageDescription = 'Pesanan ini berstatus dibatalkan atau pembayaran gagal. Hubungi admin apabila membutuhkan bantuan.';
+
     } else {
+
         $pageTitle = 'Pesanan Berhasil Dibuat';
-        $pageDescription = 'Pesanan kamu sudah berhasil dibuat. Simpan kode pesanan ini dan sampaikan kepada kasir saat melakukan pembayaran Cash di Noyo Gimbal.';
+
+        $pageDescription = 'Pesanan kamu sudah berhasil dibuat. Silakan datang ke Noyo Gimbal dan lakukan pembayaran tunai kepada kasir. Sampaikan nama pelanggan atau nomor WhatsApp yang digunakan saat pemesanan.';
+
     }
 @endphp
 
 <style>
-    .order-success-page {
-        width: 100%;
-        min-width: 0;
-        min-height: calc(100vh - 80px);
-        overflow-x: clip;
-        background:
-            radial-gradient(circle at 50% 0%, rgba(226, 201, 151, .08), transparent 34%),
-            #0a0a0a;
-        color: #f8f4ed;
-        padding: 70px 20px 90px;
-    }
-
-    .order-success-container {
-        width: min(900px, 100%);
-        min-width: 0;
-        margin: 0 auto;
-    }
-
-    .success-card {
-        min-width: 0;
-        background: #121212;
-        border: 1px solid rgba(226, 201, 151, .20);
-        border-radius: 24px;
-        overflow: hidden;
-        box-shadow: 0 24px 70px rgba(0,0,0,.35);
-    }
-
-    .success-top {
-        text-align: center;
-        padding: 55px 30px 38px;
-        border-bottom: 1px solid rgba(226, 201, 151, .12);
-    }
-
-    .success-icon {
-        width: 68px;
-        height: 68px;
-        margin: 0 auto 22px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid rgba(226, 201, 151, .45);
-        background: rgba(226, 201, 151, .08);
-        color: #e2c997;
-    }
-
-    .success-icon svg {
-        width: 31px;
-        height: 31px;
-    }
-
-    .success-eyebrow {
-        margin: 0 0 10px;
-        color: #e2c997;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: .22em;
-        text-transform: uppercase;
-    }
-
-    .success-title {
-        margin: 0;
-        font-family: "Playfair Display", Georgia, serif;
-        font-size: clamp(34px, 5vw, 52px);
-        line-height: 1.05;
-        font-weight: 500;
-        color: #f8f4ed;
-    }
-
-    .success-description {
-        max-width: 590px;
-        margin: 18px auto 0;
-        color: #a89988;
-        font-size: 14px;
-        line-height: 1.8;
-    }
-
-    .order-code-box {
-        margin: 28px auto 0;
-        width: min(430px, 100%);
-        padding: 18px 20px;
-        border: 1px solid rgba(226, 201, 151, .22);
-        border-radius: 14px;
-        background: #151515;
-    }
-
-    .order-code-label {
-        display: block;
-        margin-bottom: 7px;
-        color: #7a6f62;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: .16em;
-        text-transform: uppercase;
-    }
-
-    .order-code {
-        color: #e2c997;
-        overflow-wrap: anywhere;
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: .08em;
-    }
-
-    .success-body {
-        padding: 35px;
-    }
-
-    .section-title {
-        margin: 0 0 18px;
-        color: #f8f4ed;
-        font-family: "Playfair Display", Georgia, serif;
-        font-size: 25px;
-        font-weight: 500;
-    }
-
-    .info-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        margin-bottom: 32px;
-    }
-
-    .info-item {
-        padding: 17px 18px;
-        border: 1px solid rgba(226, 201, 151, .12);
-        border-radius: 13px;
-        background: #151515;
-    }
-
-    .info-label {
-        display: block;
-        margin-bottom: 6px;
-        color: #7a6f62;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: .12em;
-        text-transform: uppercase;
-    }
-
-    .info-value {
-        min-width: 0;
-        color: #e8e0d4;
-        font-size: 14px;
-        font-weight: 600;
-        word-break: break-word;
-    }
-
-    .status-value {
-        color: #e2c997;
-        overflow-wrap: anywhere;
-    }
-
-    .order-success-page a:focus-visible {
-        outline: 3px solid rgba(226, 201, 151, .55);
-        outline-offset: 3px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .order-success-page *,
-        .order-success-page *::before,
-        .order-success-page *::after {
-            animation-duration: .01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: .01ms !important;
-            scroll-behavior: auto !important;
-        }
-    }
-
-    .items-wrapper {
-        border: 1px solid rgba(226, 201, 151, .12);
-        border-radius: 15px;
-        overflow: hidden;
-        background: #151515;
-    }
-
-    .item-row {
-        display: grid;
-        min-width: 0;
-        grid-template-columns: minmax(0, 1fr) auto auto;
-        gap: 20px;
-        align-items: center;
-        padding: 17px 19px;
-        border-bottom: 1px solid rgba(226, 201, 151, .08);
-    }
-
-    .item-row:last-child {
-        border-bottom: 0;
-    }
-
-    .item-name {
-        min-width: 0;
-        color: #f8f4ed;
-        overflow-wrap: anywhere;
-        font-size: 14px;
-        font-weight: 600;
-    }
-
-    .item-type {
-        margin-top: 4px;
-        color: #7a6f62;
-        font-size: 11px;
-    }
-
-    .item-qty {
-        color: #a89988;
-        font-size: 13px;
-        white-space: nowrap;
-    }
-
-    .item-subtotal {
-        color: #e2c997;
-        overflow-wrap: anywhere;
-        font-size: 13px;
-        font-weight: 700;
-        white-space: nowrap;
-        text-align: right;
-    }
-
-    .total-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 20px;
-        margin-top: 15px;
-        padding: 20px;
-        border: 1px solid rgba(226, 201, 151, .20);
-        border-radius: 14px;
-        background: rgba(226, 201, 151, .045);
-    }
-
-    .total-label {
-        color: #a89988;
-        font-size: 13px;
-    }
-
-    .total-value {
-        max-width: 65%;
-        color: #e2c997;
-        overflow-wrap: anywhere;
-        text-align: right;
-        font-size: 21px;
-        font-weight: 700;
-    }
-
-    .order-notice {
-        margin-top: 25px;
-        padding: 19px 20px;
-        border-left: 2px solid #e2c997;
-        border-radius: 0 12px 12px 0;
-        background: rgba(226, 201, 151, .05);
-    }
-
-    .order-notice.is-success {
-        border-left-color: #86c99b;
-        background: rgba(134, 201, 155, .06);
-    }
-
-    .order-notice.is-warning {
-        border-left-color: #d98276;
-        background: rgba(217, 130, 118, .055);
-    }
-
-    .order-notice-title {
-        margin-bottom: 6px;
-        color: #e2c997;
-        font-size: 13px;
-        font-weight: 700;
-    }
-
-    .order-notice.is-success .order-notice-title {
-        color: #9dd9ad;
-    }
-
-    .order-notice.is-warning .order-notice-title {
-        color: #dfa69e;
-    }
-
-    .order-notice-text {
-        color: #a89988;
-        font-size: 13px;
-        line-height: 1.7;
-    }
-
-    .cash-notice {
-        margin-top: 25px;
-        padding: 19px 20px;
-        border-left: 2px solid #e2c997;
-        border-radius: 0 12px 12px 0;
-        background: rgba(226, 201, 151, .05);
-    }
-
-    .cash-notice-title {
-        margin-bottom: 6px;
-        color: #e2c997;
-        font-size: 13px;
-        font-weight: 700;
-    }
-
-    .cash-notice-text {
-        color: #a89988;
-        font-size: 13px;
-        line-height: 1.7;
-    }
-
-    .actions {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 12px;
-        margin-top: 30px;
-    }
-
-    .action-btn {
-        min-width: 0;
-        min-height: 50px;
-        overflow-wrap: anywhere;
-        border-radius: 11px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0 20px;
-        text-decoration: none;
-        font-size: 13px;
-        font-weight: 700;
-        transition: .2s ease;
-    }
-
-    .action-primary {
-        color: #0a0a0a;
-        background: #e2c997;
-    }
-
-    .action-primary:hover {
-        background: #d4b384;
-        transform: translateY(-1px);
-    }
-
-    .action-secondary {
-        color: #e2c997;
-        border: 1px solid rgba(226, 201, 151, .28);
-        background: transparent;
-    }
-
-    .action-secondary:hover {
-        background: rgba(226, 201, 151, .06);
-        border-color: rgba(226, 201, 151, .48);
-    }
-
-    .wa-icon {
-        width: 17px;
-        height: 17px;
-        margin-right: 8px;
-    }
-
-    .wa-auto-notice {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        margin-top: 24px;
-        padding: 12px 15px;
-        border: 1px solid rgba(226, 201, 151, .12);
-        border-radius: 10px;
-        background: rgba(226, 201, 151, .035);
-        color: #a89988;
-        font-size: 12px;
-        line-height: 1.5;
-        text-align: center;
-    }
-
-    .wa-auto-dot {
-        width: 7px;
-        height: 7px;
-        flex: 0 0 7px;
-        border-radius: 50%;
-        background: #e2c997;
-        box-shadow: 0 0 0 4px rgba(226, 201, 151, .08);
-        animation: waPulse 1.2s ease-in-out infinite;
-    }
-
-    @keyframes waPulse {
-        0%, 100% {
-            opacity: .45;
-            transform: scale(.9);
-        }
-        50% {
-            opacity: 1;
-            transform: scale(1);
-        }
-    }
-
-    @media (max-width: 640px) {
-        .order-success-page {
-            padding: 40px 14px 60px;
+.htm-success .success-container {
+            width: 92%;
+            max-width: 880px;
+            margin: 32px auto;
         }
 
-        .success-top {
-            padding: 40px 20px 30px;
+        .htm-success .success-heading {
+            text-align: center;
+            margin-bottom: 20px;
         }
 
-        .success-body {
-            padding: 25px 18px 28px;
+        .htm-success .success-icon {
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 22px;
+            display: grid;
+            place-items: center;
+            background: rgba(155,201,167,.08);
+            border: 1px solid rgba(155,201,167,.25);
+            border-radius: 50%;
+            color: var(--green);
+            font-size: 25px;
+            box-shadow: 0 0 35px rgba(155,201,167,.06);
         }
 
-        .info-grid {
-            grid-template-columns: 1fr;
+        .htm-success .success-heading h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: clamp(28px, 5vw, 40px);
+            line-height: 1.3;
+            margin: 0 0 14px;
         }
 
-        .item-row {
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: 7px 12px;
-            align-items: start;
+        .htm-success .success-heading p {
+            max-width: 520px;
+            margin: 0 auto 20px;
+            color: var(--muted);
         }
 
-        .item-row > div:first-child {
-            min-width: 0;
+        .htm-success .status-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold);
+            background: rgba(226,201,151,.08);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
         }
 
-        .item-subtotal {
-            grid-column: 2;
-            grid-row: 1 / span 2;
+        .htm-success .reservation-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,.2);
         }
 
-        .actions {
-            grid-template-columns: 1fr;
+        .htm-success .card-eyebrow {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--muted);
+            margin-bottom: 18px;
         }
 
-        .total-row {
+        .htm-success .school-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .htm-success .school-icon {
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: rgba(226,201,151,.07);
+            color: var(--gold);
+            border-radius: 12px;
+            font-size: 22px;
+        }
+
+        .htm-success .school-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            line-height: 1.4;
+            color: var(--gold);
+            margin: 0 0 4px;
+            overflow-wrap: anywhere;
+        }
+
+        .htm-success .school-heading p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .htm-success .card-divider {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 16px 0;
+        }
+
+        .htm-success .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0,1fr));
+            gap: 16px 20px;
+        }
+
+        .htm-success .detail-item {
+            display: flex;
             align-items: flex-start;
-            flex-wrap: wrap;
+            gap: 12px;
         }
 
-        .total-value {
-            max-width: 70%;
-            text-align: right;
+        .htm-success .detail-item > i {
+            width: 20px;
+            color: var(--gold);
+            font-size: 16px;
+            margin-top: 5px;
+            flex-shrink: 0;
         }
-    }
+
+        .htm-success .detail-label {
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .htm-success .detail-value {
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .htm-success .price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .htm-success .price-label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .htm-success .price-caption {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .htm-success .price-value {
+            font-size: 29px;
+            color: var(--gold);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .htm-success .next-title {
+            font-size: 17px;
+            color: var(--gold);
+            margin: 0 0 20px;
+        }
+
+        .htm-success .next-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .htm-success .next-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .htm-success .step-number {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: rgba(226,201,151,.06);
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .htm-success .step-text strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .htm-success .step-text p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .htm-success .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px;
+            border-radius: 11px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s ease;
+            margin-bottom: 12px;
+        }
+
+        .htm-success .btn-whatsapp {
+            color: #ffffff;
+            background: #168b49;
+        }
+
+        .htm-success .btn-whatsapp:hover {
+            background: #11763d;
+            transform: translateY(-2px);
+        }
+
+        .htm-success .btn-whatsapp i {
+            font-size: 21px;
+        }
+
+        .htm-success .btn-back {
+            color: var(--gold);
+            border: 1px solid rgba(226,201,151,.3);
+            background: transparent;
+        }
+
+        .htm-success .btn-back:hover {
+            background: rgba(226,201,151,.06);
+        }
+
+        .htm-success .payment-note {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .htm-success .payment-note i {
+            margin-top: 4px;
+        }
+
+        .htm-success .success-footer {
+            border-top: 1px solid var(--border);
+            padding: 25px 15px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: .5px;
+        }
+
+        @media (max-width: 550px) {
+            .htm-success .success-container {
+                margin: 30px auto;
+            }
+
+            .htm-success .reservation-card {
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            .htm-success .detail-grid {
+                gap: 22px 12px;
+            }
+
+            .htm-success .detail-item {
+                gap: 8px;
+            }
+
+            .htm-success .detail-value {
+                font-size: 12px;
+            }
+
+            .htm-success .school-heading h2 {
+                font-size: 20px;
+            }
+
+            .htm-success .price-value {
+                font-size: 23px;
+            }
+
+            .htm-success .school-icon {
+                width: 44px;
+                height: 44px;
+            }
+        }
+    
+.htm-success { --gold:#e2c997; --text:#f8f4ed; --muted:#a89988; --card:#121212; --border:rgba(226,201,151,.16); --green:#9bc9a7; color:var(--text); padding:1px 16px 24px; background:#0a0a0a; }
+.htm-success .btn-whatsapp { text-align:center; color:white; }
+.htm-success .success-heading h1 { font-size:clamp(28px,4vw,38px); }
+.htm-success .success-heading p { max-width:650px; font-size:14px; }
+@media(max-width:700px){ .htm-success .detail-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:400px){ .htm-success .detail-grid { grid-template-columns:1fr; } }
+
+.htm-success .ticket-row {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);}
+.htm-success .ticket-row:last-child {border-bottom:0;}
+.htm-success .ticket-meta {color:var(--muted);font-size:12px;}
+.htm-success .ticket-subtotal {color:var(--gold);font-weight:700;text-align:right;}
+.htm-success .success-icon.warning {color:#dfa69e;border-color:#dfa69e;background:rgba(217,130,118,.06);}
+@media(max-width:550px){.htm-success .ticket-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;}.htm-success .ticket-subtotal{grid-column:2;grid-row:1 / span 2;}}
 </style>
-
-<div class="order-success-page">
-    <div class="order-success-container">
-        <div class="success-card">
-
-            <div class="success-top">
-                <div class="success-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        @if($isPaymentFailed)
-                            <path d="M12 8v5m0 4h.01M10.3 3.8 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z" stroke-linecap="round" stroke-linejoin="round"/>
-                        @elseif($isPaid)
-                            <path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
-                        @else
-                            <circle cx="12" cy="12" r="9"/>
-                            <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/>
-                        @endif
-                    </svg>
-                </div>
-
-                <p class="success-eyebrow">Noyo Gimbal</p>
-
-                <h1 class="success-title">{{ $pageTitle }}</h1>
-
-                <p class="success-description">{{ $pageDescription }}</p>
-
-                <div class="order-code-box">
-                    <span class="order-code-label">Kode Pesanan</span>
-                    <div class="order-code">{{ $kodePesanan }}</div>
-                </div>
-            </div>
-
-            <div class="success-body">
-
-                <h2 class="section-title">Informasi Pesanan</h2>
-
-                <div class="info-grid">
-                    <div class="info-item">
-                        <span class="info-label">Nama Pelanggan</span>
-                        <span class="info-value">{{ $namaPelanggan }}</span>
-                    </div>
-
-                    <div class="info-item">
-                        <span class="info-label">No. WhatsApp</span>
-                        <span class="info-value">{{ $noWa }}</span>
-                    </div>
-
-                    <div class="info-item">
-                        <span class="info-label">Pembayaran</span>
-                        <span class="info-value">{{ $metodePembayaran }}</span>
-                    </div>
-
-                    <div class="info-item">
-                        <span class="info-label">Status</span>
-                        <span class="info-value status-value">{{ $statusPesanan }}</span>
-                    </div>
-                </div>
-
-                <h2 class="section-title">Detail Pesanan</h2>
-
-                <div class="items-wrapper">
-                    @forelse($detailPesanan as $detail)
-                        <div class="item-row">
-                            <div>
-                                <div class="item-name">
-                                    {{ $namaItem($detail) }}
-                                </div>
-
-                                <div class="item-type">
-                                    {{ $jenisItem($detail) }}
-                                    · {{ $formatRupiah($detail->harga ?? 0) }} / item
-                                </div>
-                            </div>
-
-                            <div class="item-qty">
-                                x{{ (int) ($detail->qty ?? 1) }}
-                            </div>
-
-                            <div class="item-subtotal">
-                                {{ $formatRupiah($detail->subtotal ?? 0) }}
-                            </div>
-                        </div>
-                    @empty
-                        <div class="item-row">
-                            <div class="item-name">Tidak ada detail pesanan.</div>
-                        </div>
-                    @endforelse
-                </div>
-
-                <div class="total-row">
-                    <span class="total-label">Total Pesanan</span>
-                    <span class="total-value">{{ $formatRupiah($totalHarga) }}</span>
-                </div>
-
-                @if($isPaymentFailed)
-                    <div class="order-notice is-warning" role="status">
-                        <div class="order-notice-title">Pesanan atau pembayaran tidak aktif</div>
-                        <div class="order-notice-text">
-                            Status pesanan saat ini adalah {{ $statusPesanan }}. Jangan melakukan pembayaran ulang sebelum status transaksi diperiksa. Hubungi admin dan sertakan kode pesanan untuk mendapatkan bantuan.
-                        </div>
-                    </div>
-                @elseif($isQris)
-                    <div class="order-notice {{ $isPaid ? 'is-success' : '' }}" role="status">
-                        @if($isPaid)
-                            <div class="order-notice-title">Pembayaran QRIS terkonfirmasi</div>
-                            <div class="order-notice-text">
-                                Midtrans telah mengonfirmasi pembayaran ini. Simpan kode pesanan untuk pengecekan atau pengambilan pesanan. Status operasional pesanan tetap ditampilkan sesuai data sistem.
-                            </div>
-                        @else
-                            <div class="order-notice-title">Menunggu konfirmasi Midtrans</div>
-                            <div class="order-notice-text">
-                                Jika kamu baru saja membayar, tunggu notifikasi pembayaran diproses oleh sistem. Jangan membayar dua kali. Jika status belum berubah setelah beberapa saat, hubungi admin untuk pengecekan.
-                            </div>
-                        @endif
-                    </div>
-                @else
-                    <div class="order-notice" role="status">
-                        <div class="order-notice-title">Pembayaran Cash</div>
-                        <div class="order-notice-text">
-                            Silakan datang ke Noyo Gimbal dan lakukan pembayaran tunai kepada kasir. Sampaikan <strong>nama pelanggan</strong> atau <strong>kode pesanan</strong> agar pesanan dapat ditemukan dan diproses.
-                        </div>
-                    </div>
-                @endif
-
-                <div class="actions">
-                    <a href="{{ $whatsappUrl }}"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="action-btn action-primary">
-                        <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12.04 2C6.51 2 2 6.51 2 12.04c0 1.77.46 3.5 1.33 5.04L2 22l5.07-1.31a10 10 0 0 0 4.97 1.35h.01c5.53 0 10.03-4.51 10.03-10.04C22.08 6.51 17.57 2 12.04 2Zm5.84 14.43c-.25.7-1.46 1.34-2 1.43-.5.08-1.13.12-1.83-.11-.42-.14-.95-.31-1.64-.6-2.89-1.25-4.78-4.16-4.93-4.35-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.02-2.41c.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.41.5-.14.14-.29.29-.12.58.17.29.75 1.24 1.61 2.01 1.1.98 2.03 1.28 2.32 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.09 1.68.79 1.97.93.29.14.48.21.55.33.07.12.07.72-.18 1.42Z"/>
-                        </svg>
-                        {{ $isQris ? 'Hubungi Admin via WhatsApp' : 'Konfirmasi Pesanan via WhatsApp' }}
-                    </a>
-
-                    <a href="{{ route('public.home') }}"
-                       class="action-btn action-secondary">
-                        Kembali ke Home
-                    </a>
-                </div>
-
-            </div>
+<div class="htm-success">
+<main class="success-container">
+    <section class="success-heading">
+        <div class="success-icon {{ $isPaymentFailed ? 'warning' : '' }}" aria-hidden="true">{{ $isPaymentFailed ? '!' : ($isPaid || !$isQris ? '✓' : '…') }}</div>
+        <h1>{{ $pageTitle }}</h1>
+        <p>{{ $pageDescription }}</p>
+    </section>
+    <section class="reservation-card">
+        <div class="card-eyebrow">Ringkasan Pesanan</div>
+        <div class="school-heading">
+            <div class="school-icon"><i class="fas fa-ticket-alt"></i></div>
+            <div><h2>{{ $namaPelanggan }}</h2><p>{{ $kodePesanan }}</p></div>
         </div>
-    </div>
+        <hr class="card-divider">
+        <div class="detail-grid">
+            @foreach([
+                ['fa-phone', 'Nomor WhatsApp', $noWa],
+                ['fa-wallet', 'Metode Pembayaran', $metodePembayaran],
+                ['fa-circle-info', 'Status Pembayaran', $statusWa],
+            ] as $item)
+                <div class="detail-item">
+                    <i class="fas {{ $item[0] }}"></i>
+                    <div><div class="detail-label">{{ $item[1] }}</div><div class="detail-value">{{ $item[2] }}</div></div>
+                </div>
+            @endforeach
+        </div>
+        <hr class="card-divider">
+        <div class="card-eyebrow">Detail Pesanan</div>
+        @forelse($detailPesanan as $detail)
+            <div class="ticket-row">
+                <div>
+                    <div class="detail-value">{{ $namaItem($detail) }}</div>
+                    <div class="ticket-meta">{{ $jenisItem($detail) }} · {{ $formatRupiah(data_get($detail, 'harga', 0)) }} / item</div>
+                    @if(data_get($detail, 'id_tiket_wahana') && data_get($detail, 'tanggal_kunjungan'))
+                        <div class="ticket-meta">Tanggal kunjungan: {{ \Carbon\Carbon::parse(data_get($detail, 'tanggal_kunjungan'))->format('d/m/Y') }}</div>
+                    @endif
+                </div>
+                <div class="ticket-meta">x{{ (int) data_get($detail, 'qty', 1) }}</div>
+                <div class="ticket-subtotal">{{ $formatRupiah(data_get($detail, 'subtotal', 0)) }}</div>
+            </div>
+        @empty
+            <p>Tidak ada detail pesanan.</p>
+        @endforelse
+        <hr class="card-divider">
+        <div class="price-row"><span class="price-label">Total Pesanan</span><strong class="price-value">{{ $formatRupiah($totalHarga) }}</strong></div>
+    </section>
+    <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="action-btn btn-whatsapp">
+        <span>{{ $isPaymentFailed || ($isQris && !$isPaid) ? 'Hubungi Admin via WhatsApp' : 'Konfirmasi Pesanan via WhatsApp' }}<br>+62 895-1632-8034</span>
+    </a>
+    @if($isQris && !$isPaid && !$isPaymentFailed)
+        <a href="{{ route('pesanan.berhasil', ['kode' => $kodePesanan]) }}" class="action-btn btn-back">Cek Status Pembayaran</a>
+    @endif
+    <a href="{{ route('public.home') }}" class="action-btn btn-back"><i class="fas fa-arrow-left"></i> Kembali ke Home</a>
+    <div class="payment-note"><i class="fas fa-circle-info"></i><span>Pastikan menekan Kirim di WhatsApp agar Admin menerima detail pesanan.</span></div>
+</main>
 </div>
 @endsection

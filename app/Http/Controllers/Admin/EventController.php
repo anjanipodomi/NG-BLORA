@@ -95,8 +95,8 @@ class EventController extends Controller
 
                 'tanggal' => [
                     'required',
-                    'date',
-                    'after_or_equal:today',
+                    'date_format:Y-m-d',
+                    'after_or_equal:' . now('Asia/Jakarta')->toDateString(),
                 ],
 
                 'deskripsi' => [

@@ -1,8 +1,9 @@
 @extends('public.layouts.app')
 
-@section('title', 'Paket Bundling')
+@section('title', 'Paket Outing')
 
 @section('content')
+
 
 @php
     $resolvePaketImage = function ($path) {
@@ -53,7 +54,7 @@
                 <span class="menu-breadcrumb-separator">/</span>
 
                 <span class="menu-breadcrumb-current">
-                    Paket Bundling
+                    Paket Outing
                 </span>
 
             </div>
@@ -70,7 +71,7 @@
                 </h1>
 
                 <p class="menu-description">
-                    Pilih paket bundling yang sesuai dengan kebutuhanmu.
+                    Pilih Paket Outing yang sesuai dengan kebutuhanmu.
                     Setiap paket berisi pilihan menu dan wahana yang
                     tersedia di Noyo Gimbal.
                 </p>
@@ -259,7 +260,7 @@
                         {{ $paketBundlings->count() }}
                     </span>
 
-                    paket bundling
+                    Paket Outing
 
                     @if(request()->filled('search'))
 
@@ -368,7 +369,7 @@
                             @else
 
                                 <div class="menu-card-category">
-                                    Paket Bundling
+                                    Paket Outing
                                 </div>
 
                             @endif
@@ -434,21 +435,13 @@
 
                                         <div class="paket-component-tags">
 
-                                            @foreach($paket->menus->take(3) as $menu)
+                                            @foreach($paket->menus as $menu)
 
                                                 <span class="paket-component-tag">
                                                     {{ $menu->nama_menu }}
                                                 </span>
 
                                             @endforeach
-
-                                            @if($paket->menus->count() > 3)
-
-                                                <span class="paket-component-tag paket-more-tag">
-                                                    +{{ $paket->menus->count() - 3 }}
-                                                </span>
-
-                                            @endif
 
                                         </div>
 
@@ -491,21 +484,13 @@
 
                                         <div class="paket-component-tags">
 
-                                            @foreach($paket->wahanas->take(3) as $wahana)
+                                            @foreach($paket->wahanas as $wahana)
 
                                                 <span class="paket-component-tag">
                                                     {{ $wahana->nama_wahana }}
                                                 </span>
 
                                             @endforeach
-
-                                            @if($paket->wahanas->count() > 3)
-
-                                                <span class="paket-component-tag paket-more-tag">
-                                                    +{{ $paket->wahanas->count() - 3 }}
-                                                </span>
-
-                                            @endif
 
                                         </div>
 
@@ -515,12 +500,30 @@
 
                             </div>
 
+                            <div class="paket-capacity-info">
+
+                                <span>
+                                    Maksimal 40 peserta / rombongan
+                                </span>
+
+                                @if($paket->wahanas->contains('kategori', 'HTM'))
+                                    <span>
+                                        Sudah termasuk tiket masuk (HTM)
+                                    </span>
+                                @endif
+
+                                <span>
+                                    Sudah termasuk guide / pemandu
+                                </span>
+
+                            </div>
+
                             <div class="menu-card-bottom paket-card-bottom">
 
                                 <div class="menu-price-wrapper">
 
                                     <p class="menu-price-label">
-                                        Harga Paket
+                                        Harga per Rombongan
                                     </p>
 
                                     <p class="menu-price">
@@ -531,40 +534,28 @@
 
                                 <div class="menu-card-actions paket-card-actions">
 
-                                    <form
-                                        action="{{ route('pesanan.keranjang.tambah') }}"
-                                        method="POST"
-                                        class="menu-cart-form paket-cart-form"
-                                        data-paket-name="{{ $paket->nama_paket }}"
+                                    <a
+                                        href="{{ route('public.paketbundling.reservasi', $paket->id_paket_bundling) }}"
+                                        class="paket-reservasi-button"
+                                        title="Reservasi Paket Outing"
                                     >
-                                        @csrf
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke-width="1.8"
+                                            stroke="currentColor">
 
-                                        <input type="hidden" name="type" value="bundling">
-                                        <input type="hidden" name="id" value="{{ $paket->id_paket_bundling }}">
-                                        <input type="hidden" name="qty" value="1">
+                                            <rect x="3" y="5"
+                                                width="18" height="16"
+                                                rx="2"/>
 
-                                        <button
-                                            type="submit"
-                                            class="public-cart-button"
-                                            aria-label="Tambah {{ $paket->nama_paket }} ke keranjang"
-                                            title="Tambah ke keranjang"
-                                        >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                fill="none"
-                                                viewBox="0 0 24 24"
-                                                stroke-width="1.8"
-                                                stroke="currentColor"
-                                                aria-hidden="true"
-                                            >
-                                                <path
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    d="M2.25 3h1.386c.51 0 .955.343 1.084.837L5.74 6.75m0 0h14.51c.64 0 1.127.59.995 1.216l-1.5 7.125a1.125 1.125 0 0 1-1.1.894H8.04a1.125 1.125 0 0 1-1.1-.894L5.74 6.75Zm2.3 12.375a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm9 0a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"
-                                                />
-                                            </svg>
-                                        </button>
-                                    </form>
+                                            <path stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/>
+                                        </svg>
+
+                                        <span>Reservasi</span>
+                                    </a>
 
                                     <a
                                         href="{{ route('public.paketbundling.show', $paket->id_paket_bundling) }}"
@@ -624,7 +615,7 @@
                 </div>
 
                 <h2>
-                    Paket bundling tidak ditemukan
+                    Paket Outing tidak ditemukan
                 </h2>
 
                 <p>
@@ -2794,6 +2785,8 @@
 
     }
 
+</style>
+
 <style>
 .paket-grid{
     align-items:stretch;
@@ -2857,22 +2850,45 @@
     overflow:hidden;
 }
 
+.paket-card .paket-components{
+    min-height:0;
+    max-height:none;
+    height:auto;
+    overflow:visible;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-bottom:16px;
+}
+
+.paket-card .paket-component-group{
+    min-height:0;
+    max-height:none;
+    height:auto;
+    overflow:visible;
+}
+
 .paket-card .paket-component-heading{
     min-height:26px;
 }
 
 .paket-card .paket-component-tags{
-    height:49px;
-    max-height:49px;
-    overflow:hidden;
+    height:auto;
+    max-height:none;
+    overflow:visible;
+    display:flex;
+    flex-wrap:wrap;
     align-content:flex-start;
+    gap:6px;
 }
 
 .paket-card .paket-component-tag{
     max-width:100%;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
+    overflow:visible;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    line-height:1.5;
+    font-size:11px;
 }
 
 .paket-card .paket-more-tag{
@@ -2898,12 +2914,6 @@
     white-space:nowrap;
 }
 
-@media (max-width:1100px){
-    .paket-card .paket-components{
-        min-height:170px;
-        max-height:170px;
-    }
-}
 
 @media (max-width:640px){
     .paket-grid{
@@ -2924,24 +2934,16 @@
     }
 
     .paket-card .paket-components{
-        min-height:134px;
-        max-height:134px;
-        gap:6px;
-    }
-
-    .paket-card .paket-component-group{
-        min-height:64px;
-        max-height:64px;
+        gap:10px;
     }
 
     .paket-card .paket-component-heading{
         min-height:22px;
-        margin-bottom:4px;
+        margin-bottom:6px;
     }
 
-    .paket-card .paket-component-tags{
-        height:39px;
-        max-height:39px;
+    .paket-card .paket-component-tag{
+        font-size:10px;
     }
 
     .paket-card .paket-card-bottom{
@@ -2954,23 +2956,108 @@
     .paket-grid{
         grid-template-columns:1fr;
     }
+}
 
-    .paket-card .paket-components{
-        min-height:150px;
-        max-height:150px;
+.paket-capacity-info{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin:4px 0 16px;
+    padding:12px;
+    border:1px solid var(--border-gold);
+    border-radius:10px;
+    background:rgba(226,201,151,.045);
+    color:var(--accent);
+    font-size:11px;
+    line-height:1.6;
+}
+
+.paket-capacity-info span::before{
+    content:"✓";
+    margin-right:7px;
+}
+
+/* Tombol reservasi khusus Paket Outing */
+
+
+.paket-card .paket-card-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 12px;
+    min-height: 112px;
+    height: auto;
+    flex-basis: auto;
+}
+
+.paket-card .menu-price-wrapper {
+    width: 100%;
+    flex: none;
+}
+
+.paket-card .paket-card-actions {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+}
+
+.paket-reservasi-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 7px;
+
+    min-height: 42px;
+    padding: 10px 12px;
+
+    border: 1px solid #e2c997;
+    border-radius: 10px;
+
+    background: #e2c997;
+    color: #17130e;
+
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: all .2s ease;
+}
+
+.paket-reservasi-button svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.paket-reservasi-button:hover {
+    background: #f0d9ae;
+    border-color: #f0d9ae;
+    color: #17130e;
+    transform: translateY(-2px);
+}
+
+.paket-card .public-detail-button {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+}
+
+@media (max-width: 600px) {
+    .paket-reservasi-button {
+        font-size: 11px;
+        padding: 8px;
     }
 
-    .paket-card .paket-component-group{
-        min-height:72px;
-        max-height:72px;
-    }
-
-    .paket-card .paket-component-tags{
-        height:45px;
-        max-height:45px;
+    .paket-reservasi-button svg {
+        width: 15px;
+        height: 15px;
     }
 }
-</style>
 
 </style>
 

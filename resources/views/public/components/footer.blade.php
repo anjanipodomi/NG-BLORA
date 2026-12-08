@@ -18,99 +18,106 @@
                     class="footer-logo"
                     aria-label="Kembali ke halaman utama Noyo Gimbal"
                 >
-                    <span class="footer-logo-mark">NG</span>
-
                     <span class="footer-logo-text">
                         <strong class="footer-logo-name">Noyo Gimbal</strong>
-                        <span class="footer-logo-tagline">Wisata &amp; Kuliner Blora</span>
+                        <span class="footer-logo-tagline">
+                            Destinasi Wisata Keluarga &amp; Edukasi Blora
+                        </span>
                     </span>
                 </a>
 
                 <p class="footer-description">
-                    Temukan berbagai pilihan kuliner, wahana, oleh-oleh,
-                    paket bundling, dan event menarik di Noyo Gimbal.
+                    Noyo Gimbal View merupakan destinasi wisata keluarga
+                    di Kabupaten Blora yang menghadirkan berbagai wahana
+                    rekreasi, pengalaman kuliner, wisata edukasi, serta
+                    kegiatan menarik untuk segala usia.
                 </p>
 
-                <a
-                    href="{{ route('public.home') }}"
-                    class="footer-home-button"
-                >
-                    <span>Kembali ke Beranda</span>
-                </a>
+                <p class="footer-description">
+                    Nikmati momen kebersamaan bersama keluarga dan teman,
+                    jelajahi berbagai pilihan wahana, Paket Outing sekolah,
+                    kuliner Resto 5758, oleh-oleh, serta event menarik
+                    dalam satu destinasi wisata.
+                </p>
+
             </div>
 
             {{-- JELAJAHI --}}
             <div class="footer-column">
                 <h2 class="footer-heading">Jelajahi</h2>
 
-                <ul class="footer-links">
+                <ul class="footer-links footer-explore-links">
                     <li>
-                        <a href="{{ route('public.home') }}">
-                            <span>Home</span>
-                        </a>
+                        <a href="{{ route('public.home') }}">Home</a>
                     </li>
+
                     <li>
-                        <a href="{{ route('public.menu.index') }}">
-                            <span>Menu</span>
-                        </a>
+                        <a href="{{ route('public.tiket-wahana.index') }}">Wahana</a>
                     </li>
+
                     <li>
-                        <a href="{{ route('public.tiket-wahana.index') }}">
-                            <span>Wahana</span>
-                        </a>
+                        <a href="{{ route('public.paketbundling.index') }}">Paket Outing</a>
                     </li>
+
                     <li>
-                        <a href="{{ route('public.oleholeh.index') }}">
-                            <span>Oleh-Oleh</span>
-                        </a>
+                        <a href="{{ route('public.event.index') }}">Event</a>
                     </li>
+
                     <li>
-                        <a href="{{ route('public.paketbundling.index') }}">
-                            <span>Paket Bundling</span>
-                        </a>
+                        <a href="{{ route('public.oleholeh.index') }}">Oleh-Oleh</a>
                     </li>
+
                     <li>
-                        <a href="{{ route('public.event.index') }}">
-                            <span>Event</span>
-                        </a>
+                        <a href="{{ route('public.menu.index') }}">Menu</a>
                     </li>
                 </ul>
             </div>
 
-            {{-- INFORMASI --}}
+            {{-- KONTAK DAN LOKASI --}}
             <div class="footer-column">
-                <h2 class="footer-heading">Informasi</h2>
+                <h2 class="footer-heading">Kontak & Lokasi</h2>
 
-                <ul class="footer-links">
-                    <li>
-                        <a href="{{ route('public.menu.index') }}">
-                            <span>Pilihan Menu</span>
+                <div class="footer-contact-list">
+
+                    <div class="footer-contact-item">
+                        <strong>Jam Operasional</strong>
+                        <p>Senin – Minggu</p>
+                        <p>07.00 – 21.00 WIB</p>
+                    </div>
+
+                    <div class="footer-contact-item">
+                        <strong>Alamat</strong>
+                        <p>
+                            2F42+XM6, Sawah, Bangsri,
+                            Kec. Jepon, Kabupaten Blora,
+                            Jawa Tengah 58261
+                        </p>
+                    </div>
+
+                    <div class="footer-contact-item">
+                        <strong>WhatsApp</strong>
+                        <a href="https://wa.me/6285281948157"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                            0852-8194-8157
                         </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('public.tiket-wahana.index') }}">
-                            <span>Tiket Wahana</span>
+                    </div>
+
+                    <div class="footer-contact-item">
+                        <strong>Instagram</strong>
+                        <a href="https://www.instagram.com/noyo_gimbal_view/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                            @noyo_gimbal_view
                         </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('public.paketbundling.index') }}">
-                            <span>Paket Pilihan</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('public.event.index') }}">
-                            <span>Agenda Event</span>
-                        </a>
-                    </li>
-                </ul>
+                    </div>
+                </div>
             </div>
-
         </div>
 
         {{-- SMALL BRAND ORNAMENT --}}
         <div class="footer-ornament" aria-hidden="true">
             <span></span>
-            <strong>NG</strong>
             <span></span>
         </div>
 
@@ -118,10 +125,6 @@
         <div class="footer-bottom">
             <p class="footer-copyright">
                 © {{ date('Y') }} Noyo Gimbal. All rights reserved.
-            </p>
-
-            <p class="footer-bottom-note">
-                Dibuat untuk pengalaman wisata yang lebih mudah.
             </p>
         </div>
 
@@ -137,7 +140,7 @@
    ============================================================ */
 
 .public-footer {
-    --footer-bg: #0a0a0a;
+    --footer-bg: #191816;
     --footer-surface: #121212;
     --footer-surface-soft: #151515;
     --footer-text: #f8f4ed;
@@ -157,11 +160,19 @@
 
     position: relative;
     width: 100%;
-    margin-top: clamp(48px, 7vw, 88px);
+    margin-top: 24px;
+    border-top: 1px solid rgba(226,201,151,.30);
     background:
-        radial-gradient(circle at 82% 12%, rgba(226,201,151,.075), transparent 26%),
-        radial-gradient(circle at 8% 85%, rgba(226,201,151,.035), transparent 24%),
-        var(--footer-bg);
+        radial-gradient(
+            ellipse at 85% 0%,
+            rgba(226,201,151,.065),
+            transparent 45%
+        ),
+        linear-gradient(
+            180deg,
+            #1c1a17 0%,
+            #151412 100%
+        );
     color: var(--footer-text);
     overflow: hidden;
     isolation: isolate;
@@ -190,7 +201,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(190px, .75fr) minmax(190px, .75fr);
     gap: clamp(40px, 6vw, 88px);
-    padding: clamp(64px, 8vw, 96px) 0 clamp(48px, 6vw, 72px);
+    padding: 48px 0 36px;
 }
 
 .footer-brand,
@@ -313,9 +324,9 @@
 
 .footer-heading {
     margin: 4px 0 22px;
-    color: var(--footer-text);
+    color: var(--footer-gold);
     font-size: 18px;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.3;
 }
 
@@ -357,6 +368,59 @@
 .footer-links a:hover {
     color: var(--footer-gold);
     transform: translateX(4px);
+}
+
+.footer-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.footer-contact-item {
+    min-width: 0;
+}
+
+.footer-contact-item strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--footer-text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.footer-contact-item p,
+.footer-contact-item a {
+    margin: 0;
+    color: var(--footer-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.footer-contact-item a:hover {
+    color: var(--footer-gold);
+}
+
+.footer-map-button {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 0;
+}
+
+.footer-map-button svg {
+    flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+    .footer-contact-item p,
+    .footer-contact-item a {
+        font-size: 15px;
+    }
+
+    .footer-map-button {
+        width: 100%;
+    }
 }
 
 .footer-ornament {
@@ -468,7 +532,7 @@
    ============================================================ */
 @media (max-width: 700px) {
     .public-footer {
-        margin-top: 46px;
+        margin-top: 20px;
     }
 
     .public-footer .footer-shell {
@@ -653,4 +717,72 @@
         animation-iteration-count: 1 !important;
     }
 }
+
+/* FINAL FOOTER REFINEMENT */
+
+.public-footer .footer-explore-links {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.public-footer .footer-explore-links li {
+    display: block;
+    margin: 0;
+    padding: 0;
+    opacity: 1;
+    visibility: visible;
+}
+
+.public-footer .footer-explore-links li a {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 5px 0;
+    color: #d4c9b5;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    opacity: 1;
+    visibility: visible;
+}
+
+.public-footer .footer-explore-links li a:hover {
+    color: #e2c997;
+    transform: translateX(4px);
+}
+
+.public-footer .footer-description {
+    max-width: 560px;
+    line-height: 1.85;
+}
+
+.public-footer .footer-description + .footer-description {
+    margin-top: 14px;
+}
+
+.public-footer .footer-logo-tagline {
+    white-space: normal;
+    line-height: 1.6;
+}
+
+.public-footer .footer-bottom {
+    justify-content: center;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .public-footer .footer-bottom {
+        align-items: center;
+    }
+
+    .public-footer .footer-explore-links li a {
+        min-height: 38px;
+        font-size: 14px;
+    }
+}
+
 </style>

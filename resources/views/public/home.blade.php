@@ -46,48 +46,62 @@
         </p>
 
         <div class="hero-actions">
-            <a href="{{ route('public.paketbundling.index') }}" class="hero-button hero-button-primary">
-                Jelajahi Paket
-                <span>→</span>
-            </a>
-            <a href="#wahana" class="hero-button hero-button-secondary">
-                Lihat Wahana
-                <span>→</span>
-            </a>
         </div>
 
     </div>
 
 </section>
 
-<section class="home-intro public-container">
+<section class="home-about public-container" id="tentang">
 
-    <div class="intro-heading">
+    <div class="home-about-image">
 
-        <span class="section-eyebrow">
-            NOYO GIMBAL
-        </span>
+        @if(file_exists(public_path('images/noyo2.jpg')))
+            <img
+                src="{{ asset('images/noyo2.jpg') }}"
+                alt="Patung ikonik Noyo Gimbal View"
+                loading="lazy"
+            >
+        @else
+            <div class="home-about-placeholder">
+                Noyo Gimbal View
+            </div>
+        @endif
 
-        <h2>
-            Satu tempat untuk
-            <span>berbagai pengalaman.</span>
-        </h2>
+        <div class="home-about-image-caption">
+            <span>DESTINASI WISATA</span>
+            <strong>Jepon, Blora</strong>
+        </div>
 
     </div>
 
-    <div class="intro-description">
+    <div class="home-about-content">
+
+        <span class="section-eyebrow">
+            TENTANG KAMI
+        </span>
+
+        <h2>
+            Kenali Lebih Dekat
+            <span>Noyo Gimbal View.</span>
+        </h2>
 
         <p>
-            Temukan berbagai pengalaman menarik di Noyo Gimbal,
-            mulai dari paket bundling, wahana, oleh-oleh,
-            hingga event yang dapat melengkapi perjalananmu.
+            Noyo Gimbal View merupakan destinasi wisata
+            keluarga yang berlokasi di Bangsri,
+            Kecamatan Jepon, Kabupaten Blora, Jawa Tengah.
         </p>
 
-        <a
-            href="{{ route('public.paketbundling.index') }}"
-            class="text-link"
-        >
-            <span>Jelajahi Paket</span>
+        <p>
+            Nikmati berbagai pilihan wahana, pengalaman
+            outing bersama rombongan sekolah, sajian
+            kuliner, serta oleh-oleh dalam satu destinasi.
+            Tempat untuk menikmati waktu bersama keluarga,
+            teman, dan orang-orang terdekat.
+        </p>
+
+        <a href="#lokasi" class="text-link">
+            <span>Temukan Lokasi Kami</span>
             <span>→</span>
         </a>
 
@@ -125,13 +139,130 @@
     $homeImageFallback = asset('images/no-image.png');
 @endphp
 
+    {{-- TIKET MASUK / HTM --}}
+
+    <section class="home-htm public-container" id="htm">
+
+        @forelse ($tiketHtm as $htm)
+
+            <div class="home-htm-card">
+
+                <div class="home-htm-image">
+
+                    <img
+                        src="{{ $resolveHomeImage($htm->gambar) ?: $homeImageFallback }}"
+                        alt="{{ $htm->nama_wahana }}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='{{ $homeImageFallback }}';"
+                    >
+
+                </div>
+
+                <div class="home-htm-content">
+
+                    <span class="section-eyebrow">
+                        MULAI PETUALANGANMU
+                    </span>
+
+                    <h2>Tiket Masuk Noyo Gimbal</h2>
+
+                    <p>
+                        Awali pengalaman wisatamu dengan membeli
+                        tiket masuk Noyo Gimbal View sebelum
+                        menikmati berbagai wahana pilihan.
+                    </p>
+
+                    <div class="home-htm-price">
+
+                        <strong>
+                            Rp {{ number_format($htm->harga, 0, ',', '.') }}
+                        </strong>
+
+                        <span>/ orang</span>
+
+                    </div>
+
+                    <div class="home-htm-actions">
+
+                    <div class="home-htm-button-group">
+
+                        <form
+                            action="{{ route('pesanan.keranjang.tambah') }}"
+                            method="POST"
+                            class="home-htm-cart-form"
+                        >
+                            @csrf
+
+                            <input type="hidden" name="type" value="wahana">
+
+                            <input type="hidden" name="id"
+                                value="{{ $htm->id_tiket_wahana }}">
+
+                            <input type="hidden" name="qty" value="1">
+
+                            <button
+                                type="submit"
+                                class="home-htm-cart-button"
+                                aria-label="Tambah tiket masuk ke keranjang"
+                                title="Tambah ke keranjang"
+                            >
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="22"
+                                    height="22"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <circle cx="9" cy="21" r="1"/>
+                                    <circle cx="20" cy="21" r="1"/>
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                                </svg>
+                            </button>
+
+                        </form>
+
+                        <a
+                            href="{{ route('public.tiket-masuk.show', $htm->id_tiket_wahana) }}"
+                            class="home-htm-button"
+                        >
+                            Lihat Detail &amp; Pesan
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+                    <span class="home-htm-note">
+                        Tiket wahana dijual terpisah.
+                    </span>
+
+                </div>
+
+                </div>
+
+            </div>
+
+        @empty
+
+            <div class="home-htm-unavailable">
+                <h2>Tiket Masuk Noyo Gimbal</h2>
+                <p>Tiket masuk sedang tidak tersedia.</p>
+            </div>
+
+        @endforelse
+
+    </section>
+
 @if ($paketBundlings->isNotEmpty())
     <section class="bundling-section">
         <div class="public-container">
             <div class="section-header">
                 <div>
                     <span class="section-eyebrow">PAKET PILIHAN</span>
-                    <h2>Paket Bundling</h2>
+                    <h2>Paket Outing</h2>
                 </div>
             </div>
 
@@ -151,7 +282,7 @@
                         </div>
 
                         <div class="bundling-content">
-                            <span class="small-label">PAKET BUNDLING</span>
+                            <span class="small-label">Paket Outing</span>
                             <h3>{{ $paket->nama_paket }}</h3>
 
                             @if ($paket->deskripsi)
@@ -185,7 +316,7 @@
 
             <div class="section-more">
                 <a href="{{ route('public.paketbundling.index') }}" class="section-more-link">
-                    <span>Paket Bundling Lainnya</span>
+                    <span>Paket Outing Lainnya</span>
                     <span>→</span>
                 </a>
             </div>
@@ -238,103 +369,6 @@
             </a>
         </div>
     </section>
-@endif
-
-@if ($olehOleh->isNotEmpty())
-
-    @php
-        $latestOlehOleh = $olehOleh->take(4);
-    @endphp
-
-    <section class="home-section public-container">
-
-        <div class="section-header">
-
-            <div>
-
-                <span class="section-eyebrow">
-                    BUAH TANGAN
-                </span>
-
-                <h2>
-                    Oleh-Oleh
-                </h2>
-
-            </div>
-
-        </div>
-
-        <div class="oleh-home-grid">
-
-            @foreach ($latestOlehOleh as $item)
-
-                <a
-                    href="{{ route('public.oleholeh.show', $item->id_oleh_oleh) }}"
-                    class="oleh-home-card"
-                >
-
-                    <div class="oleh-home-image">
-
-                        <img
-                            src="{{ $resolveHomeImage($item->gambar) ?: $homeImageFallback }}"
-                            alt="{{ $item->nama }}"
-                            loading="lazy"
-                            onerror="this.onerror=null;this.src='{{ $homeImageFallback }}';"
-                        >
-
-                        @if ($item->jenis)
-
-                            <span class="card-badge">
-                                {{ $item->jenis }}
-                            </span>
-
-                        @endif
-
-                    </div>
-
-                    <div class="oleh-home-content">
-
-                        <h3>
-                            {{ $item->nama }}
-                        </h3>
-
-                        @if ($item->deskripsi)
-
-                            <p>
-                                {{ \Illuminate\Support\Str::limit($item->deskripsi, 80) }}
-                            </p>
-
-                        @endif
-
-                        <div class="card-bottom">
-
-                            <span class="card-price">
-                                Rp {{ number_format($item->harga, 0, ',', '.') }}
-                            </span>
-
-                            <span class="card-arrow">
-                                →
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </a>
-
-            @endforeach
-
-        </div>
-
-        <div class="section-more">
-            <a href="{{ route('public.oleholeh.index') }}" class="section-more-link">
-                <span>Oleh-Oleh Lainnya</span>
-                <span>→</span>
-            </a>
-        </div>
-
-    </section>
-
 @endif
 
 @php
@@ -472,6 +506,207 @@
 
 @endif
 
+@if ($olehOleh->isNotEmpty())
+
+    @php
+        $latestOlehOleh = $olehOleh->take(4);
+    @endphp
+
+    <section class="home-section public-container">
+
+        <div class="section-header">
+
+            <div>
+
+                <span class="section-eyebrow">
+                    BUAH TANGAN
+                </span>
+
+                <h2>
+                    Oleh-Oleh
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="oleh-home-grid">
+
+            @foreach ($latestOlehOleh as $item)
+
+                <a
+                    href="{{ route('public.oleholeh.show', $item->id_oleh_oleh) }}"
+                    class="oleh-home-card"
+                >
+
+                    <div class="oleh-home-image">
+
+                        <img
+                            src="{{ $resolveHomeImage($item->gambar) ?: $homeImageFallback }}"
+                            alt="{{ $item->nama }}"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='{{ $homeImageFallback }}';"
+                        >
+
+                        @if ($item->jenis)
+
+                            <span class="card-badge">
+                                {{ $item->jenis }}
+                            </span>
+
+                        @endif
+
+                    </div>
+
+                    <div class="oleh-home-content">
+
+                        <h3>
+                            {{ $item->nama }}
+                        </h3>
+
+                        @if ($item->deskripsi)
+
+                            <p>
+                                {{ \Illuminate\Support\Str::limit($item->deskripsi, 80) }}
+                            </p>
+
+                        @endif
+
+                        <div class="card-bottom">
+
+                            <span class="card-price">
+                                Rp {{ number_format($item->harga, 0, ',', '.') }}
+                            </span>
+
+                            <span class="card-arrow">
+                                →
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            @endforeach
+
+        </div>
+
+        <div class="section-more">
+            <a href="{{ route('public.oleholeh.index') }}" class="section-more-link">
+                <span>Oleh-Oleh Lainnya</span>
+                <span>→</span>
+            </a>
+        </div>
+
+    </section>
+
+@endif
+
+{{-- MENU RESTORAN --}}
+
+<section class="home-section public-container" id="menu-restoran">
+
+    <div class="section-header">
+
+        <div>
+
+            <span class="section-eyebrow">
+                KULINER NOYO GIMBAL
+            </span>
+
+            <h2>Menu Restoran</h2>
+
+        </div>
+
+    </div>
+
+    <div class="oleh-home-grid">
+
+        @forelse ($menus->take(4) as $menu)
+
+            <a
+                href="{{ route('public.menu.show', $menu->id_menu) }}"
+                class="oleh-home-card"
+            >
+
+                <div class="oleh-home-image">
+
+                    <img
+                        src="{{ $resolveHomeImage($menu->gambar) ?: $homeImageFallback }}"
+                        alt="{{ $menu->nama_menu }}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='{{ $homeImageFallback }}';"
+                    >
+
+                    @if ($menu->kategori)
+
+                        <span class="card-badge">
+                            {{ $menu->kategori }}
+                        </span>
+
+                    @endif
+
+                </div>
+
+                <div class="oleh-home-content">
+
+                    <h3>
+                        {{ $menu->nama_menu }}
+                    </h3>
+
+                    @if ($menu->deskripsi)
+
+                        <p>
+                            {{ \Illuminate\Support\Str::limit($menu->deskripsi, 80) }}
+                        </p>
+
+                    @endif
+
+                    <div class="card-bottom">
+
+                        <span class="card-price">
+
+                            Rp {{ number_format($menu->harga, 0, ',', '.') }}
+
+                        </span>
+
+                        <span class="card-arrow">
+                            →
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        @empty
+
+            <p class="home-menu-empty">
+                Menu restoran sedang tidak tersedia.
+            </p>
+
+        @endforelse
+
+    </div>
+
+    <div class="section-more">
+
+        <a
+            href="{{ route('public.menu.index') }}"
+            class="section-more-link"
+        >
+
+            <span>Lihat Semua Menu</span>
+            <span>→</span>
+
+        </a>
+
+    </div>
+
+</section>
+
 <section class="home-location" id="lokasi">
 
     <div class="public-container">
@@ -481,28 +716,26 @@
             <div>
 
                 <span class="section-eyebrow">
-                    LOKASI
+                    LOKASI KAMI
                 </span>
 
-                <h2>
-                    Temukan Noyo Gimbal
-                </h2>
+                <h2>Temukan Noyo Gimbal</h2>
 
                 <p>
-                    Kunjungi Noyo Gimbal dan nikmati berbagai pilihan
-                    paket wisata, wahana, oleh-oleh,
-                    serta event menarik dalam satu tempat.
+                    Rencanakan perjalananmu dan nikmati
+                    pengalaman wisata bersama keluarga
+                    di Noyo Gimbal View.
                 </p>
 
             </div>
 
             <a
-                href="https://maps.app.goo.gl/MyEAWS8TJSwAfjkq7"
+                href="https://www.google.com/maps/dir/?api=1&destination=NOYO%20GIMBAL%20VIEW%2C%20Bangsri%2C%20Jepon%2C%20Blora"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="location-button"
             >
-                <span>Buka Google Maps</span>
+                <span>Petunjuk Arah</span>
                 <span>↗</span>
             </a>
 
@@ -511,17 +744,331 @@
         <div class="location-map">
 
             <iframe
-                src="https://maps.google.com/maps?q=2F42%2BXM6%2C%20Bangsri%2C%20Jepon%2C%20Kabupaten%20Blora%2C%20Jawa%20Tengah&z=15&output=embed"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.145431476958!2d111.44944037381165!3d-6.9921463930089205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e77414ae0c51af5%3A0x158a10d73edbab!2sNOYO%20GIMBAL%20VIEW!5e0!3m2!1sid!2sid!4v1796316837853!5m2!1sid!2sid"
                 width="100%"
                 height="450"
                 style="border:0;"
-                allowfullscreen=""
+                allowfullscreen
                 loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                title="Lokasi Noyo Gimbal"
+                referrerpolicy="strict-origin-when-cross-origin"
+                title="Lokasi Noyo Gimbal View"
             ></iframe>
 
         </div>
+
+        <div class="home-address">
+
+            <span class="section-eyebrow">
+                ALAMAT LENGKAP
+            </span>
+
+            <p>
+                2F42+XM6, Sawah, Bangsri, Kec. Jepon,
+                Kabupaten Blora, Jawa Tengah 58261.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{{-- KONTAK DAN JAM OPERASIONAL --}}
+
+<section class="home-contact public-container" id="kontak">
+
+    <div class="home-info-heading">
+
+        <span class="section-eyebrow">
+            INFORMASI KUNJUNGAN
+        </span>
+
+        <h2>Terhubung dengan Kami</h2>
+
+        <p>
+            Informasi jam operasional dan kontak
+            untuk membantu merencanakan kunjunganmu.
+        </p>
+
+    </div>
+
+    <div class="home-contact-grid">
+
+        {{-- JAM OPERASIONAL --}}
+
+        <article class="home-contact-card">
+
+            <div class="home-contact-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6">
+
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Jam Operasional</h3>
+
+            <p>Senin – Minggu</p>
+
+            <strong>07.00 – 21.00 WIB</strong>
+
+        </article>
+
+        {{-- WHATSAPP --}}
+
+        <article class="home-contact-card">
+
+            <div class="home-contact-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6">
+
+                    <path d="M20 11.5a8 8 0 0 1-8 8
+                             8.8 8.8 0 0 1-3.5-.8L4 20
+                             l1.3-4.5A8 8 0 1 1 20 11.5Z"/>
+
+                    <path d="m9 8 1 3-1 1
+                             3 3 1-1 3 1"/>
+
+                </svg>
+
+            </div>
+
+            <h3>WhatsApp</h3>
+
+            <p>0852-8194-8157</p>
+
+            <a
+                href="https://wa.me/6285281948157?text=Halo%20Noyo%20Gimbal%2C%20saya%20ingin%20bertanya%20tentang%20informasi%20kunjungan."
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Hubungi Kami ↗
+            </a>
+
+        </article>
+
+        {{-- INSTAGRAM --}}
+
+        <article class="home-contact-card">
+
+            <div class="home-contact-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6">
+
+                    <rect x="3" y="3" width="18"
+                          height="18" rx="5"/>
+
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r=".8"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Instagram</h3>
+
+            <p>{{ '@noyo_gimbal_view' }}</p>
+
+            <a
+                href="https://www.instagram.com/noyo_gimbal_view/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Kunjungi Instagram ↗
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+{{-- FAQ --}}
+
+<section class="home-faq public-container" id="faq">
+
+    <div class="home-info-heading">
+
+        <span class="section-eyebrow">
+            FAQ
+        </span>
+
+        <h2>Pertanyaan yang Sering Diajukan</h2>
+
+        <p>
+            Temukan informasi sebelum berkunjung
+            ke Noyo Gimbal View.
+        </p>
+
+    </div>
+
+    <div class="home-faq-list">
+
+        <details class="home-faq-item">
+
+            <summary>
+                Berapa harga tiket masuk Noyo Gimbal?
+            </summary>
+
+            <div class="home-faq-answer">
+
+                @forelse ($tiketHtm as $htm)
+
+                    <p>
+                        Harga {{ $htm->nama_wahana }}
+                        adalah Rp {{ number_format($htm->harga, 0, ',', '.') }}
+                        per orang.
+                    </p>
+
+                @empty
+
+                    <p>
+                        Tiket masuk sedang tidak tersedia.
+                        Silakan hubungi kami untuk informasi lebih lanjut.
+                    </p>
+
+                @endforelse
+
+                <a href="#htm">
+                    Lihat informasi tiket masuk →
+                </a>
+
+            </div>
+
+        </details>
+
+        <details class="home-faq-item">
+
+            <summary>
+                Apakah tiket masuk sudah termasuk tiket wahana?
+            </summary>
+
+            <div class="home-faq-answer">
+
+                <p>
+                    Tidak. Tiket masuk dan tiket wahana satuan
+                    dibeli secara terpisah sesuai wahana yang
+                    ingin dinikmati.
+                </p>
+
+            </div>
+
+        </details>
+
+        <details class="home-faq-item">
+
+            <summary>
+                Bagaimana cara membeli tiket secara online?
+            </summary>
+
+            <div class="home-faq-answer">
+
+                <p>
+                    Pilih tiket masuk atau wahana, masukkan
+                    ke keranjang, tentukan tanggal kunjungan,
+                    lalu selesaikan pembayaran melalui QRIS.
+                    Tunjukkan tiket atau bukti pemesanan
+                    kepada petugas untuk validasi.
+                </p>
+
+            </div>
+
+        </details>
+
+        <details class="home-faq-item">
+
+            <summary>
+                Apakah tiket dapat digunakan pada tanggal lain?
+            </summary>
+
+            <div class="home-faq-answer">
+
+                <p>
+                    <strong>Tidak.</strong> Tiket hanya dapat digunakan
+                    pada tanggal kunjungan yang telah dipilih saat pemesanan.
+                    Apabila tiket tidak digunakan pada tanggal tersebut,
+                    tiket akan hangus dan tidak dapat digunakan pada hari berikutnya.
+                </p>
+
+            </div>
+
+        </details>
+
+        <details class="home-faq-item">
+
+            <summary>
+                Siapa saja yang dapat memesan Paket Outing?
+            </summary>
+
+            <div class="home-faq-answer">
+
+                <p>
+                    Paket Outing tersedia untuk rombongan
+                    sekolah jenjang TK, SD, dan SMP,
+                    dengan maksimal 40 peserta per reservasi.
+                    Tiket masuk sudah termasuk dalam paket.
+                </p>
+
+                <a href="{{ route('public.paketbundling.index') }}">
+                    Lihat Paket Outing →
+                </a>
+
+            </div>
+
+        </details>
+
+        <details class="home-faq-item">
+
+            <summary>
+                Kapan reservasi Paket Outing harus dilakukan?
+            </summary>
+
+            <div class="home-faq-answer">
+
+                <p>
+                    Reservasi dilakukan paling lambat
+                    tujuh hari sebelum tanggal kunjungan.
+                    Tersedia pilihan pembayaran Tanpa DP,
+                    DP, atau Lunas.
+                </p>
+
+            </div>
+
+        </details>
+
+        <details class="home-faq-item">
+
+            <summary>
+                Bagaimana jika ingin mengubah jadwal Paket Outing?
+            </summary>
+
+            <div class="home-faq-answer">
+
+                <p>
+                    Silakan hubungi Admin melalui WhatsApp
+                    untuk mengoordinasikan perubahan jadwal
+                    atau pembatalan reservasi.
+                </p>
+
+                <a href="#kontak">
+                    Lihat kontak kami →
+                </a>
+
+            </div>
+
+        </details>
 
     </div>
 
@@ -2007,6 +2554,682 @@
 
     .home-event-content h3 {
         font-size: 14px;
+    }
+}
+
+/* =========================================
+   HOME - TENTANG NOYO GIMBAL
+========================================= */
+
+.home-about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:64px;
+    padding-top:90px;
+    padding-bottom:90px;
+}
+
+.home-about-image{
+    position:relative;
+    min-width:0;
+    height:440px;
+    overflow:hidden;
+    border-radius:24px;
+    border:1px solid rgba(226,201,151,.20);
+    background:#151515;
+}
+
+.home-about-image img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+}
+
+.home-about-placeholder{
+    width:100%;
+    height:100%;
+    display:grid;
+    place-items:center;
+    color:#e2c997;
+    font-family:"Playfair Display", Georgia, serif;
+    font-size:28px;
+}
+
+.home-about-image-caption{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    padding:50px 26px 24px;
+    background:linear-gradient(
+        transparent,
+        rgba(0,0,0,.85)
+    );
+}
+
+.home-about-image-caption span{
+    color:#e2c997;
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:600;
+}
+
+.home-about-image-caption strong{
+    color:#f8f4ed;
+    font-family:"Playfair Display", Georgia, serif;
+    font-size:24px;
+}
+
+.home-about-content h2{
+    margin:16px 0 24px;
+    color:#f8f4ed;
+    font-family:"Playfair Display", Georgia, serif;
+    font-size:clamp(36px,4vw,56px);
+    font-weight:500;
+    line-height:1.15;
+}
+
+.home-about-content h2 span{
+    display:block;
+    color:#e2c997;
+    font-style:italic;
+}
+
+.home-about-content p{
+    margin:0 0 18px;
+    color:#a89988;
+    font-size:16px;
+    line-height:1.9;
+}
+
+.home-about-content .text-link{
+    margin-top:12px;
+}
+
+@media(max-width:900px){
+
+    .home-about{
+        gap:32px;
+        padding-top:64px;
+        padding-bottom:64px;
+    }
+
+    .home-about-image{
+        height:380px;
+    }
+}
+
+@media(max-width:700px){
+
+    .home-about{
+        grid-template-columns:1fr;
+        gap:28px;
+        padding-top:48px;
+        padding-bottom:48px;
+    }
+
+    .home-about-image{
+        height:320px;
+        border-radius:18px;
+    }
+
+    .home-about-content h2{
+        font-size:36px;
+    }
+
+    .home-about-content p{
+        font-size:15px;
+    }
+}
+
+/* =========================================
+   HOME - TIKET MASUK HTM
+========================================= */
+
+.home-htm{
+    padding-top:0;
+    padding-bottom:40px;
+    scroll-margin-top:110px;
+}
+
+.home-htm-card{
+    display:grid;
+    grid-template-columns:300px minmax(0,1fr);
+    align-items:center;
+    gap:30px;
+    padding:24px;
+    margin-bottom:0;
+    border:1px solid rgba(226,201,151,.40);
+    border-radius:22px;
+    background:linear-gradient(
+        120deg,
+        #1c1811 0%,
+        #15130f 55%,
+        #111111 100%
+    );
+}
+
+.home-htm-image{
+    height:220px;
+    min-width:0;
+    overflow:hidden;
+    border-radius:14px;
+    background:#151515;
+}
+
+.home-htm-image img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.home-htm-content h2{
+    margin:10px 0 12px;
+    font-family:"Playfair Display", Georgia, serif;
+    font-size:clamp(26px,2.5vw,34px);
+    font-weight:600;
+    line-height:1.2;
+    color:#f8f4ed;
+}
+
+.home-htm-content p{
+    max-width:540px;
+    margin:0;
+    font-size:15px;
+    line-height:1.8;
+    color:#a89988;
+}
+
+.home-htm-price{
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:18px 0;
+}
+
+.home-htm-price strong{
+    font-size:32px;
+    line-height:1;
+    font-weight:700;
+    color:#e2c997;
+}
+
+.home-htm-price span{
+    font-size:15px;
+    color:#a89988;
+}
+
+/* HTM QUICK CART */
+
+.home-htm-button-group {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.home-htm-cart-form {
+    display: flex;
+    margin: 0;
+}
+
+.home-htm-cart-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    min-height: 52px;
+    padding: 12px;
+    border: 1px solid rgba(226, 201, 151, 0.25);
+    border-radius: 14px;
+    background: rgba(226, 201, 151, 0.07);
+    color: #e2c997;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.home-htm-cart-button:hover {
+    background: rgba(226, 201, 151, 0.16);
+    border-color: #e2c997;
+}
+
+.home-htm-cart-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .home-htm-cart-button {
+        width: 52px;
+    }
+}
+
+.home-htm-actions{
+    display:flex;
+    align-items:flex-start;
+    flex-direction:column;
+    gap:12px;
+}
+
+.home-htm-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:24px;
+    padding:16px 26px;
+    border-radius:12px;
+    background:linear-gradient(
+        135deg,
+        #e8cf9c,
+        #c9a775
+    );
+    color:#151515;
+    font-size:15px;
+    font-weight:700;
+    text-decoration:none;
+    transition:transform .2s ease, filter .2s ease;
+}
+
+.home-htm-button:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.08);
+    color:#151515;
+}
+
+.home-htm-note{
+    font-size:12px;
+    color:#a89988;
+}
+
+.home-htm-unavailable{
+    padding:32px;
+    border:1px solid rgba(226,201,151,.20);
+    border-radius:20px;
+    background:#151515;
+    color:#e2c997;
+}
+
+.home-htm-unavailable p{
+    margin-top:12px;
+    color:#a89988;
+}
+
+@media(max-width:900px){
+
+    .home-htm-card{
+        grid-template-columns:240px minmax(0,1fr);
+        gap:22px;
+        padding:20px;
+    }
+
+    .home-htm-image{
+        height:200px;
+    }
+}
+
+@media(max-width:700px){
+
+    .home-htm{
+        padding-bottom:48px;
+    }
+
+    .home-htm-card{
+        grid-template-columns:1fr;
+        gap:24px;
+        padding:18px;
+        border-radius:20px;
+    }
+
+    .home-htm-image{
+        height:240px;
+        border-radius:14px;
+    }
+
+    .home-htm-button{
+        width:100%;
+    }
+
+    .home-htm-content h2{
+        font-size:30px;
+    }
+}
+
+/* HOME - MENU RESTORAN */
+
+#menu-restoran{
+    scroll-margin-top:110px;
+}
+
+.home-menu-empty{
+    grid-column:1 / -1;
+    padding:24px;
+    border:1px solid rgba(226,201,151,.15);
+    border-radius:16px;
+    background:#151515;
+    color:#a89988;
+    text-align:center;
+}
+
+/* =========================================
+   HOME - ALAMAT
+========================================= */
+
+.home-address{
+    margin-top:22px;
+    padding:22px 26px;
+    border:1px solid rgba(226,201,151,.15);
+    border-radius:16px;
+    background:#151515;
+}
+
+.home-address p{
+    margin:10px 0 0;
+    color:#d4c9b5;
+    font-size:14px;
+    line-height:1.8;
+}
+
+/* =========================================
+   HOME - HEADING KONTAK DAN FAQ
+========================================= */
+
+.home-info-heading{
+    max-width:760px;
+    margin:0 auto 34px;
+    text-align:center;
+}
+
+.home-info-heading h2{
+    margin:12px 0 14px;
+    font-family:"Playfair Display", Georgia, serif;
+    font-size:clamp(30px,3.5vw,44px);
+    font-weight:600;
+    line-height:1.2;
+    color:#f8f4ed;
+}
+
+.home-info-heading p{
+    margin:0;
+    color:#a89988;
+    font-size:14px;
+    line-height:1.8;
+}
+
+/* =========================================
+   HOME - KONTAK
+========================================= */
+
+.home-contact{
+    padding-top:64px;
+    padding-bottom:64px;
+    scroll-margin-top:110px;
+}
+
+.home-contact-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px;
+}
+
+.home-contact-card{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    padding:26px;
+    min-width:0;
+    border:1px solid rgba(226,201,151,.18);
+    border-radius:20px;
+    background:#151515;
+    transition:border-color .25s ease,
+               transform .25s ease;
+}
+
+.home-contact-card:hover{
+    border-color:rgba(226,201,151,.40);
+    transform:translateY(-3px);
+}
+
+.home-contact-icon{
+    width:48px;
+    height:48px;
+    display:grid;
+    place-items:center;
+    margin-bottom:20px;
+    border-radius:13px;
+    border:1px solid rgba(226,201,151,.18);
+    background:rgba(226,201,151,.08);
+    color:#e2c997;
+}
+
+.home-contact-icon svg{
+    width:24px;
+    height:24px;
+}
+
+.home-contact-card h3{
+    margin:0 0 12px;
+    font-family:"Playfair Display", Georgia, serif;
+    font-size:23px;
+    color:#f8f4ed;
+}
+
+.home-contact-card p{
+    margin:0 0 14px;
+    color:#a89988;
+    font-size:14px;
+    overflow-wrap:anywhere;
+}
+
+.home-contact-card strong,
+.home-contact-card a{
+    margin-top:auto;
+    color:#e2c997;
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+}
+
+.home-contact-card a:hover{
+    color:#f8f4ed;
+}
+
+/* =========================================
+   HOME - FAQ
+========================================= */
+
+.home-faq{
+    padding-top:50px;
+    padding-bottom:24px;
+    scroll-margin-top:110px;
+}
+
+.home-faq-list{
+    width:100%;
+    max-width:100%;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+    gap:16px;
+}
+
+.home-faq-item:last-child{
+    grid-column:1 / -1;
+}
+
+.home-faq-item{
+    border:1px solid rgba(226,201,151,.15);
+    border-radius:15px;
+    background:#151515;
+    overflow:hidden;
+}
+
+.home-faq-item[open]{
+    border-color:rgba(226,201,151,.35);
+}
+
+.home-faq-item summary{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    min-height:72px;
+    padding:18px 22px;
+    color:#f8f4ed;
+    font-size:14px;
+    font-weight:600;
+    line-height:1.6;
+    cursor:pointer;
+    list-style:none;
+    transition:color .2s ease,
+               background .2s ease;
+}
+
+.home-faq-item summary:hover{
+    color:#e2c997;
+    background:rgba(226,201,151,.03);
+}
+
+.home-faq-item summary::-webkit-details-marker{
+    display:none;
+}
+
+.home-faq-item summary::after{
+    content:"+";
+    flex-shrink:0;
+    color:#e2c997;
+    font-size:24px;
+    font-weight:400;
+}
+
+.home-faq-item[open] summary::after{
+    content:"−";
+}
+
+.home-faq-item[open] summary{
+    color:#e2c997;
+}
+
+.home-faq-answer{
+    margin:0 22px;
+    padding:16px 0 20px;
+    border-top:1px solid rgba(226,201,151,.12);
+    color:#b8ad9d;
+    font-size:14px;
+    line-height:1.8;
+}
+
+.home-faq-answer strong{
+    color:#e2c997;
+    font-weight:600;
+}
+
+.home-faq-answer p:last-child{
+    margin-bottom:0;
+}
+
+.home-faq-answer p{
+    margin:0 0 10px;
+}
+
+.home-faq-answer a{
+    color:#e2c997;
+    font-weight:600;
+    text-decoration:none;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:900px){
+
+    .home-contact-grid{
+        gap:14px;
+    }
+
+    .home-contact-card{
+        padding:20px;
+    }
+
+    .home-contact-card h3{
+        font-size:20px;
+    }
+}
+
+@media(max-width:700px){
+
+    .home-contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .home-contact{
+        padding-top:40px;
+        padding-bottom:40px;
+    }
+
+    .home-faq{
+        padding-top:40px;
+        padding-bottom:20px;
+    }
+
+    .home-info-heading{
+        margin-bottom:24px;
+    }
+
+    .home-contact-card{
+        padding:22px;
+    }
+
+    .home-address{
+        padding:18px;
+    }
+
+    .home-faq-item summary{
+        padding:18px;
+        font-size:14px;
+    }
+
+    .home-faq-answer{
+        padding:0 18px 18px;
+        font-size:13px;
+    }
+
+    .location-map iframe{
+        height:300px;
+    }
+}
+
+/* RESPONSIVE FAQ - FINAL */
+
+@media(max-width:768px){
+
+    .home-faq-list{
+        grid-template-columns:1fr;
+        gap:12px;
+    }
+
+    .home-faq-item:last-child{
+        grid-column:auto;
+    }
+
+    .home-faq-item summary{
+        min-height:64px;
+        padding:16px 18px;
+        font-size:14px;
+    }
+
+    .home-faq-answer{
+        margin:0 18px;
+        padding:14px 0 18px;
+        font-size:13px;
     }
 }
 

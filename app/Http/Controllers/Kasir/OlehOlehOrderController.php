@@ -7,6 +7,7 @@ use App\Models\OlehOleh;
 use App\Models\Pesanan;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -455,13 +456,10 @@ class OlehOlehOrderController extends Controller
         $items =
             $olehOleh;
 
-        return view(
-            'kasir.pesanan-oleholeh.stock.index',
-            compact(
-                'olehOleh',
-                'items'
-            )
-        );
+        return view('kasir.pos-oleholeh.stok', [
+            'items' => $items,
+            'kasir' => Auth::guard('admin')->user(),
+        ]);
     }
 
     public function updateStock(
@@ -649,70 +647,22 @@ class OlehOlehOrderController extends Controller
         );
     }
 
+    
     private function authorizeKasirOlehOleh(): void
     {
+        $guard = Auth::guard('admin');
 
-        $guard =
-            Auth::guard(
-                'admin'
-            );
-
-        if (
-            !$guard->check()
-        ) {
-
-            abort(
+        if (!$guard->check() || !$guard->user()) {
+            throw new HttpResponseException(
                 redirect()
-                    ->route(
-                        'admin.login'
-                    )
-                    ->with(
-                        'error',
-                        'Silakan login terlebih dahulu.'
-                    )
+                    ->route('login')
+                    ->with('error', 'Silakan login terlebih dahulu.')
             );
         }
 
-        $user =
-            $guard->user();
-
-        if (!$user) {
-
-            $guard->logout();
-
-            request()
-                ->session()
-                ->invalidate();
-
-            request()
-                ->session()
-                ->regenerateToken();
-
-            abort(
-                redirect()
-                    ->route(
-                        'admin.login'
-                    )
-                    ->with(
-                        'error',
-                        'Sesi login tidak valid. Silakan login kembali.'
-                    )
-            );
-        }
-
-        if (
-            trim(
-                (string)
-                $user->role
-            )
-            !==
-            'kasir_oleholeh'
-        ) {
-
-            abort(
-                403,
-                'Anda tidak memiliki akses sebagai Kasir Oleh-Oleh.'
-            );
+        if ($guard->user()->role !== 'kasir_oleholeh') {
+            abort(403, 'Anda tidak memiliki akses sebagai Kasir Oleh-Oleh.');
         }
     }
+
 }

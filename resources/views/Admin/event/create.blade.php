@@ -1169,19 +1169,17 @@ button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
 
                             </label>
 
-
-                            <div class="input-wrapper date-wrapper">
-
-                                <input
-                                    type="date"
-                                    id="tanggal"
-                                    name="tanggal"
-                                    value="{{ old('tanggal') }}"\n                                    min="{{ now()->format('Y-m-d') }}"
-                                    required
-                                >
-
+                            <div class="event-calendar">
+                                @include('Admin.components.calendar', [
+                                    'calendarName' => 'tanggal',
+                                    'calendarLabel' => '',
+                                    'calendarPlaceholder' => 'Pilih tanggal event',
+                                    'calendarRequired' => true,
+                                    'calendarValue' => old('tanggal'),
+                                    'minimumDate' => now('Asia/Jakarta')->toDateString(),
+                                    'calendarHint' => '',
+                                ])
                             </div>
-
 
                             <span class="field-hint">
 

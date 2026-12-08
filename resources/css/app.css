@@ -184,3 +184,319 @@ body{
     }
 }
 
+/* =========================================
+   RESPONSIVE KASIR WAHANA & HTM
+========================================= */
+
+@media (max-width: 768px) {
+
+    body.kasir-wahana .page {
+        width: calc(100% - 28px);
+        margin: 24px auto;
+        min-width: 0;
+    }
+
+    body.kasir-wahana .topbar {
+        padding: 14px 16px;
+        gap: 10px;
+    }
+
+    body.kasir-wahana .brand {
+        font-size: 20px;
+    }
+
+    body.kasir-wahana h1 {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    body.kasir-wahana .panel {
+        padding: 14px;
+        min-width: 0;
+    }
+
+    body.kasir-wahana .filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    body.kasir-wahana .filters .search,
+    body.kasir-wahana .filters select {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+        min-height: 46px;
+    }
+
+    body.kasir-wahana .btn {
+        min-height: 44px;
+        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    body.kasir-wahana .table-wrap {
+        overflow: visible;
+    }
+
+    body.kasir-wahana .table-wrap table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    body.kasir-wahana .table-wrap thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    body.kasir-wahana .table-wrap tbody {
+        display: grid;
+        gap: 16px;
+    }
+
+    body.kasir-wahana .table-wrap tr {
+        display: block;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        background: var(--soft);
+    }
+
+    body.kasir-wahana .table-wrap td {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    body.kasir-wahana .table-wrap td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    body.kasir-wahana .table-wrap td:last-child {
+        border-bottom: 0;
+    }
+
+    body.kasir-wahana .badge {
+        white-space: normal;
+        line-height: 1.6;
+    }
+
+    body.kasir-wahana .detail summary {
+        padding: 12px;
+        min-height: 44px;
+        background: rgba(226,201,151,.08);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    body.kasir-wahana .detail-box {
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+    }
+
+    body.kasir-wahana .detail-box input {
+        font-size: 16px;
+        min-height: 46px;
+    }
+
+    body.kasir-wahana .detail-box .btn {
+        width: 100%;
+    }
+
+    body.kasir-wahana .outlet-stat-value,
+    body.kasir-wahana .outlet-profile-value {
+        overflow-wrap: anywhere;
+    }
+
+    body.kasir-wahana .ticket-modal {
+        width: calc(100% - 28px);
+        max-height: calc(100dvh - 28px);
+        margin: auto;
+        padding: 20px;
+    }
+
+    body.kasir-wahana .pagination a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    body.kasir-wahana .monitoring-grid,
+    body.kasir-wahana .outlet-identity,
+    body.kasir-wahana .outlet-profile-info {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.kasir-wahana .outlet-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.kasir-wahana .outlet-stat-card {
+        padding: 12px;
+    }
+
+    body.kasir-wahana .ticket-modal-actions {
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   RESPONSIVE ADMIN - SHARED
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .admin-main {
+        min-width: 0;
+    }
+
+    .admin-main .table-box,
+    .admin-main .form-card,
+    .admin-main .table-filter-wrapper {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .admin-main .table-responsive {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .admin-main canvas {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .admin-main .top-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .admin-main .header-text-wrapper {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .admin-main .dashboard-title {
+        font-size: clamp(28px, 5vw, 38px);
+        overflow-wrap: anywhere;
+    }
+
+    .admin-main .dashboard-desc {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .admin-main .table-filter-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .admin-main .search-box,
+    .admin-main .page-size-box {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .admin-main .search-box input {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .admin-main .page-size-box {
+        justify-content: space-between;
+    }
+
+    .admin-main .page-size-box select {
+        min-width: 0;
+        max-width: 65%;
+    }
+
+    .admin-main .btn-add {
+        width: 100%;
+        min-height: 48px;
+        justify-content: center;
+    }
+
+    .admin-main .form-card {
+        padding: 22px;
+    }
+
+    .admin-main .form-input,
+    .admin-main .form-select,
+    .admin-main .form-textarea {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    .admin-main .form-group,
+    .admin-main .input-wrap {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .admin-main .pagination-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .admin-main .pagination-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .admin-main .pagination-info {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .admin-main .form-card {
+        padding: 16px;
+    }
+
+    .admin-main .dashboard-title {
+        font-size: 28px;
+    }
+
+    .admin-main .dashboard-desc {
+        font-size: 13px;
+    }
+
+    .admin-main .delete-modal {
+        width: calc(100% - 28px);
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+    }
+}

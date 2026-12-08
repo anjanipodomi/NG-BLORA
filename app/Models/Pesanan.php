@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Pesanan extends Model
 {
@@ -30,12 +31,21 @@ class Pesanan extends Model
         'metode_pembayaran',
         'total_harga',
         'status',
+        'status_refund',
+        'kode_refund',
+        'alasan_refund',
+        'id_admin_refund',
+        'refund_diajukan_pada',
+        'refund_selesai_pada',
     ];
 
     protected $casts = [
         'id_pesanan'  => 'integer',
         'id_user'     => 'integer',
         'total_harga' => 'integer',
+        'id_admin_refund' => 'integer',
+        'refund_diajukan_pada' => 'datetime',
+        'refund_selesai_pada' => 'datetime',
     ];
 
     protected $appends = [
@@ -73,6 +83,182 @@ class Pesanan extends Model
     public function detailPesanans(): HasMany
     {
         return $this->details();
+    }
+
+    public function reservasiOuting(): HasOne
+    {
+        return $this->hasOne(
+            ReservasiOuting::class,
+            'id_pesanan',
+            'id_pesanan'
+        );
+    }
+
+    public function transaksiPembayarans(): HasMany
+    {
+        return $this->hasMany(
+            TransaksiPembayaran::class,
+            'id_pesanan',
+            'id_pesanan'
+        );
+    }
+
+        /*
+    |--------------------------------------------------------------------------
+    | REFUND DAN RESCHEDULE HTM / WAHANA
+    |--------------------------------------------------------------------------
+    */
+
+    public function riwayatPerubahanPesanans(): HasMany
+    {
+        return $this->hasMany(
+            RiwayatPerubahanPesanan::class,
+            'id_pesanan',
+            'id_pesanan'
+        );
+    }
+
+    public function scopePesananHtmWahana(
+        Builder $query
+    ): Builder {
+        return $query
+            ->whereDoesntHave('reservasiOuting')
+            ->whereHas('details', function (Builder $detail) {
+                $detail
+                    ->whereNotNull('id_tiket_wahana')
+                    ->whereNull('id_paket_bundling')
+                    ->whereNull('id_menu')
+                    ->whereNull('id_oleh_oleh');
+            });
+    }
+
+    public function getTotalRefundWahanaAttribute(): int
+    {
+        return (int) $this->transaksiPembayarans()
+            ->where('kanal', 'WEB_WAHANA')
+            ->where('jenis', 'Refund')
+            ->sum('jumlah');
+    }
+
+    public function getTotalPenerimaanWahanaAttribute(): int
+    {
+        return (int) $this->transaksiPembayarans()
+            ->where('kanal', 'WEB_WAHANA')
+            ->where('jenis', 'Penerimaan')
+            ->sum('jumlah');
+    }
+
+    public function getPendapatanBersihWahanaAttribute(): int
+    {
+        return $this->total_penerimaan_wahana
+            - $this->total_refund_wahana;
+    }
+
+    public function getPernahRescheduleAttribute(): bool
+    {
+        return $this->riwayatPerubahanPesanans()
+            ->where('jenis_perubahan', 'Reschedule')
+            ->exists();
+    }
+
+    public function getPernahRefundAttribute(): bool
+    {
+        return $this->riwayatPerubahanPesanans()
+            ->where('jenis_perubahan', 'Refund')
+            ->exists();
+    }
+
+    public function getBisaDikelolaWahanaAttribute(): bool
+    {
+        // Paket Outing tetap dikelola melalui
+        // halaman Reservasi Outing.
+        if ($this->reservasiOuting()->exists()) {
+            return false;
+        }
+
+        // Hanya pesanan QRIS yang telah dibayar.
+        if ($this->metode_pembayaran !== 'QRIS') {
+            return false;
+        }
+
+        if (!in_array(
+            $this->status,
+            ['Lunas', 'Menunggu Pengambilan'],
+            true
+        )) {
+            return false;
+        }
+
+        // Pastikan penerimaan benar-benar tercatat.
+        if (
+            $this->total_penerimaan_wahana <= 0
+            || $this->total_penerimaan_wahana
+                !== (int) $this->total_harga
+        ) {
+            return false;
+        }
+
+        if ($this->total_refund_wahana > 0) {
+            return false;
+        }
+
+        // Ambil seluruh detail, bukan hanya detail
+        // dari outlet yang sedang difilter.
+        $details = $this->details()->get();
+
+        if ($details->isEmpty()) {
+            return false;
+        }
+
+        $hariIni = now('Asia/Jakarta')->toDateString();
+
+        foreach ($details as $detail) {
+
+            // Cegah perubahan terhadap transaksi
+            // yang bercampur dengan produk lain.
+            if (!$detail->isTiketWahanaSatuan()) {
+                return false;
+            }
+
+            if ((int) $detail->qty <= 0) {
+                return false;
+            }
+
+            // Seluruh tiket harus belum digunakan.
+            if ((int) $detail->qty_terpakai > 0) {
+                return false;
+            }
+
+            if ((int) $detail->qty_refund > 0) {
+                return false;
+            }
+
+            if ($detail->status_item === 'Selesai') {
+                return false;
+            }
+
+            if (!$detail->tanggal_kunjungan) {
+                return false;
+            }
+
+            $tanggalKunjungan = $detail
+                ->tanggal_kunjungan
+                ->format('Y-m-d');
+
+            // Perubahan hanya sebelum hari kunjungan.
+            if ($tanggalKunjungan <= $hariIni) {
+                return false;
+            }
+        }
+
+        if (
+            (int) $details->sum('subtotal')
+            !== (int) $this->total_harga
+        ) {
+            return false;
+        }
+
+        return true;
     }
 
     public function scopeMenungguPembayaran(
@@ -182,6 +368,18 @@ class Pesanan extends Model
                 );
             }
         );
+    }
+
+    public function scopePesananOuting(
+        Builder $query
+    ): Builder {
+        return $query->whereHas('reservasiOuting');
+    }
+
+    public function scopeBukanPesananOuting(
+        Builder $query
+    ): Builder {
+        return $query->whereDoesntHave('reservasiOuting');
     }
 
     public function scopePesananBundling(
@@ -506,6 +704,15 @@ class Pesanan extends Model
         return $this->details()
             ->whereNotNull('id_oleh_oleh')
             ->exists();
+    }
+
+    public function isPesananOuting(): bool
+    {
+        if ($this->relationLoaded('reservasiOuting')) {
+            return $this->reservasiOuting !== null;
+        }
+
+        return $this->reservasiOuting()->exists();
     }
 
     public function isPesananBundling(): bool
@@ -1280,7 +1487,7 @@ class Pesanan extends Model
         }
 
         if ($bundling) {
-            $jenis[] = 'Bundling';
+            $jenis[] = 'Paket Outing';
         }
 
         if (empty($jenis)) {
@@ -1304,5 +1511,27 @@ class Pesanan extends Model
     {
         return $this->isMenungguPengambilan()
             && $this->semuaDetailSelesai();
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | PENGUNCIAN PROSES REFUND HTM / WAHANA
+    |--------------------------------------------------------------------------
+    */
+
+    public function isRefundDiproses(): bool
+    {
+        return $this->status_refund === 'Diproses';
+    }
+
+    public function isRefundBerhasil(): bool
+    {
+        return $this->status_refund === 'Berhasil';
+    }
+
+    public function isTerkunciRefund(): bool
+    {
+        return $this->isRefundDiproses()
+            || $this->isRefundBerhasil();
     }
 }

@@ -60,6 +60,20 @@
         ) ||
         request()->is('admin/menu*');
 
+    $isOutlet =
+    str_starts_with(
+        $currentRoute,
+        'admin.outlet.'
+    ) ||
+    request()->is('admin/outlet*');
+
+    $isKasirOutlet =
+        str_starts_with(
+            $currentRoute,
+            'admin.kasir-outlet.'
+        ) ||
+        request()->is('admin/kasir-outlet*');
+
     $isWahana =
         str_starts_with(
             $currentRoute,
@@ -100,12 +114,26 @@
         request()->is('admin/paket-bundling*') ||
         request()->is('admin/bundling*');
 
-    $isEvent =
+        $isReservasiOuting =
         str_starts_with(
             $currentRoute,
-            'admin.event.'
+            'admin.reservasi-outing.'
         ) ||
-        request()->is('admin/event*');
+        request()->is('admin/reservasi-outing*');
+
+        $isRefundReschedule =
+        str_starts_with(
+            $currentRoute,
+            'admin.refund-reschedule.'
+        ) ||
+        request()->is('admin/refund-reschedule*');
+
+        $isEvent =
+            str_starts_with(
+                $currentRoute,
+                'admin.event.'
+            ) ||
+            request()->is('admin/event*');
 
     $dashboardUrl = Route::has(
         'admin.dashboard'
@@ -118,6 +146,18 @@
     )
         ? route('admin.menu.index')
         : url('/admin/menu');
+
+    $outletUrl = Route::has(
+        'admin.outlet.index'
+    )
+        ? route('admin.outlet.index')
+        : url('/admin/outlet');
+
+    $kasirOutletUrl = Route::has(
+        'admin.kasir-outlet.index'
+    )
+        ? route('admin.kasir-outlet.index')
+        : url('/admin/kasir-outlet');
 
     $wahanaUrl = Route::has(
         'admin.tiket-wahana.index'
@@ -160,6 +200,18 @@
                         : url('/admin/paket-bundling')
                 )
         );
+
+        $reservasiOutingUrl = Route::has(
+            'admin.reservasi-outing.index'
+        )
+            ? route('admin.reservasi-outing.index')
+            : url('/admin/reservasi-outing');
+
+        $refundRescheduleUrl = Route::has(
+        'admin.refund-reschedule.index'
+    )
+        ? route('admin.refund-reschedule.index')
+        : url('/admin/refund-reschedule');
 
     $eventUrl = Route::has(
         'admin.event.index'
@@ -280,6 +332,40 @@
         </a>
 
         <a
+            href="{{ $outletUrl }}"
+            class="admin-nav-link {{ $isOutlet ? 'active' : '' }}"
+            aria-current="{{ $isOutlet ? 'page' : 'false' }}"
+        >
+
+            <span class="admin-nav-icon">
+                <i class="fas fa-store"></i>
+            </span>
+
+            <span class="admin-nav-text">
+                Outlet Wahana
+            </span>
+
+        </a>
+
+        {{-- MENU AKUN KASIR OUTLET --}}
+        <a
+            href="{{ $kasirOutletUrl }}"
+            class="admin-nav-link {{ $isKasirOutlet ? 'active' : '' }}"
+            aria-current="{{ $isKasirOutlet ? 'page' : 'false' }}"
+        >
+
+            <span class="admin-nav-icon">
+                <i class="fas fa-user-tie"></i>
+            </span>
+
+            <span class="admin-nav-text">
+                Akun Kasir Outlet
+            </span>
+
+        </a>
+
+
+        <a
             href="{{ $wahanaUrl }}"
             class="admin-nav-link {{ $isWahana ? 'active' : '' }}"
             aria-current="{{ $isWahana ? 'page' : 'false' }}"
@@ -322,7 +408,43 @@
             </span>
 
             <span class="admin-nav-text">
-                Paket Bundling
+                Paket Outing
+            </span>
+
+        </a>
+
+        <a
+            href="{{ $reservasiOutingUrl }}"
+            class="admin-nav-link {{ $isReservasiOuting ? 'active' : '' }}"
+            aria-current="{{ $isReservasiOuting ? 'page' : 'false' }}"
+        >
+
+            <span class="admin-nav-icon">
+                <i class="fas fa-calendar-check"></i>
+            </span>
+
+            <span class="admin-nav-text">
+                Reservasi Outing
+            </span>
+
+        </a>
+
+                {{-- REFUND / RESCHEDULE HTM DAN WAHANA --}}
+
+        <a
+            href="{{ $refundRescheduleUrl }}"
+            class="admin-nav-link {{ $isRefundReschedule ? 'active' : '' }}"
+            aria-current="{{ $isRefundReschedule ? 'page' : 'false' }}"
+            title="Refund/Reschedule HTM/Wahana"
+        >
+
+            <span class="admin-nav-icon">
+                <i class="fas fa-calendar-days"></i>
+            </span>
+
+            <span class="admin-nav-text admin-nav-text-wrap">
+                Refund/Reschedule<br>
+                HTM/Wahana
             </span>
 
         </a>
@@ -439,6 +561,9 @@
 ></div>
 
 <style>
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap");
+
+
 :root{
     --admin-sidebar-width:280px;
 
@@ -947,6 +1072,15 @@
 
 .admin-nav-link.active .admin-nav-text{
     font-weight:600;
+}
+
+.admin-nav-text.admin-nav-text-wrap{
+    white-space:normal;
+    overflow-wrap:anywhere;
+    text-overflow:clip;
+    font-size:13px;
+    line-height:1.45;
+    padding:8px 0;
 }
 
 .admin-sidebar-footer{
@@ -1535,6 +1669,263 @@ body.admin-sidebar-open{
         transition:none !important;
     }
 }
+
+#adminSidebar { font-family: Inter, Arial, sans-serif; line-height: 1.65; }
+#adminSidebar, #adminSidebar *, #adminSidebar *::before, #adminSidebar *::after { box-sizing: border-box; }
+
+/* =========================================================
+   SIDEBAR MOBILE / TABLET
+   Referensi: floating glass sidebar, tidak kepotong
+========================================================= */
+@media (max-width:900px){
+    body .admin-sidebar{
+        position:fixed !important;
+        top:10px !important;
+        left:10px !important;
+        right:auto !important;
+        bottom:10px !important;
+
+        width:min(320px, calc(100vw - 20px)) !important;
+        height:calc(100dvh - 20px) !important;
+        max-height:calc(100dvh - 20px) !important;
+        min-height:0 !important;
+
+        border:1px solid rgba(226,201,151,.16) !important;
+        border-radius:18px !important;
+
+        background:
+            linear-gradient(
+                180deg,
+                rgba(18,18,18,.88) 0%,
+                rgba(10,10,10,.84) 100%
+            ) !important;
+
+        backdrop-filter:blur(22px) saturate(115%) !important;
+        -webkit-backdrop-filter:blur(22px) saturate(115%) !important;
+
+        box-shadow:
+            20px 0 60px rgba(0,0,0,.42),
+            0 16px 45px rgba(0,0,0,.24) !important;
+
+        overflow:hidden !important;
+        isolation:isolate !important;
+
+        transform:translate3d(calc(-100% - 18px),0,0) !important;
+        transition:transform .30s cubic-bezier(.4,0,.2,1) !important;
+
+        z-index:2100 !important;
+    }
+
+    body .admin-sidebar.open{
+        transform:translate3d(0,0,0) !important;
+    }
+
+    body .admin-sidebar-brand{
+        position:relative !important;
+        padding:18px 14px 13px !important;
+        border-bottom:1px solid rgba(255,255,255,.055) !important;
+        background:rgba(0,0,0,.08) !important;
+    }
+
+    body .admin-brand-link{
+        gap:11px !important;
+        padding-right:52px !important;
+    }
+
+    body .admin-brand-logo{
+        width:45px !important;
+        height:45px !important;
+        flex:0 0 45px !important;
+        border-radius:12px !important;
+    }
+
+    body .admin-brand-text strong{
+        font-size:18px !important;
+    }
+
+    body .admin-brand-text span{
+        margin-top:4px !important;
+        font-size:8.5px !important;
+    }
+
+    body .admin-sidebar-close-button{
+        display:flex !important;
+        position:absolute !important;
+        top:14px !important;
+        right:13px !important;
+        width:40px !important;
+        height:40px !important;
+        align-items:center !important;
+        justify-content:center !important;
+        border:1px solid rgba(226,201,151,.13) !important;
+        border-radius:11px !important;
+        background:rgba(255,255,255,.035) !important;
+        color:#e2c997 !important;
+        z-index:4 !important;
+    }
+
+    body .admin-sidebar-user{
+        margin:12px 13px 12px !important;
+        padding:11px !important;
+        border:1px solid rgba(226,201,151,.10) !important;
+        border-radius:14px !important;
+        background:rgba(255,255,255,.028) !important;
+    }
+
+    body .admin-user-avatar{
+        width:40px !important;
+        height:40px !important;
+        flex:0 0 40px !important;
+    }
+
+    body .admin-user-info strong{
+        font-size:14px !important;
+    }
+
+    body .admin-user-info span{
+        font-size:12px !important;
+    }
+
+    body .admin-sidebar-nav{
+        min-height:0 !important;
+        padding:0 10px 8px !important;
+        overflow-x:hidden !important;
+        overflow-y:auto !important;
+        scrollbar-width:thin !important;
+        scrollbar-color:rgba(226,201,151,.22) transparent !important;
+    }
+
+    body .admin-sidebar-nav::-webkit-scrollbar{
+        width:5px;
+    }
+
+    body .admin-sidebar-nav::-webkit-scrollbar-track{
+        background:transparent;
+    }
+
+    body .admin-sidebar-nav::-webkit-scrollbar-thumb{
+        background:rgba(226,201,151,.22);
+        border-radius:999px;
+    }
+
+    body .admin-nav-title{
+        margin:15px 9px 7px !important;
+        font-size:10px !important;
+    }
+
+    body .admin-nav-link{
+        min-height:51px !important;
+        margin:3px 0 !important;
+        padding:0 9px !important;
+        border-radius:11px !important;
+    }
+
+    body .admin-nav-icon{
+        width:36px !important;
+        height:36px !important;
+        flex:0 0 36px !important;
+        font-size:13px !important;
+    }
+
+    body .admin-nav-text{
+        font-size:14.5px !important;
+    }
+
+    body .admin-sidebar-footer{
+        padding:10px 12px max(12px, env(safe-area-inset-bottom)) !important;
+        border-top:1px solid rgba(255,255,255,.055) !important;
+        background:rgba(0,0,0,.20) !important;
+    }
+
+    body .admin-system-status{
+        margin-bottom:7px !important;
+        padding:9px 10px !important;
+        border-radius:10px !important;
+        font-size:11px !important;
+    }
+
+    body .admin-logout-button{
+        min-height:43px !important;
+        padding:0 9px !important;
+        font-size:13.5px !important;
+    }
+
+    body .admin-sidebar-copyright{
+        margin-top:7px !important;
+        padding-top:8px !important;
+        font-size:9px !important;
+    }
+
+    body .admin-sidebar-copyright small{
+        font-size:9px !important;
+    }
+
+    body .admin-sidebar-overlay{
+        z-index:2050 !important;
+        background:rgba(0,0,0,.46) !important;
+        backdrop-filter:blur(3px) !important;
+        -webkit-backdrop-filter:blur(3px) !important;
+    }
+
+    body.admin-sidebar-open{
+        overflow:hidden !important;
+    }
+}
+
+@media (max-width:600px){
+    body .admin-sidebar{
+        top:9px !important;
+        left:9px !important;
+        bottom:9px !important;
+        width:min(320px, calc(100vw - 18px)) !important;
+        height:calc(100dvh - 18px) !important;
+        max-height:calc(100dvh - 18px) !important;
+        border-radius:17px !important;
+    }
+
+    body .admin-sidebar-brand{
+        padding:18px 13px 12px !important;
+    }
+}
+
+@media (max-width:380px){
+    body .admin-sidebar{
+        top:8px !important;
+        left:8px !important;
+        bottom:8px !important;
+        width:min(305px, calc(100vw - 16px)) !important;
+        height:calc(100dvh - 16px) !important;
+        max-height:calc(100dvh - 16px) !important;
+    }
+
+    body .admin-sidebar-brand{
+        padding-left:12px !important;
+        padding-right:12px !important;
+    }
+}
+
+@media (prefers-reduced-motion:reduce){
+    body .admin-sidebar,
+    body .admin-sidebar-overlay{
+        transition:none !important;
+    }
+}
+
+/* Konsistensi ikon sidebar */
+#adminSidebar .admin-nav-icon i {
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    width: 20px;
+    line-height: 1;
+    text-align: center;
+    transform: none !important;
+}
+
+#adminSidebar .admin-nav-icon {
+    transform: none !important;
+}
+
+
 </style>
 
 <script>

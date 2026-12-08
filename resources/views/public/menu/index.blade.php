@@ -32,7 +32,8 @@
             <div class="menu-heading">
 
                 <span class="menu-eyebrow">
-                    Kuliner Noyo Gimbal
+                    Resto 5758 — Noyo Gimbal
+
                 </span>
 
                 <h1 class="menu-title">
@@ -41,9 +42,9 @@
                 </h1>
 
                 <p class="menu-description">
-                    Nikmati berbagai pilihan makanan dan minuman
-                    yang tersedia di Noyo Gimbal untuk melengkapi
-                    pengalaman wisata kamu.
+                    Jelajahi berbagai pilihan makanan dan minuman
+                    dari Resto 5758 Noyo Gimbal untuk melengkapi
+                    pengalaman wisata bersama keluarga dan teman.
                 </p>
 
             </div>
@@ -159,43 +160,6 @@
                                 </option>
 
                             @endforeach
-
-                        </select>
-
-                    </div>
-
-                </div>
-
-                <div class="menu-filter-field">
-
-                    <label
-                        for="sort"
-                        class="menu-filter-label"
-                    >
-                        Urutkan
-                    </label>
-
-                    <div class="menu-select-wrapper">
-
-                        <select
-                            id="sort"
-                            name="sort"
-                            class="menu-form-input menu-auto-submit"
-                        >
-
-                            <option
-                                value="harga_asc"
-                                @selected(request('sort', 'harga_asc') === 'harga_asc')
-                            >
-                                Harga Terendah
-                            </option>
-
-                            <option
-                                value="harga_desc"
-                                @selected(request('sort') === 'harga_desc')
-                            >
-                                Harga Tertinggi
-                            </option>
 
                         </select>
 
@@ -361,80 +325,29 @@
                             @endif
 
                             <div class="menu-card-bottom">
-
-                                <div class="menu-price-wrapper">
-
-                                    <p class="menu-price-label">
-                                        Harga
-                                    </p>
-
-                                    <p class="menu-price">
-                                        Rp {{ number_format($menu->harga, 0, ',', '.') }}
-                                    </p>
-
-                                </div>
-
                                 <div class="menu-card-actions">
-
-                                    <form
-                                        action="{{ route('pesanan.keranjang.tambah') }}"
-                                        method="POST"
-                                        class="menu-cart-form"
+                                    <a
+                                        href="{{ route('public.menu.show', $menu->id_menu) }}"
+                                        class="public-detail-button"
+                                        aria-label="Lihat {{ $menu->nama_menu }}"
+                                        title="Lihat detail menu"
                                     >
-                                        @csrf
-
-                                        <input type="hidden" name="type" value="menu">
-                                        <input type="hidden" name="id" value="{{ $menu->id_menu }}">
-                                        <input type="hidden" name="qty" value="1">
-
-                                        <button
-                                            type="submit"
-                                            class="public-cart-button"
-                                            aria-label="Tambah {{ $menu->nama_menu }} ke keranjang"
-                                            title="Tambah ke keranjang"
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke-width="1.8"
+                                            stroke="currentColor"
+                                            aria-hidden="true"
                                         >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                fill="none"
-                                                viewBox="0 0 24 24"
-                                                stroke-width="1.8"
-                                                stroke="currentColor"
-                                                aria-hidden="true"
-                                            >
-                                                <path
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    d="M2.25 3h1.386c.51 0 .955.343 1.084.837L5.74 6.75m0 0h14.51c.64 0 1.127.59.995 1.216l-1.5 7.125a1.125 1.125 0 0 1-1.1.894H8.04a1.125 1.125 0 0 1-1.1-.894L5.74 6.75Zm2.3 12.375a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm9 0a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"
-                                                />
-                                            </svg>
-                                            
-                                        </button>
-                                    </form>
-
-                                <a
-                                    href="{{ route('public.menu.show', $menu->id_menu) }}"
-                                    class="public-detail-button"
-                                    aria-label="Lihat {{ $menu->nama_menu }}"
-                                >
-
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke-width="1.8"
-                                        stroke="currentColor"
-                                    >
-                                        <path
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                                        />
-                                    </svg>
-
-                                </a>
-
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                                            />
+                                        </svg>
+                                    </a>
                                 </div>
-
                             </div>
 
                         </div>
@@ -823,15 +736,13 @@
 
     }
 
-    .menu-filter-form {
+        .menu-filter-form {
 
         display: grid;
 
         grid-template-columns:
             minmax(0, 1.7fr)
-            minmax(180px, 1fr)
-            minmax(180px, 1fr)
-            auto;
+            minmax(180px, 1fr);
 
         gap: 12px;
 
@@ -1500,28 +1411,6 @@
         border-top: 1px solid var(--border-soft);
     }
 
-    .menu-price-wrapper {
-        min-width: 0;
-        flex: 1;
-    }
-
-    .menu-price-label {
-        margin: 0 0 3px;
-        color: var(--text-dim);
-        font-size: 10px;
-        text-transform: uppercase;
-        letter-spacing: .08em;
-    }
-
-    .menu-price {
-        margin: 0;
-        color: var(--accent);
-        font-size: 17px;
-        line-height: 1.2;
-        font-weight: 700;
-        white-space: nowrap;
-    }
-
     .menu-card-actions {
         flex-shrink: 0;
         display: flex;
@@ -1529,11 +1418,6 @@
         gap: 8px;
     }
 
-    .menu-cart-form {
-        margin: 0;
-    }
-
-    .public-cart-button,
     .public-detail-button {
         min-height: 42px;
 
@@ -1560,26 +1444,6 @@
             color var(--transition),
             transform var(--transition),
             box-shadow var(--transition);
-    }
-
-    .public-cart-button {
-        gap: 7px;
-        padding: 0 13px;
-        white-space: nowrap;
-    }
-
-    .public-cart-button svg {
-        width: 17px;
-        height: 17px;
-        flex-shrink: 0;
-    }
-
-    .public-cart-button:hover {
-        border-color: var(--accent);
-        background: var(--accent);
-        color: var(--bg-primary);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 22px rgba(226,201,151,.12);
     }
 
     .public-detail-button {
@@ -1821,9 +1685,7 @@
 
             grid-template-columns:
                 minmax(0, 1.5fr)
-                minmax(160px, 1fr)
-                minmax(160px, 1fr)
-                auto;
+                minmax(160px, 1fr);
 
         }
 
@@ -1967,19 +1829,9 @@
             gap: 10px;
         }
 
-        .menu-price-label {
-            font-size: 9px;
-        }
-
-        .menu-price {
-            font-size: 15px;
-        }
-
         .menu-card-actions {
             gap: 6px;
         }
-
-        .public-cart-button,
         .public-detail-button {
             min-height: 40px;
             height: 40px;
@@ -1990,18 +1842,6 @@
             width: 40px;
             flex-basis: 40px;
         }
-
-        .public-cart-button {
-            width: 40px;
-            min-width: 40px;
-            padding: 0;
-        }
-
-        .public-cart-button span {
-            display: none;
-        }
-
-        .public-cart-button svg,
         .public-detail-button svg {
             width: 17px;
             height: 17px;
@@ -2097,10 +1937,6 @@
             gap: 8px;
         }
 
-        .menu-price {
-            font-size: 15px;
-        }
-
         .menu-card-actions {
             gap: 6px;
         }
@@ -2164,23 +2000,13 @@
             gap: 7px;
         }
 
-        .menu-price {
-            font-size: 14px;
-        }
-
         .menu-card-actions {
             gap: 5px;
         }
-
-        .public-cart-button,
         .public-detail-button {
             min-height: 38px;
             height: 38px;
-        }
-
-        .public-cart-button {
-            width: 39px;
-            min-width: 39px;
+            border-radius: 11px;
         }
 
         .public-detail-button {
@@ -2228,7 +2054,7 @@
 
                 <p class="footer-description">
                     Temukan berbagai pilihan kuliner, wahana,
-                    oleh-oleh, paket bundling, dan event menarik
+                    oleh-oleh, Paket Outing, dan event menarik
                     di Noyo Gimbal.
                 </p>
 
@@ -2272,7 +2098,7 @@
 
                     <li>
                         <a href="{{ route('public.paketbundling.index') }}">
-                            <span>Paket Bundling</span>
+                            <span>Paket Outing</span>
                             <span class="footer-link-arrow">→</span>
                         </a>
                     </li>
@@ -3099,252 +2925,13 @@
 }
 </style>
 
-<style>
 
-    .menu-cart-popup {
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        background: rgba(0, 0, 0, .58);
-        backdrop-filter: blur(7px);
-        -webkit-backdrop-filter: blur(7px);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transition:
-            opacity .25s ease,
-            visibility .25s ease;
-    }
-
-    .menu-cart-popup.is-visible {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-    }
-
-    .menu-cart-popup-card {
-        width: min(390px, 100%);
-        padding: 28px 26px 24px;
-        border: 1px solid rgba(226, 201, 151, .22);
-        border-radius: 22px;
-        background:
-            linear-gradient(
-                145deg,
-                rgba(27, 27, 27, .98),
-                rgba(12, 12, 12, .98)
-            );
-        box-shadow:
-            0 30px 90px rgba(0, 0, 0, .60),
-            0 0 0 1px rgba(255, 255, 255, .025);
-        text-align: center;
-        transform: translateY(14px) scale(.97);
-        transition: transform .28s cubic-bezier(.2,.7,.2,1);
-    }
-
-    .menu-cart-popup.is-visible .menu-cart-popup-card {
-        transform: translateY(0) scale(1);
-    }
-
-    .menu-cart-popup-icon {
-        width: 58px;
-        height: 58px;
-        margin: 0 auto 17px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid rgba(226, 201, 151, .28);
-        border-radius: 50%;
-        background: rgba(226, 201, 151, .09);
-        color: #e2c997;
-        box-shadow: 0 10px 30px rgba(226, 201, 151, .08);
-    }
-
-    .menu-cart-popup-icon svg {
-        width: 27px;
-        height: 27px;
-    }
-
-    .menu-cart-popup-title {
-        margin: 0;
-        color: #f8f4ed;
-        font-family: 'Playfair Display', Georgia, serif;
-        font-size: 23px;
-        line-height: 1.25;
-        font-weight: 700;
-    }
-
-    .menu-cart-popup-text {
-        margin: 9px auto 0;
-        max-width: 310px;
-        color: #a89988;
-        font-size: 12px;
-        line-height: 1.7;
-    }
-
-    .menu-cart-popup-actions {
-        display: flex;
-        gap: 9px;
-        margin-top: 22px;
-    }
-
-    .menu-cart-popup-button {
-        min-height: 44px;
-        flex: 1;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0 15px;
-        border-radius: 12px;
-        font-family: inherit;
-        font-size: 11px;
-        font-weight: 700;
-        text-decoration: none;
-        cursor: pointer;
-        transition:
-            transform .2s ease,
-            background .2s ease,
-            border-color .2s ease,
-            color .2s ease;
-    }
-
-    .menu-cart-popup-button:hover {
-        transform: translateY(-2px);
-    }
-
-    .menu-cart-popup-button.secondary {
-        border: 1px solid rgba(226, 201, 151, .20);
-        background: rgba(255, 255, 255, .035);
-        color: #d4c9b5;
-    }
-
-    .menu-cart-popup-button.secondary:hover {
-        border-color: rgba(226, 201, 151, .35);
-        background: rgba(226, 201, 151, .06);
-        color: #e2c997;
-    }
-
-    .menu-cart-popup-button.primary {
-        border: 1px solid #e2c997;
-        background: #e2c997;
-        color: #0a0a0a;
-    }
-
-    .menu-cart-popup-button.primary:hover {
-        background: #d4b384;
-        border-color: #d4b384;
-    }
-
-    .public-cart-button.is-loading {
-        opacity: .65;
-        pointer-events: none;
-    }
-
-    .public-cart-button.is-added {
-        border-color: #e2c997;
-        background: #e2c997;
-        color: #0a0a0a;
-    }
-
-    @media (max-width: 480px) {
-        .menu-cart-popup {
-            padding: 16px;
-        }
-
-        .menu-cart-popup-card {
-            padding: 25px 19px 20px;
-            border-radius: 20px;
-        }
-
-        .menu-cart-popup-title {
-            font-size: 21px;
-        }
-
-        .menu-cart-popup-actions {
-            flex-direction: column-reverse;
-        }
-
-        .menu-cart-popup-button {
-            width: 100%;
-        }
-    }
-</style>
-
-<div
-    id="menuCartPopup"
-    class="menu-cart-popup"
-    aria-hidden="true"
->
-    <div
-        class="menu-cart-popup-card"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="menuCartPopupTitle"
-        aria-describedby="menuCartPopupText"
-    >
-
-        <div class="menu-cart-popup-icon">
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke-width="1.8"
-                stroke="currentColor"
-                aria-hidden="true"
-            >
-                <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="m5 12 4 4L19 6"
-                />
-            </svg>
-        </div>
-
-        <h3
-            id="menuCartPopupTitle"
-            class="menu-cart-popup-title"
-        >
-            Berhasil Ditambahkan
-        </h3>
-
-        <p
-            id="menuCartPopupText"
-            class="menu-cart-popup-text"
-        >
-            Pesanan sudah masuk ke keranjang.
-        </p>
-
-        <div class="menu-cart-popup-actions">
-
-            <button
-                type="button"
-                id="menuCartPopupClose"
-                class="menu-cart-popup-button secondary"
-            >
-                Lanjut Belanja
-            </button>
-
-            <a
-                href="{{ route('pesanan.keranjang') }}"
-                class="menu-cart-popup-button primary"
-            >
-                Lihat Keranjang
-            </a>
-
-        </div>
-
-    </div>
-</div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const filterForm = document.getElementById('menuFilterForm');
     const searchInput = document.getElementById('search');
     const categorySelect = document.getElementById('kategori');
-    const sortSelect = document.getElementById('sort');
     const clearSearchButton = document.getElementById('clearSearch');
 
     if (!filterForm) {
@@ -3371,11 +2958,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    if (sortSelect) {
-        sortSelect.addEventListener('change', function () {
-            submitMenuFilter();
-        });
-    }
+
 
     if (searchInput) {
         searchInput.addEventListener('input', function () {
@@ -3417,150 +3000,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
 
-    const cartForms = document.querySelectorAll('.menu-cart-form');
-    const popup = document.getElementById('menuCartPopup');
-    const popupText = document.getElementById('menuCartPopupText');
-    const popupClose = document.getElementById('menuCartPopupClose');
-
-    if (!cartForms.length || !popup) {
-        return;
-    }
-
-    let popupTimer = null;
-
-    function showCartPopup(itemName = '') {
-
-        if (itemName) {
-            popupText.textContent =
-                itemName + ' sudah masuk ke keranjang.';
-        } else {
-            popupText.textContent =
-                'Pesanan sudah masuk ke keranjang.';
-        }
-
-        popup.classList.add('is-visible');
-        popup.setAttribute('aria-hidden', 'false');
-
-        document.body.style.overflow = 'hidden';
-
-        clearTimeout(popupTimer);
-
-        popupTimer = setTimeout(function () {
-            hideCartPopup();
-        }, 4500);
-    }
-
-    function hideCartPopup() {
-
-        clearTimeout(popupTimer);
-
-        popup.classList.remove('is-visible');
-        popup.setAttribute('aria-hidden', 'true');
-
-        document.body.style.overflow = '';
-    }
-
-    if (popupClose) {
-        popupClose.addEventListener('click', hideCartPopup);
-    }
-
-    popup.addEventListener('click', function (event) {
-        if (event.target === popup) {
-            hideCartPopup();
-        }
-    });
-
-    document.addEventListener('keydown', function (event) {
-        if (
-            event.key === 'Escape' &&
-            popup.classList.contains('is-visible')
-        ) {
-            hideCartPopup();
-        }
-    });
-
-    cartForms.forEach(function (form) {
-
-        form.addEventListener('submit', async function (event) {
-
-            event.preventDefault();
-
-            const button = form.querySelector('.public-cart-button');
-
-            if (!button || button.classList.contains('is-loading')) {
-                return;
-            }
-
-            const originalHTML = button.innerHTML;
-
-            const card = form.closest('.public-menu-card');
-            const nameElement = card
-                ? card.querySelector('.menu-card-name a')
-                : null;
-
-            const itemName = nameElement
-                ? nameElement.textContent.trim()
-                : '';
-
-            button.classList.add('is-loading');
-            button.innerHTML = '<span>Menambahkan...</span>';
-
-            try {
-
-                const response = await fetch(form.action, {
-                    method: 'POST',
-                    body: new FormData(form),
-                    headers: {
-                        'X-Requested-With': 'XMLHttpRequest',
-                        'Accept': 'text/html, application/xhtml+xml'
-                    },
-                    credentials: 'same-origin'
-                });
-
-                const finalUrl = response.url || '';
-                const successUrl =
-                    finalUrl.includes('/keranjang');
-
-                if (!response.ok || !successUrl) {
-                    throw new Error(
-                        'Pesanan belum berhasil ditambahkan.'
-                    );
-                }
-
-                button.classList.remove('is-loading');
-                button.classList.add('is-added');
-                button.innerHTML = '<span>✓ Ditambahkan</span>';
-
-                showCartPopup(itemName);
-
-                setTimeout(function () {
-                    button.classList.remove('is-added');
-                    button.innerHTML = originalHTML;
-                }, 1800);
-
-            } catch (error) {
-
-                button.classList.remove('is-loading');
-                button.innerHTML = originalHTML;
-
-                window.alert(
-                    'Pesanan belum berhasil ditambahkan. Silakan coba lagi.'
-                );
-
-                console.error(
-                    'Add to cart error:',
-                    error
-                );
-            }
-
-        });
-
-    });
-
-});
-</script>
 
 @endsection

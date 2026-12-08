@@ -48,6 +48,27 @@ class PaketBundlingController extends Controller
         $menuIds = $this->normalizeIds($validated['menu_ids']);
         $wahanaIds = $this->normalizeIds($validated['wahana_ids']);
 
+        // Ambil HTM yang tersedia secara otomatis.
+        $htmId = TiketWahana::query()
+            ->where('kategori', 'HTM')
+            ->where('status', 'Tersedia')
+            ->orderBy('id_tiket_wahana')
+            ->value('id_tiket_wahana');
+
+        if ($htmId === null) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'wahana_ids' => 'Tiket Masuk (HTM) belum tersedia pada master Tiket Wahana.',
+                ]);
+        }
+
+        // Sertakan HTM dalam komponen Paket Outing.
+        $wahanaIds[] = (int) $htmId;
+
+        // Mencegah komponen tiket tercatat dua kali.
+        $wahanaIds = array_values(array_unique($wahanaIds));
+
         if (!$this->allMenusAvailable($menuIds)) {
             return back()->withInput()->with('error',
                 'Ada menu yang dipilih tetapi sudah tidak tersedia.');
@@ -73,7 +94,7 @@ class PaketBundlingController extends Controller
             $paket = PaketBundling::query()->create([
                 'id_user' => Auth::guard('admin')->id(),
                 'nama_paket' => $validated['nama_paket'],
-                'untuk' => $validated['untuk'],
+                'untuk' => 'TK/SD/SMP',
                 'harga' => $this->normalizePrice($validated['harga']),
                 'deskripsi' => $validated['deskripsi'] ?? null,
                 'gambar' => $gambar,
@@ -87,7 +108,7 @@ class PaketBundlingController extends Controller
 
             return redirect()
                 ->route('admin.paketbundling.index')
-                ->with('success', 'Paket bundling berhasil ditambahkan.');
+                ->with('success', 'Paket Outing berhasil ditambahkan.');
         } catch (Throwable $e) {
             DB::rollBack();
 
@@ -99,7 +120,7 @@ class PaketBundlingController extends Controller
 
             return back()
                 ->withInput()
-                ->with('error', 'Paket bundling gagal ditambahkan. Silakan coba lagi.');
+                ->with('error', 'Paket Outing gagal ditambahkan. Silakan coba lagi.');
         }
     }
 
@@ -154,6 +175,28 @@ class PaketBundlingController extends Controller
         $menuIds = $this->normalizeIds($validated['menu_ids']);
         $wahanaIds = $this->normalizeIds($validated['wahana_ids']);
 
+        // Ambil HTM yang tersedia secara otomatis.
+        $htmId = TiketWahana::query()
+            ->where('kategori', 'HTM')
+            ->where('status', 'Tersedia')
+            ->orderBy('id_tiket_wahana')
+            ->value('id_tiket_wahana');
+
+        if ($htmId === null) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'wahana_ids' => 'Tiket Masuk (HTM) belum tersedia pada master Tiket Wahana.',
+                ]);
+        }
+
+        // Sertakan HTM dalam komponen Paket Outing.
+        $wahanaIds[] = (int) $htmId;
+
+        // Mencegah komponen tiket tercatat dua kali.
+        $wahanaIds = array_values(array_unique($wahanaIds));
+
+
         /*
          * Item yang sudah menjadi bagian paket boleh dipertahankan.
          * Hanya item baru yang wajib berstatus Tersedia.
@@ -197,7 +240,7 @@ class PaketBundlingController extends Controller
 
             $paket->update([
                 'nama_paket' => $validated['nama_paket'],
-                'untuk' => $validated['untuk'],
+                'untuk' => 'TK/SD/SMP',
                 'harga' => $this->normalizePrice($validated['harga']),
                 'deskripsi' => $validated['deskripsi'] ?? null,
                 'gambar' => $gambarBaru,
@@ -219,7 +262,7 @@ class PaketBundlingController extends Controller
 
             return redirect()
                 ->route('admin.paketbundling.index')
-                ->with('success', 'Paket bundling berhasil diperbarui.');
+                ->with('success', 'Paket Outing berhasil diperbarui.');
         } catch (Throwable $e) {
             DB::rollBack();
 
@@ -235,37 +278,33 @@ class PaketBundlingController extends Controller
 
             return back()
                 ->withInput()
-                ->with('error', 'Paket bundling gagal diperbarui. Silakan coba lagi.');
+                ->with('error', 'Paket Outing gagal diperbarui. Silakan coba lagi.');
         }
     }
 
     public function destroy(int $id): RedirectResponse
     {
         $paket = PaketBundling::query()->findOrFail($id);
-        $gambar = $paket->gambar;
 
         try {
-            DB::beginTransaction();
-
-            $paket->menus()->detach();
-            $paket->wahanas()->detach();
-            $paket->delete();
-
-            DB::commit();
-
-            if ($gambar && Storage::disk('public')->exists($gambar)) {
-                Storage::disk('public')->delete($gambar);
-            }
+            $paket->update([
+                'status' => 'Tidak Tersedia',
+            ]);
 
             return redirect()
                 ->route('admin.paketbundling.index')
-                ->with('success', 'Paket bundling berhasil dihapus.');
+                ->with(
+                    'success',
+                    'Paket Outing berhasil dinonaktifkan.'
+                );
+
         } catch (Throwable $e) {
-            DB::rollBack();
             report($e);
 
-            return back()
-                ->with('error', 'Paket bundling gagal dihapus. Silakan coba lagi.');
+            return back()->with(
+                'error',
+                'Paket Outing gagal dinonaktifkan. Silakan coba lagi.'
+            );
         }
     }
 
@@ -273,8 +312,7 @@ class PaketBundlingController extends Controller
     {
         return $request->validate([
             'nama_paket' => ['required', 'string', 'max:255'],
-            'untuk' => ['required', 'in:Anak-anak,Dewasa'],
-            'harga' => ['required', 'numeric', 'min:0'],
+            'harga' => ['required', 'integer', 'min:1', 'max:4294967295'],
             'deskripsi' => ['nullable', 'string'],
             'status' => ['required', 'in:Tersedia,Tidak Tersedia'],
             'gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
@@ -286,24 +324,33 @@ class PaketBundlingController extends Controller
             'wahana_ids.*' => ['integer', 'distinct', 'exists:tiket_wahanas,id_tiket_wahana'],
         ], [
             'nama_paket.required' => 'Nama paket wajib diisi.',
-            'untuk.required' => 'Kategori pengunjung wajib dipilih.',
             'harga.required' => 'Harga paket wajib diisi.',
-            'harga.numeric' => 'Harga paket harus berupa angka.',
-            'harga.min' => 'Harga paket tidak boleh kurang dari 0.',
+            'harga.integer' => 'Harga paket harus berupa bilangan bulat.',
+            'harga.min' => 'Harga Paket Outing harus lebih besar dari Rp0.',
+            'harga.max' => 'Harga Paket Outing melebihi batas yang diperbolehkan.',
             'status.required' => 'Status paket wajib dipilih.',
-
-            'menu_ids.required' => 'Minimal pilih 1 menu untuk paket bundling.',
-            'menu_ids.min' => 'Minimal pilih 1 menu untuk paket bundling.',
+            
+            'menu_ids.required' => 'Minimal pilih 1 menu untuk Paket Outing.',
+            'menu_ids.min' => 'Minimal pilih 1 menu untuk Paket Outing.',
             'menu_ids.*.exists' => 'Menu yang dipilih tidak ditemukan.',
 
-            'wahana_ids.required' => 'Minimal pilih 1 wahana untuk paket bundling.',
-            'wahana_ids.min' => 'Minimal pilih 1 wahana untuk paket bundling.',
+            'wahana_ids.required' => 'Minimal pilih 1 wahana untuk Paket Outing.',
+            'wahana_ids.min' => 'Minimal pilih 1 wahana untuk Paket Outing.',
             'wahana_ids.*.exists' => 'Wahana yang dipilih tidak ditemukan.',
 
             'gambar.image' => 'File gambar harus berupa gambar.',
             'gambar.mimes' => 'Format gambar harus JPG, JPEG, PNG, atau WEBP.',
             'gambar.max' => 'Ukuran gambar maksimal 2 MB.',
         ]);
+    }
+
+    private function memilikiHtm(array $wahanaIds): bool
+    {
+        return TiketWahana::query()
+            ->whereIn('id_tiket_wahana', $wahanaIds)
+            ->where('kategori', 'HTM')
+            ->where('status', 'Tersedia')
+            ->exists();
     }
 
     private function normalizeIds(array $ids): array

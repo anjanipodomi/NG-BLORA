@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class DetailPesanan extends Model
 {
@@ -25,12 +26,16 @@ class DetailPesanan extends Model
         'id_pesanan',
         'id_menu',
         'id_tiket_wahana',
+        'tanggal_kunjungan',
         'id_oleh_oleh',
         'id_paket_bundling',
         'qty',
+        'qty_terpakai',
+        'qty_refund',
         'harga',
         'subtotal',
         'status_item',
+        'catatan',
         'status_menu_bundling',
         'status_wahana_bundling',
         'status_pembayaran_menu_bundling',
@@ -42,9 +47,12 @@ class DetailPesanan extends Model
         'id_pesanan'        => 'integer',
         'id_menu'           => 'integer',
         'id_tiket_wahana'   => 'integer',
+        'tanggal_kunjungan' => 'date',
         'id_oleh_oleh'      => 'integer',
         'id_paket_bundling' => 'integer',
         'qty'               => 'integer',
+        'qty_terpakai'      => 'integer',
+        'qty_refund'        => 'integer',
         'harga'             => 'integer',
         'subtotal'          => 'integer',
     ];
@@ -62,6 +70,203 @@ class DetailPesanan extends Model
         'bundling_wahana_selesai',
         'bundling_selesai',
     ];
+
+        /*
+    |--------------------------------------------------------------------------
+    | REFUND DAN RESCHEDULE HTM / WAHANA
+    |--------------------------------------------------------------------------
+    */
+
+    public function riwayatPerubahanPesanans(): HasMany
+    {
+        return $this->hasMany(
+            RiwayatPerubahanPesanan::class,
+            'id_detail_pesanan',
+            'id_detail_pesanan'
+        );
+    }
+
+    public function isTiketWahanaSatuan(): bool
+    {
+        return $this->id_tiket_wahana !== null
+            && $this->id_paket_bundling === null
+            && $this->id_menu === null
+            && $this->id_oleh_oleh === null;
+    }
+
+    public function getSisaTiketAttribute(): int
+    {
+        $qtyRefund = $this->isTiketWahanaSatuan()
+            ? (int) ($this->qty_refund ?? 0)
+            : 0;
+
+        return max(
+            0,
+            (int) $this->qty
+            - (int) ($this->qty_terpakai ?? 0)
+            - $qtyRefund
+        );
+    }
+
+    public function getQtyHangusAttribute(): int
+    {
+        if (!$this->isTiketWahanaSatuan()) {
+            return 0;
+        }
+
+        if (!$this->tanggal_kunjungan) {
+            return 0;
+        }
+
+        if ($this->pesanan?->isTerkunciRefund()) {
+            return 0;
+        }
+
+        if (!in_array(
+            $this->pesanan?->status,
+            ['Lunas', 'Menunggu Pengambilan', 'Selesai'],
+            true
+        )) {
+            return 0;
+        }
+
+        $tanggalKunjungan = $this->tanggal_kunjungan
+            ->format('Y-m-d');
+
+        $hariIni = now('Asia/Jakarta')->toDateString();
+
+        return $tanggalKunjungan < $hariIni
+            ? $this->sisa_tiket
+            : 0;
+    }
+
+    public function getQtyTersediaAttribute(): int
+    {
+        if (!$this->isTiketWahanaSatuan()) {
+            return 0;
+        }
+
+        if (!$this->tanggal_kunjungan) {
+            return 0;
+        }
+
+        if ($this->pesanan?->isTerkunciRefund()) {
+            return 0;
+        }
+
+        if (!in_array(
+            $this->pesanan?->status,
+            ['Lunas', 'Menunggu Pengambilan'],
+            true
+        )) {
+            return 0;
+        }
+
+        $tanggalKunjungan = $this->tanggal_kunjungan
+            ->format('Y-m-d');
+
+        $hariIni = now('Asia/Jakarta')->toDateString();
+
+        if ($tanggalKunjungan < $hariIni) {
+            return 0;
+        }
+
+        return $this->sisa_tiket;
+    }
+
+    public function getQtyDapatDigunakanAttribute(): int
+    {
+        if (!$this->tanggal_kunjungan) {
+            return 0;
+        }
+
+        $tanggalKunjungan = $this->tanggal_kunjungan
+            ->format('Y-m-d');
+
+        $hariIni = now('Asia/Jakarta')->toDateString();
+
+        if ($tanggalKunjungan !== $hariIni) {
+            return 0;
+        }
+
+        return $this->qty_tersedia;
+    }
+
+    public function getNominalRefundAttribute(): int
+    {
+        return (int) ($this->qty_refund ?? 0)
+            * (int) $this->harga;
+    }
+
+    public function getSubtotalBersihAttribute(): int
+    {
+        return max(
+            0,
+            (int) $this->subtotal - $this->nominal_refund
+        );
+    }
+
+    public function getRefundPenuhAttribute(): bool
+    {
+        return $this->isTiketWahanaSatuan()
+            && (int) $this->qty > 0
+            && (int) ($this->qty_refund ?? 0)
+                === (int) $this->qty;
+    }
+
+    public function getStatusTiketAttribute(): string
+    {
+        if (!$this->isTiketWahanaSatuan()) {
+            return $this->status_item;
+        }
+
+        if ($this->pesanan?->isRefundDiproses()) {
+            return 'Refund Diproses';
+        }
+
+        if (
+            $this->pesanan?->isRefundBerhasil()
+            || $this->refund_penuh
+        ) {
+            return 'Refund Berhasil';
+        }
+
+        $statusPesanan = $this->pesanan?->status;
+
+        if ($statusPesanan === 'Batal') {
+            return 'Dibatalkan';
+        }
+
+        if ($statusPesanan === 'Pembayaran Gagal') {
+            return 'Pembayaran Gagal';
+        }
+
+        if (!in_array(
+            $statusPesanan,
+            ['Lunas', 'Menunggu Pengambilan', 'Selesai'],
+            true
+        )) {
+            return 'Menunggu Pembayaran';
+        }
+
+        if ($this->sisa_tiket === 0) {
+            return 'Sudah Digunakan';
+        }
+
+        if ($this->qty_hangus > 0) {
+            return 'Hangus';
+        }
+
+        if (!$this->tanggal_kunjungan) {
+            return 'Jadwal Belum Tersedia';
+        }
+
+        if ((int) $this->qty_terpakai > 0) {
+            return 'Digunakan Sebagian';
+        }
+
+        return 'Belum Digunakan';
+    }
 
     public function pesanan(): BelongsTo
     {
@@ -268,7 +473,7 @@ class DetailPesanan extends Model
         }
 
         if ($this->isPaketBundling()) {
-            return 'Paket Bundling';
+            return 'Paket Outing';
         }
 
         return 'Tidak Diketahui';
@@ -721,6 +926,21 @@ class DetailPesanan extends Model
         );
     }
 
+    public function getTiketDigunakanSebagianAttribute(): bool
+    {
+        return $this->isTiketWahana()
+            && (int) ($this->qty_terpakai ?? 0) > 0
+            && $this->sisa_tiket > 0;
+    }
+
+    public function getSemuaTiketTerpakaiAttribute(): bool
+    {
+        return $this->isTiketWahana()
+            && (int) $this->qty > 0
+            && (int) ($this->qty_terpakai ?? 0) === (int) $this->qty;
+    }
+
+
     public function calculateSubtotal(): int
     {
         return (int) ($this->qty ?? 0)
@@ -819,7 +1039,7 @@ class DetailPesanan extends Model
     {
         return match ($this->jenis_item) {
             'Tiket Wahana'   => 'Wahana',
-            'Paket Bundling' => 'Bundling',
+            'Paket Outing' => 'Outing',
             'Oleh-Oleh'      => 'Oleh-Oleh',
             'Menu'           => 'Menu',
             default          => '-',
@@ -834,6 +1054,17 @@ class DetailPesanan extends Model
             'jenis_item'        => $this->jenis_item,
             'nama_item'         => $this->nama_item,
             'qty'               => (int) $this->qty,
+            'qty_terpakai'      => (int) ($this->qty_terpakai ?? 0),
+            'sisa_tiket'        => $this->isTiketWahana()
+                ? $this->sisa_tiket
+                : null,
+            'qty_hangus'        => $this->isTiketWahana()
+                ? $this->qty_hangus
+                : null,
+            'qty_tersedia'      => $this->isTiketWahana()
+                ? $this->qty_tersedia
+                : null,
+            'tanggal_kunjungan' => $this->tanggal_kunjungan?->format('Y-m-d'),
             'harga'             => (int) $this->harga,
             'subtotal'          => (int) $this->subtotal,
             'harga_format'      => $this->formatted_harga,

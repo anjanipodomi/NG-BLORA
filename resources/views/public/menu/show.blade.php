@@ -128,20 +128,6 @@
                 </h1>
 
 
-                {{-- PRICE --}}
-                <div class="menu-detail-price-wrapper">
-
-                    <p class="menu-detail-price-label">
-                        Harga
-                    </p>
-
-                    <p class="menu-detail-price">
-                        Rp {{ number_format($menu->harga, 0, ',', '.') }}
-                    </p>
-
-                </div>
-
-
                 {{-- DIVIDER --}}
                 <div class="menu-detail-divider"></div>
 
@@ -298,24 +284,7 @@
 
                     </a>
 
-                    <form
-                        action="{{ route('pesanan.keranjang.tambah') }}"
-                        method="POST"
-                        class="menu-cart-form"
-                    >
-                        @csrf
-                        <input type="hidden" name="type" value="menu">
-                        <input type="hidden" name="id" value="{{ $menu->id_menu }}">
-                        <input type="hidden" name="qty" value="1">
 
-                        <button type="submit" class="menu-cart-button">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.75 4.75h1.56l1.62 10.12a2 2 0 0 0 1.97 1.68h8.72a2 2 0 0 0 1.96-1.6l1.14-5.7H5.02"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20.25h.01M17 20.25h.01"/>
-                            </svg>
-                            <span>Tambah ke Keranjang</span>
-                        </button>
-                    </form>
 
                 </div>
 
@@ -733,55 +702,6 @@
 
         letter-spacing:
             -.035em;
-    }
-
-
-    /* ============================================================
-       PRICE
-       ============================================================ */
-
-    .menu-detail-price-wrapper {
-
-        margin-top:
-            28px;
-    }
-
-
-    .menu-detail-price-label {
-
-        margin-bottom:
-            4px;
-
-        color:
-            var(--text-dim);
-
-        font-size:
-            11px;
-
-        font-weight:
-            500;
-
-        letter-spacing:
-            .10em;
-
-        text-transform:
-            uppercase;
-    }
-
-
-    .menu-detail-price {
-
-        color:
-            var(--accent);
-
-        font-size:
-            31px;
-
-        line-height:
-            1.2;
-
-        font-weight:
-            700;
     }
 
 
@@ -1778,16 +1698,7 @@
             font-size:
                 44px;
         }
-
-
-        .menu-detail-price {
-
-            font-size:
-                28px;
-        }
-
-
-        .menu-detail-image-wrapper,
+.menu-detail-image-wrapper,
         .menu-detail-image {
 
             min-height:
@@ -1914,25 +1825,8 @@
             grid-template-columns: 1fr;
         }
 
-        .menu-back-button,
-        .menu-cart-form,
-        .menu-cart-button {
+        .menu-back-button {
             width: 100%;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .cart-success-popup {
-            padding: 26px 19px 22px;
-            border-radius: 20px;
-        }
-
-        .cart-success-title {
-            font-size: 22px;
-        }
-
-        .cart-success-actions {
-            grid-template-columns: 1fr;
         }
     }
 
@@ -1943,16 +1837,7 @@
             font-size:
                 34px;
         }
-
-
-        .menu-detail-price {
-
-            font-size:
-                25px;
-        }
-
-
-        .menu-detail-description {
+.menu-detail-description {
 
             font-size:
                 13px;
@@ -1968,284 +1853,8 @@
     }
 
 
-    /* ============================================================
-       CART BUTTON
-       ============================================================ */
-
-    .menu-cart-form {
-        margin: 0;
-    }
-
-    .menu-cart-button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        min-height: 48px;
-        padding: 0 21px;
-        border: 1px solid var(--accent);
-        border-radius: 999px;
-        background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-        color: var(--bg-primary);
-        font-size: 12px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all var(--transition);
-        box-shadow: 0 10px 30px rgba(226,201,151,.10);
-    }
-
-    .menu-cart-button:hover {
-        transform: translateY(-2px);
-        background: linear-gradient(135deg, var(--accent-hover), var(--accent-dark));
-        box-shadow: 0 14px 35px rgba(226,201,151,.16);
-    }
-
-    .menu-cart-button:active {
-        transform: translateY(0);
-    }
-
-    .menu-cart-button svg {
-        width: 17px;
-        height: 17px;
-        flex-shrink: 0;
-    }
-
-    /* ============================================================
-       ADD TO CART POPUP
-       ============================================================ */
-
-    .cart-success-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        background: rgba(0,0,0,.68);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-    }
-
-    .cart-success-overlay.is-active {
-        display: flex;
-        animation: cartOverlayIn .2s ease-out;
-    }
-
-    .cart-success-popup {
-        width: min(100%, 410px);
-        padding: 30px 28px 27px;
-        border: 1px solid var(--border-gold-strong);
-        border-radius: 24px;
-        background: #121212;
-        box-shadow: 0 30px 90px rgba(0,0,0,.55);
-        text-align: center;
-        transform: translateY(10px) scale(.97);
-        animation: cartPopupIn .25s cubic-bezier(.2,.7,.2,1) forwards;
-    }
-
-    .cart-success-icon {
-        width: 58px;
-        height: 58px;
-        margin: 0 auto 18px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid rgba(226,201,151,.35);
-        border-radius: 50%;
-        background: rgba(226,201,151,.08);
-        color: var(--accent);
-    }
-
-    .cart-success-icon svg {
-        width: 27px;
-        height: 27px;
-    }
-
-    .cart-success-title {
-        margin: 0;
-        color: var(--text-primary);
-        font-family: 'Playfair Display', Georgia, serif;
-        font-size: 25px;
-        line-height: 1.2;
-        font-weight: 700;
-    }
-
-    .cart-success-text {
-        margin: 10px auto 0;
-        max-width: 330px;
-        color: var(--text-muted);
-        font-size: 13px;
-        line-height: 1.7;
-    }
-
-    .cart-success-text strong {
-        color: var(--text-secondary);
-        font-weight: 600;
-    }
-
-    .cart-success-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin-top: 23px;
-    }
-
-    .cart-popup-button {
-        min-height: 44px;
-        padding: 0 15px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 999px;
-        font-size: 11px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all var(--transition);
-    }
-
-    .cart-popup-continue {
-        border: 1px solid var(--border-gold);
-        background: rgba(226,201,151,.05);
-        color: var(--text-secondary);
-    }
-
-    .cart-popup-continue:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-    }
-
-    .cart-popup-view {
-        border: 1px solid var(--accent);
-        background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-        color: var(--bg-primary);
-    }
-
-    .cart-popup-view:hover {
-        transform: translateY(-2px);
-        background: linear-gradient(135deg, var(--accent-hover), var(--accent-dark));
-    }
-
-    @keyframes cartOverlayIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-    }
-
-    @keyframes cartPopupIn {
-        to { transform: translateY(0) scale(1); }
-    }
 
 </style>
 
-
-{{-- ============================================================
-     CART SUCCESS POPUP
-     ============================================================ --}}
-
-<div class="cart-success-overlay" id="cartSuccessOverlay" aria-hidden="true">
-    <div class="cart-success-popup" role="dialog" aria-modal="true" aria-labelledby="cartSuccessTitle">
-        <div class="cart-success-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 4.5 4.5 10.5-10.5" />
-            </svg>
-        </div>
-
-        <h2 class="cart-success-title" id="cartSuccessTitle">Berhasil Ditambahkan</h2>
-        <p class="cart-success-text" id="cartSuccessText">
-            Pesanan sudah masuk ke keranjang.
-        </p>
-
-        <div class="cart-success-actions">
-            <button type="button" class="cart-popup-button cart-popup-continue" id="cartContinueButton">
-                Lanjut Belanja
-            </button>
-            <a href="{{ route('pesanan.keranjang') }}" class="cart-popup-button cart-popup-view">
-                Lihat Keranjang
-            </a>
-        </div>
-    </div>
-</div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const form = document.querySelector('.menu-cart-form');
-    const overlay = document.getElementById('cartSuccessOverlay');
-    const text = document.getElementById('cartSuccessText');
-    const continueButton = document.getElementById('cartContinueButton');
-
-    if (!form || !overlay) return;
-
-    const originalButtonHTML = form.querySelector('button')?.innerHTML || '';
-
-    function closePopup() {
-        overlay.classList.remove('is-active');
-        overlay.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-    }
-
-    function openPopup() {
-        overlay.classList.add('is-active');
-        overlay.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-    }
-
-    form.addEventListener('submit', async function (event) {
-        event.preventDefault();
-
-        const button = form.querySelector('button[type="submit"]');
-        const menuName = @json($menu->nama_menu);
-
-        if (!button) return;
-
-        button.disabled = true;
-        button.innerHTML = '<span>Menambahkan...</span>';
-
-        try {
-            const response = await fetch(form.action, {
-                method: 'POST',
-                body: new FormData(form),
-                headers: {
-                    'X-Requested-With': 'XMLHttpRequest',
-                    'Accept': 'application/json, text/html;q=0.9, */*;q=0.8'
-                },
-                credentials: 'same-origin'
-            });
-
-            if (!response.ok) {
-                throw new Error('Gagal menambahkan pesanan.');
-            }
-
-            // Controller saat ini melakukan redirect ke /keranjang setelah berhasil.
-            // Jika redirect berhasil diikuti browser, URL akhirnya akan berada di /keranjang.
-            const finalUrl = response.url || '';
-            if (finalUrl && !finalUrl.includes('/keranjang')) {
-                throw new Error('Pesanan belum berhasil ditambahkan.');
-            }
-
-            text.innerHTML = '<strong>' + menuName + '</strong> sudah masuk ke keranjang.';
-            openPopup();
-
-            button.innerHTML = '<span>✓ Ditambahkan</span>';
-        } catch (error) {
-            button.innerHTML = originalButtonHTML;
-            window.alert(error.message || 'Pesanan gagal ditambahkan ke keranjang.');
-        } finally {
-            button.disabled = false;
-        }
-    });
-
-    continueButton.addEventListener('click', closePopup);
-
-    overlay.addEventListener('click', function (event) {
-        if (event.target === overlay) closePopup();
-    });
-
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && overlay.classList.contains('is-active')) {
-            closePopup();
-        }
-    });
-});
-</script>
 
 @endsection

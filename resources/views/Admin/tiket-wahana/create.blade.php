@@ -828,6 +828,110 @@ a{color:inherit}button,input,textarea,select{font:inherit}
 
                     </div>
 
+                    {{-- KATEGORI TIKET --}}
+                    <div class="form-group">
+
+                        <label class="form-label" for="kategori">
+                            Kategori Tiket
+                            <span class="required">*</span>
+                        </label>
+
+                        <div class="input-wrap">
+
+                            <i class="fa-solid fa-layer-group input-icon"></i>
+
+                            <select
+                                name="kategori"
+                                id="kategori"
+                                class="form-select"
+                                required
+                            >
+                                <option value="HTM"
+                                    @selected(old('kategori') === 'HTM')>
+                                    Tiket Masuk (HTM)
+                                </option>
+
+                                <option value="Wahana"
+                                    @selected(old('kategori', 'Wahana') === 'Wahana')>
+                                    Tiket Wahana
+                                </option>
+                            </select>
+
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+
+                        </div>
+
+                        @error('kategori')
+                            <div class="field-error">
+                                {{ $message }}
+                            </div>
+                        @enderror
+
+                    </div>
+
+                    {{-- OUTLET WAHANA --}}
+                    <div class="form-group">
+
+                        <label class="form-label" for="id_outlet">
+                            Outlet Wahana
+                        </label>
+
+                        <div class="input-wrap">
+
+                            <i class="fa-solid fa-store input-icon"></i>
+
+                            <select
+                                name="id_outlet"
+                                id="id_outlet"
+                                class="form-select"
+                            >
+
+                                <option value="">
+                                    -- Pilih Outlet Wahana --
+                                </option>
+
+                                @foreach($outlets as $outlet)
+
+                                    <option
+                                        value="{{ $outlet->id_outlet }}"
+                                        @selected(
+                                            (string) old('id_outlet') ===
+                                            (string) $outlet->id_outlet
+                                        )
+                                    >
+                                        {{ $outlet->nama_outlet }}
+                                    </option>
+
+                                @endforeach
+
+                            </select>
+
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+
+                        </div>
+
+                        <div class="field-helper">
+
+                            <span>
+                                <i class="fa-solid fa-circle-info"></i>
+                                Pilih outlet yang bertanggung jawab mengelola tiket ini.
+                            </span>
+
+                        </div>
+
+                        @error('id_outlet')
+
+                            <small class="field-error">
+
+                                <i class="fa-solid fa-circle-exclamation"></i>
+
+                                {{ $message }}
+
+                            </small>
+
+                        @enderror
+
+                    </div>
                     
 
                     <div class="form-group">

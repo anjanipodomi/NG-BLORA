@@ -48,9 +48,15 @@ class HomeController extends Controller
         | Hanya tiket wahana yang tersedia.
         |
         */
+        $tiketHtm = TiketWahana::query()
+            ->where('status', 'Tersedia')
+            ->where('kategori', 'HTM')
+            ->orderBy('nama_wahana', 'asc')
+            ->get();
 
         $tiketWahanas = TiketWahana::query()
             ->where('status', 'Tersedia')
+            ->where('kategori', 'Wahana')
             ->orderBy('nama_wahana', 'asc')
             ->get();
 
@@ -135,6 +141,7 @@ class HomeController extends Controller
             'public.home',
             compact(
                 'menus',
+                'tiketHtm',
                 'tiketWahanas',
                 'olehOleh',
                 'paketBundlings',

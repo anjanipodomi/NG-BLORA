@@ -1,49 +1,33 @@
+@php
+    $navbarCartQty = collect(session('keranjang', []))
+        ->filter(function ($item) {
+            return is_array($item)
+                && in_array(
+                    $item['type'] ?? '',
+                    ['wahana', 'menu', 'oleh_oleh'],
+                    true
+                );
+        })
+        ->sum(function ($item) {
+            return max(0, (int) ($item['qty'] ?? 0));
+        });
+@endphp
+
 <nav id="public-navbar" class="ng-navbar" aria-label="Navigasi utama">
 
     <div class="ng-navbar-container">
-
-        <a
-            href="{{ url('/login') }}"
-            class="ng-brand"
-            aria-label="Login Noyo Gimbal"
-        >
-            <div class="ng-logo" aria-hidden="true">
-                <img
-                    src="{{ asset('images/logo.png') }}"
-                    alt="Noyo Gimbal"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                >
-
-                <span class="ng-logo-fallback">NG</span>
-            </div>
-
-            <div class="ng-brand-info">
-                <span class="ng-brand-name">Noyo Gimbal</span>
-                <span class="ng-brand-tagline">Wisata & Kuliner Blora</span>
-            </div>
-        </a>
-
+        
         <div class="ng-desktop-navigation">
 
             <a
                 href="{{ route('public.home') }}"
-                class="ng-nav-link {{ request()->routeIs('public.home') ? 'active' : '' }}"
+                class="ng-nav-link {{ request()->routeIs('public.home', 'public.tiket-masuk.*') ? 'active' : '' }}"
             >Home</a>
-
-            <a
-                href="{{ route('public.menu.index') }}"
-                class="ng-nav-link {{ request()->routeIs('public.menu.*') ? 'active' : '' }}"
-            >Menu</a>
 
             <a
                 href="{{ route('public.tiket-wahana.index') }}"
                 class="ng-nav-link {{ request()->routeIs('public.tiket-wahana.*') ? 'active' : '' }}"
             >Wahana</a>
-
-            <a
-                href="{{ route('public.oleholeh.index') }}"
-                class="ng-nav-link {{ request()->routeIs('public.oleholeh.*') ? 'active' : '' }}"
-            >Oleh-Oleh</a>
 
             <a
                 href="{{ route('public.paketbundling.index') }}"
@@ -56,10 +40,16 @@
             >Event</a>
 
             <a
-                href="{{ route('public.home') }}#lokasi"
-                class="ng-nav-link ng-map-link"
-            >Maps</a>
-        </div>
+                href="{{ route('public.oleholeh.index') }}"
+                class="ng-nav-link {{ request()->routeIs('public.oleholeh.*') ? 'active' : '' }}"
+            >Oleh-Oleh</a>
+
+            <a
+                href="{{ route('public.menu.index') }}"
+                class="ng-nav-link {{ request()->routeIs('public.menu.*') ? 'active' : '' }}"
+            >Menu</a>
+
+        </div>    
 
         <div class="ng-desktop-action">
             <a
@@ -73,6 +63,16 @@
                     <circle cx="17.4" cy="19" r="1.2" />
                 </svg>
                 <span>Keranjang</span>
+
+                    <span
+                        class="ng-cart-badge"
+                        data-cart-badge
+                        aria-live="polite"
+                        @if($navbarCartQty === 0) hidden @endif
+                    >
+                        {{ $navbarCartQty }}
+                    </span>
+
             </a>
         </div>
 
@@ -87,6 +87,15 @@
                 <circle cx="9.2" cy="19" r="1.2" />
                 <circle cx="17.4" cy="19" r="1.2" />
             </svg>
+
+            <span
+                class="ng-cart-badge"
+                data-cart-badge
+                aria-live="polite"
+                @if($navbarCartQty === 0) hidden @endif
+            >
+                {{ $navbarCartQty }}
+            </span>
         </a>
 
         <button
@@ -111,72 +120,23 @@
     >
         <div class="ng-mobile-menu-inner">
 
-            <a
-                href="{{ route('public.home') }}"
-                class="ng-mobile-link {{ request()->routeIs('public.home') ? 'active' : '' }}"
-            >
-                <span>Home</span>
-                @if(request()->routeIs('public.home'))
-                    <span class="ng-active-dot" aria-hidden="true"></span>
-                @endif
-            </a>
+            @foreach([
+                ['Home', 'public.home', ['public.home', 'public.tiket-masuk.*']],
+                ['Wahana', 'public.tiket-wahana.index', 'public.tiket-wahana.*'],
+                ['Paket', 'public.paketbundling.index', 'public.paketbundling.*'],
+                ['Event', 'public.event.index', 'public.event.*'],
+                ['Oleh-Oleh', 'public.oleholeh.index', 'public.oleholeh.*'],
+                ['Menu', 'public.menu.index', 'public.menu.*'],
+            ] as [$label, $routeName, $routePattern])
 
-            <a
-                href="{{ route('public.menu.index') }}"
-                class="ng-mobile-link {{ request()->routeIs('public.menu.*') ? 'active' : '' }}"
-            >
-                <span>Menu</span>
-                @if(request()->routeIs('public.menu.*'))
-                    <span class="ng-active-dot" aria-hidden="true"></span>
-                @endif
-            </a>
+                <a
+                    href="{{ route($routeName) }}"
+                    class="ng-mobile-link {{ request()->routeIs(...(array) $routePattern) ? 'active' : '' }}"
+                >
+                    <span>{{ $label }}</span>
+                </a>
 
-            <a
-                href="{{ route('public.tiket-wahana.index') }}"
-                class="ng-mobile-link {{ request()->routeIs('public.tiket-wahana.*') ? 'active' : '' }}"
-            >
-                <span>Wahana</span>
-                @if(request()->routeIs('public.tiket-wahana.*'))
-                    <span class="ng-active-dot" aria-hidden="true"></span>
-                @endif
-            </a>
-
-            <a
-                href="{{ route('public.oleholeh.index') }}"
-                class="ng-mobile-link {{ request()->routeIs('public.oleholeh.*') ? 'active' : '' }}"
-            >
-                <span>Oleh-Oleh</span>
-                @if(request()->routeIs('public.oleholeh.*'))
-                    <span class="ng-active-dot" aria-hidden="true"></span>
-                @endif
-            </a>
-
-            <a
-                href="{{ route('public.paketbundling.index') }}"
-                class="ng-mobile-link {{ request()->routeIs('public.paketbundling.*') ? 'active' : '' }}"
-            >
-                <span>Paket Bundling</span>
-                @if(request()->routeIs('public.paketbundling.*'))
-                    <span class="ng-active-dot" aria-hidden="true"></span>
-                @endif
-            </a>
-
-            <a
-                href="{{ route('public.event.index') }}"
-                class="ng-mobile-link {{ request()->routeIs('public.event.*') ? 'active' : '' }}"
-            >
-                <span>Event</span>
-                @if(request()->routeIs('public.event.*'))
-                    <span class="ng-active-dot" aria-hidden="true"></span>
-                @endif
-            </a>
-
-            <a
-                href="{{ route('public.home') }}#lokasi"
-                class="ng-mobile-link ng-map-link"
-            >
-                <span>Maps</span>
-            </a>
+            @endforeach
 
             <div class="ng-mobile-divider" aria-hidden="true"></div>
 
@@ -245,19 +205,26 @@
         inset: 0 0 auto;
         z-index: 9999;
         width: 100%;
-        background: rgba(10,10,10,.90);
-        border-bottom: 1px solid var(--ng-border-soft);
+        background: linear-gradient(
+            110deg,
+            rgba(28,26,23,.98),
+            rgba(19,19,19,.98),
+            rgba(28,26,23,.98)
+        );
+        border-bottom: 1px solid rgba(226,201,151,.30);
         backdrop-filter: blur(22px) saturate(120%);
         -webkit-backdrop-filter: blur(22px) saturate(120%);
-        box-shadow: 0 8px 28px rgba(0,0,0,.24);
+        box-shadow: 0 8px 28px rgba(0,0,0,.38);
     }
 
     .ng-navbar-container {
+        position: relative;
         width: min(1360px, calc(100% - 48px));
         min-height: 82px;
         margin: 0 auto;
         display: flex;
         align-items: center;
+        justify-content: center;
         gap: 28px;
     }
 
@@ -377,25 +344,14 @@
 
     .ng-nav-link.active {
         color: var(--ng-accent);
-        background: rgba(226,201,151,.085);
-        border-color: var(--ng-border-gold);
-    }
-
-    .ng-nav-link.active::after,
-    .ng-map-link.active::after {
-        content: "";
-        position: absolute;
-        left: 50%;
-        bottom: 6px;
-        width: 5px;
-        height: 5px;
-        transform: translateX(-50%);
-        border-radius: 50%;
-        background: var(--ng-accent);
-        box-shadow: 0 0 12px rgba(226,201,151,.55);
+        background: rgba(226,201,151,.14);
+        border-color: rgba(226,201,151,.38);
+        box-shadow: inset 0 0 14px rgba(226,201,151,.025);
     }
 
     .ng-desktop-action {
+        position: absolute;
+        right: 0;
         flex: 0 0 auto;
     }
 
@@ -430,6 +386,42 @@
         border-color: var(--ng-accent-hover);
         box-shadow: 0 13px 32px rgba(226,201,151,.14);
         outline: none;
+    }
+
+    .ng-cart-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 24px;
+        height: 24px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background: var(--ng-bg-primary);
+        color: var(--ng-accent);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+
+    .ng-cart-badge[hidden] {
+        display: none !important;
+    }
+
+    .ng-mobile-cart {
+        position: relative;
+    }
+
+    .ng-mobile-cart .ng-cart-badge {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        min-width: 21px;
+        height: 21px;
+        background: var(--ng-accent);
+        color: var(--ng-bg-primary);
+        border: 2px solid var(--ng-bg-primary);
+        font-size: 10px;
     }
 
     .ng-cart-icon {
@@ -542,6 +534,13 @@
 
     .ng-mobile-menu.open {
         display: block;
+
+        max-height: calc(100vh - 76px);
+        max-height: calc(100dvh - 76px);
+
+        overflow-y: auto;
+        overscroll-behavior: contain;
+
         animation: ngMobileMenuOpen .22s ease-out;
     }
 
@@ -578,8 +577,8 @@
 
     .ng-mobile-link.active {
         color: var(--ng-accent);
-        background: rgba(226,201,151,.09);
-        border-color: var(--ng-border-gold);
+        background: rgba(226,201,151,.14);
+        border-color: rgba(226,201,151,.38);
     }
 
     .ng-active-dot {
@@ -675,6 +674,7 @@
     @media (max-width: 960px) {
         .ng-navbar-container {
             min-height: 76px;
+            justify-content: space-between;
         }
 
         .ng-desktop-navigation,
@@ -684,7 +684,7 @@
 
         .ng-mobile-cart {
             display: inline-flex;
-            margin-left: auto;
+            margin-left: 0;
         }
 
         .ng-mobile-button {
@@ -810,9 +810,50 @@
         background: rgba(226,201,151,.09);
         border-color: var(--ng-border-gold);
     }
+
+    /* RESPONSIVE NAVBAR REFINEMENT */
+
+    @media (max-width: 640px) {
+
+        .ng-mobile-menu.open {
+            max-height: calc(100vh - 70px);
+            max-height: calc(100dvh - 70px);
+        }
+    }
+
+    @media (max-width: 400px) {
+
+        .ng-mobile-cart,
+        .ng-mobile-button {
+            width: 44px;
+            height: 44px;
+            flex-basis: 44px;
+        }
+    }
+
+    @media (min-width: 961px) {
+
+        .ng-mobile-menu.open {
+            display: none;
+        }
+    }
 </style>
 
 <script>
+
+    window.updateCartBadge = function (quantity) {
+        const total = Math.max(
+            0,
+            Math.floor(Number(quantity) || 0)
+        );
+
+        document.querySelectorAll('[data-cart-badge]')
+            .forEach(function (badge) {
+                badge.textContent = total;
+                badge.hidden = total === 0;
+            });
+    };
+
     document.addEventListener('DOMContentLoaded', function () {
         const button = document.getElementById('ng-mobile-button');
         const menu = document.getElementById('ng-mobile-menu');

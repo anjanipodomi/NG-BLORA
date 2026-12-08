@@ -430,143 +430,28 @@ class AuthController extends Controller
     |
     */
 
-    private function redirectByRole(
-        string $role
-    ) {
+    
+private function redirectByRole(string $role)
+{
+    switch ($role) {
+        case 'admin':
+            return redirect()->route('admin.dashboard');
 
-        /*
-        |--------------------------------------------------------------------------
-        | ADMIN
-        |--------------------------------------------------------------------------
-        */
+        case 'kasir_menu':
+            return redirect()->route('kasir.menu.pos');
 
-        if ($role === 'admin') {
+        case 'kasir_oleholeh':
+            return redirect()->route('kasir.oleholeh.pos');
 
-            if (
-                Route::has(
-                    'admin.dashboard'
-                )
-            ) {
+        case 'kasir_wahana':
+            return redirect()->route('kasir.wahana.satuan.index');
 
-                return redirect()
-                    ->route(
-                        'admin.dashboard'
-                    );
-            }
+        default:
+            Auth::guard('admin')->logout();
 
-
-            return redirect(
-                url('/admin/dashboard')
-            );
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | KASIR MENU
-        |--------------------------------------------------------------------------
-        */
-
-        if ($role === 'kasir_menu') {
-
-            if (
-                Route::has(
-                    'kasir.menu.dashboard'
-                )
-            ) {
-
-                return redirect()
-                    ->route(
-                        'kasir.menu.dashboard'
-                    );
-            }
-
-
-            /*
-            | Fallback URL
-            */
-
-            return redirect(
-                url('/kasir-menu/home')
-            );
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | KASIR WAHANA
-        |--------------------------------------------------------------------------
-        */
-
-        if ($role === 'kasir_wahana') {
-
-            if (
-                Route::has(
-                    'kasir.wahana.dashboard'
-                )
-            ) {
-
-                return redirect()
-                    ->route(
-                        'kasir.wahana.dashboard'
-                    );
-            }
-
-
-            /*
-            | Fallback URL
-            */
-
-            return redirect(
-                url('/kasir-wahana/home')
-            );
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | KASIR OLEH-OLEH
-        |--------------------------------------------------------------------------
-        */
-
-        if ($role === 'kasir_oleholeh') {
-
-            if (
-                Route::has(
-                    'kasir.oleholeh.dashboard'
-                )
-            ) {
-
-                return redirect()
-                    ->route(
-                        'kasir.oleholeh.dashboard'
-                    );
-            }
-
-
-            /*
-            | Fallback URL
-            */
-
-            return redirect(
-                url('/kasir-oleholeh/home')
-            );
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | ROLE TIDAK VALID
-        |--------------------------------------------------------------------------
-        */
-
-        Auth::guard('admin')->logout();
-
-        return redirect()
-            ->route('login')
-            ->with(
-                'error',
-                'Role akun tidak dikenali.'
-            );
+            return redirect()
+                ->route('login')
+                ->with('error', 'Role akun tidak dikenali.');
     }
+}
 }

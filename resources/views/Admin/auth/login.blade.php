@@ -665,15 +665,6 @@ a{
     cursor:pointer;
 }
 
-.forgot-password{
-    color:var(--accent);
-
-    font-size:14px;
-    font-weight:600;
-
-    opacity:.82;
-}
-
 /* =========================================================
    LOGIN BUTTON
 ========================================================= */
@@ -1023,8 +1014,7 @@ a{
         margin-bottom:20px;
     }
 
-    .remember-box,
-    .forgot-password{
+    .remember-box{
         font-size:14px;
     }
 
@@ -1065,7 +1055,7 @@ a{
     }
 
     .input-custom input{
-        font-size:15.5px;
+        font-size:16px;
     }
 
     .login-btn{
@@ -1133,6 +1123,18 @@ a{
     .login-body::after{
         display:none !important;
     }
+}
+
+/* Keep the form accessible on short screens and mobile keyboards. */
+.login-body { overflow-x: hidden; overflow-y: auto; }
+.login-wrapper { flex-shrink: 0; max-width: 100%; }
+.login-options { justify-content: flex-start; }
+.login-alert span, .login-success span { overflow-wrap: anywhere; }
+@media (max-height: 760px) and (min-width: 1101px) {
+    .login-left { padding-top: 90px; padding-bottom: 32px; }
+}
+@media (max-width: 600px) {
+    .login-options { flex-direction: row; align-items: center; }
 }
     </style>
 
@@ -1292,8 +1294,8 @@ a{
                             type="email"
                             name="email"
                             value="{{ old('email') }}"
-                            placeholder="example@gmail.com"
-                            autocomplete="email"
+                            placeholder="nama@noyogimbalblora.com"
+                            autocomplete="username"
                             autofocus
                             required
                         >
@@ -1380,12 +1382,7 @@ a{
                     </label>
 
 
-                    <span
-                        class="forgot-password"
-                        title="Fitur lupa password belum tersedia"
-                    >
-                        Forgot Password?
-                    </span>
+                    
 
                 </div>
 

@@ -5,6 +5,11 @@
 @section('content')
 
 @php
+    $isHtm = $tiketWahana->kategori === 'HTM';
+
+    $detailBackUrl = $isHtm
+        ? route('public.home') . '#htm'
+        : route('public.tiket-wahana.index');
     $statusWahana = trim((string) ($tiketWahana->status ?? ''));
     $wahanaTersedia = strtolower($statusWahana) === 'tersedia';
     $statusWahanaLabel = $statusWahana !== '' ? $statusWahana : 'Tidak diketahui';
@@ -79,8 +84,12 @@
         <div class="wahana-detail-breadcrumb-inner">
             <a href="{{ route('public.home') }}" class="wahana-detail-breadcrumb-link">Home</a>
             <span class="wahana-detail-breadcrumb-separator">/</span>
-            <a href="{{ route('public.tiket-wahana.index') }}" class="wahana-detail-breadcrumb-link">Wahana</a>
-            <span class="wahana-detail-breadcrumb-separator">/</span>
+                        @if (!$isHtm)
+                <a href="{{ route('public.tiket-wahana.index') }}"
+                class="wahana-detail-breadcrumb-link">Wahana</a>
+
+                <span class="wahana-detail-breadcrumb-separator">/</span>
+            @endif
             <span class="wahana-detail-breadcrumb-current">{{ $tiketWahana->nama_wahana }}</span>
         </div>
     </div>
@@ -101,7 +110,7 @@
                     <div class="wahana-detail-image-overlay"></div>
 
                     <div class="wahana-detail-image-category">
-                        <span>Wahana</span>
+                        <span>{{ $isHtm ? 'Tiket Masuk (HTM)' : 'Wahana' }}</span>
                     </div>
                 </div>
             </div>
@@ -109,7 +118,7 @@
             <div class="wahana-detail-information">
 
                 <div class="wahana-detail-category">
-                    Wahana Noyo Gimbal
+                    {{ $isHtm ? 'Tiket Masuk Noyo Gimbal' : 'Wahana Noyo Gimbal' }}
                 </div>
 
                 <h1 class="wahana-detail-title">
@@ -127,7 +136,7 @@
 
                 <div class="wahana-detail-description-section">
                     <h2 class="wahana-detail-description-title">
-                        Ketentuan Wahana
+                        {{ $isHtm ? 'Ketentuan Tiket Masuk' : 'Ketentuan Wahana' }}
                     </h2>
 
                     @if($tiketWahana->ketentuan)
@@ -136,7 +145,9 @@
                         </p>
                     @else
                         <p class="wahana-detail-description wahana-detail-description-empty">
-                            Belum ada ketentuan khusus untuk wahana ini.
+                            {{ $isHtm
+                                ? 'Belum ada ketentuan khusus untuk tiket masuk ini.'
+                                : 'Belum ada ketentuan khusus untuk wahana ini.' }}
                         </p>
                     @endif
                 </div>
@@ -165,7 +176,9 @@
                         </div>
                         <div>
                             <p class="wahana-detail-info-label">Jenis</p>
-                            <p class="wahana-detail-info-value">Tiket Wahana</p>
+                            <p class="wahana-detail-info-value">
+                                {{ $isHtm ? 'Tiket Masuk (HTM)' : 'Tiket Wahana' }}
+                            </p>
                         </div>
                     </div>
 
@@ -173,11 +186,11 @@
 
                 <div class="wahana-detail-actions">
 
-                    <a href="{{ route('public.tiket-wahana.index') }}" class="wahana-back-button">
+                    <a href="{{ $detailBackUrl }}" class="wahana-back-button">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
                         </svg>
-                        <span>Kembali ke Wahana</span>
+                        <span>{{ $isHtm ? 'Kembali ke Beranda' : 'Kembali ke Wahana' }}</span>
                     </a>
 
                     @if($wahanaTersedia)

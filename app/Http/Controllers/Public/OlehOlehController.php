@@ -9,109 +9,65 @@ use Illuminate\View\View;
 
 class OlehOlehController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | INDEX
-    |--------------------------------------------------------------------------
-    | Menampilkan seluruh oleh-oleh yang tersedia untuk public.
-    |
-    | Public hanya dapat melihat data.
-    |--------------------------------------------------------------------------
-    */
-
+    /**
+     * Menampilkan katalog oleh-oleh untuk pengunjung.
+     *
+     * Katalog menampilkan informasi produk dan harga.
+     * Transaksi pembelian dilakukan langsung di lokasi.
+     */
     public function index(Request $request): View
     {
-        /*
-        |--------------------------------------------------------------------------
-        | QUERY
-        |--------------------------------------------------------------------------
-        |
-        | Hanya oleh-oleh dengan status Tersedia
-        | yang ditampilkan kepada public.
-        |
-        */
+        // Tampilkan semua produk, termasuk stok yang habis.
+        $query = OlehOleh::query();
 
-        $query = OlehOleh::query()
-            ->where('status', 'Tersedia');
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | SEARCH
-        |--------------------------------------------------------------------------
-        |
-        | Public dapat mencari berdasarkan:
-        | - nama oleh-oleh
-        | - jenis
-        | - deskripsi
-        |
-        */
-
+        // Pencarian berdasarkan nama, jenis, dan deskripsi.
         if ($request->filled('search')) {
 
             $search = trim(
                 (string) $request->input('search')
             );
 
-            $query->where(function ($q) use ($search) {
+            if ($search !== '') {
 
-                $q->where(
-                    'nama',
-                    'like',
-                    '%' . $search . '%'
-                )
+                $query->where(function ($q) use ($search) {
 
-                ->orWhere(
-                    'jenis',
-                    'like',
-                    '%' . $search . '%'
-                )
+                    $q->where(
+                        'nama',
+                        'like',
+                        '%' . $search . '%'
+                    )
+                    ->orWhere(
+                        'jenis',
+                        'like',
+                        '%' . $search . '%'
+                    )
+                    ->orWhere(
+                        'deskripsi',
+                        'like',
+                        '%' . $search . '%'
+                    );
 
-                ->orWhere(
-                    'deskripsi',
-                    'like',
-                    '%' . $search . '%'
-                );
-            });
+                });
+            }
         }
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | FILTER JENIS
-        |--------------------------------------------------------------------------
-        |
-        | Public dapat memfilter berdasarkan jenis oleh-oleh.
-        |
-        */
-
+        // Filter berdasarkan jenis produk.
         if ($request->filled('jenis')) {
 
             $jenis = trim(
                 (string) $request->input('jenis')
             );
 
-            $query->where(
-                'jenis',
-                $jenis
-            );
+            if ($jenis !== '') {
+
+                $query->where(
+                    'jenis',
+                    $jenis
+                );
+            }
         }
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | SORTING
-        |--------------------------------------------------------------------------
-        |
-        | Pilihan:
-        | - nama_asc
-        | - nama_desc
-        | - harga_asc
-        | - harga_desc
-        | - terbaru
-        |
-        */
-
+        // Pengurutan katalog.
         $sort = $request->input(
             'sort',
             'nama_asc'
@@ -128,7 +84,6 @@ class OlehOlehController extends Controller
 
                 break;
 
-
             case 'harga_asc':
 
                 $query->orderBy(
@@ -137,7 +92,6 @@ class OlehOlehController extends Controller
                 );
 
                 break;
-
 
             case 'harga_desc':
 
@@ -148,7 +102,6 @@ class OlehOlehController extends Controller
 
                 break;
 
-
             case 'terbaru':
 
                 $query->orderByDesc(
@@ -157,7 +110,7 @@ class OlehOlehController extends Controller
 
                 break;
 
-
+            case 'nama_asc':
             default:
 
                 $query->orderBy(
@@ -168,41 +121,17 @@ class OlehOlehController extends Controller
                 break;
         }
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | DATA
-        |--------------------------------------------------------------------------
-        */
-
         $olehOleh = $query->get();
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | JENIS OPTIONS
-        |--------------------------------------------------------------------------
-        |
-        | Mengambil daftar jenis dari data oleh-oleh
-        | yang tersedia agar filter bersifat dinamis.
-        |
-        */
-
+        // Mengambil semua jenis produk untuk pilihan filter.
+        // Jenis tetap tersedia meskipun produknya habis stok.
         $jenisOptions = OlehOleh::query()
-            ->where('status', 'Tersedia')
             ->whereNotNull('jenis')
             ->where('jenis', '!=', '')
             ->select('jenis')
             ->distinct()
             ->orderBy('jenis', 'asc')
             ->pluck('jenis');
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | RETURN VIEW
-        |--------------------------------------------------------------------------
-        */
 
         return view(
             'public.oleholeh.index',
@@ -213,40 +142,14 @@ class OlehOlehController extends Controller
         );
     }
 
-
-    /*
-    |--------------------------------------------------------------------------
-    | SHOW
-    |--------------------------------------------------------------------------
-    | Menampilkan detail satu produk oleh-oleh.
-    |--------------------------------------------------------------------------
-    */
-
+    /**
+     * Menampilkan detail produk oleh-oleh.
+     *
+     * Produk tetap dapat dilihat meskipun stok habis.
+     */
     public function show(int $id): View
     {
-        /*
-        |--------------------------------------------------------------------------
-        | AMBIL OLEH-OLEH
-        |--------------------------------------------------------------------------
-        |
-        | Public hanya dapat melihat produk yang
-        | statusnya masih Tersedia.
-        |
-        */
-
-        $olehOleh = OlehOleh::query()
-            ->where(
-                'status',
-                'Tersedia'
-            )
-            ->findOrFail($id);
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | RETURN VIEW
-        |--------------------------------------------------------------------------
-        */
+        $olehOleh = OlehOleh::findOrFail($id);
 
         return view(
             'public.oleholeh.show',

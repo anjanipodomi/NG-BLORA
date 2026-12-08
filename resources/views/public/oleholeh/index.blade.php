@@ -129,19 +129,7 @@
                                 Semua Jenis
                             </option>
 
-                            @foreach([
-                                'Totebag',
-                                'Baju',
-                                'Celana',
-                                'Topi',
-                                'Gantungan Kunci',
-                                'Ikat Rambut',
-                                'Kacamata',
-                                'Daster',
-                                'Sandal',
-                                'Pajangan Tumbuhan',
-                                'Barongan'
-                            ] as $jenis)
+                            @foreach($jenisOptions as $jenis)
                                 <option
                                     value="{{ $jenis }}"
                                     @selected(request('jenis') === $jenis)
@@ -163,25 +151,28 @@
 
                     <div class="menu-select-wrapper">
 
-                        <select
-                            id="sort"
-                            name="sort"
-                            class="menu-form-input menu-auto-submit"
-                        >
-                            <option
-                                value="price_asc"
-                                @selected(request('sort', 'price_asc') === 'price_asc')
-                            >
-                                Harga Terendah
-                            </option>
-                            <option
-                                value="price_desc"
-                                @selected(request('sort') === 'price_desc')
-                            >
-                                Harga Tertinggi
-                            </option>
-                        </select>
+                    <select
+    id="sort"
+    name="sort"
+    class="menu-form-input menu-auto-submit"
+>
+    <option value="nama_asc"
+        @selected(request('sort', 'nama_asc') === 'nama_asc')>
+        Nama A-Z
+    </option>
 
+    <option value="nama_desc"
+        @selected(request('sort') === 'nama_desc')>
+        Nama Z-A
+    </option>
+
+    <option value="terbaru"
+        @selected(request('sort') === 'terbaru')>
+        Terbaru
+    </option>
+</select>
+
+                    
                     </div>
                 </div>
 </form>
@@ -237,7 +228,7 @@
                             <div class="public-menu-image-wrapper">
 
                                 <img
-                                    src="{{ !empty($item->gambar) ? (filter_var($item->gambar, FILTER_VALIDATE_URL) ? $item->gambar : asset('storage/' . ltrim(preg_replace('#^storage/#', '', $item->gambar), '/'))) : asset('images/no-image.png') }}"
+                                    src="{{ $item->gambar ? asset('storage/' . $item->gambar) : asset('images/no-image.png') }}"
                                     alt="{{ $item->nama }}"
                                     class="public-menu-image"
                                     loading="lazy"
@@ -321,111 +312,16 @@
 
                             <div class="menu-card-bottom">
 
-                                <div class="menu-price-wrapper">
-
-                                    <p class="menu-price-label">
-                                        Harga
-                                    </p>
-
-                                    <p class="menu-price">
-                                        Rp {{ number_format($item->harga, 0, ',', '.') }}
-                                    </p>
-
-                                </div>
+                                
 
                                 <div class="menu-card-actions">
-
-                                    @if($item->stok > 0)
-
-                                        <form
-                                            action="{{ route('pesanan.keranjang.tambah') }}"
-                                            method="POST"
-                                            class="menu-cart-form"
-                                        >
-                                            @csrf
-
-                                            <input
-                                                type="hidden"
-                                                name="type"
-                                                value="oleh_oleh"
-                                            >
-
-                                            <input
-                                                type="hidden"
-                                                name="id"
-                                                value="{{ $item->id_oleh_oleh }}"
-                                            >
-
-                                            <input
-                                                type="hidden"
-                                                name="qty"
-                                                value="1"
-                                            >
-
-                                            <button
-                                                type="submit"
-                                                class="public-cart-button"
-                                                aria-label="Tambah {{ $item->nama }} ke keranjang"
-                                                title="Tambah ke keranjang"
-                                            >
-
-                                                <svg
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                    fill="none"
-                                                    viewBox="0 0 24 24"
-                                                    stroke-width="1.8"
-                                                    stroke="currentColor"
-                                                    aria-hidden="true"
-                                                >
-                                                    <path
-                                                        stroke-linecap="round"
-                                                        stroke-linejoin="round"
-                                                        d="M2.25 3h1.386c.51 0 .955.343 1.084.837L5.74 6.75m0 0h14.51c.64 0 1.127.59.995 1.216l-1.5 7.125a1.125 1.125 0 0 1-1.1.894H8.04a1.125 1.125 0 0 1-1.1-.894L5.74 6.75Zm2.3 12.375a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm9 0a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"
-                                                    />
-                                                </svg>
-
-                                                <span>
-                                                    Tambah
-                                                </span>
-
-                                            </button>
-
-                                        </form>
-
-                                    @else
-
-                                        <span
-                                            class="public-cart-button is-out-of-stock"
-                                            title="Stok habis"
-                                            aria-label="Stok {{ $item->nama }} habis"
-                                        >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                fill="none"
-                                                viewBox="0 0 24 24"
-                                                stroke-width="1.8"
-                                                stroke="currentColor"
-                                            >
-                                                <path
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    d="M2.25 3h1.386c.51 0 .955.343 1.084.837L5.74 6.75m0 0h14.51c.64 0 1.127.59.995 1.216l-1.5 7.125a1.125 1.125 0 0 1-1.1.894H8.04a1.125 1.125 0 0 1-1.1-.894L5.74 6.75Zm2.3 12.375a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm9 0a.75.75 0 1 0 0 1.5.75.75 0 0 0-0 1.5Z"
-                                                />
-                                            </svg>
-
-                                            <span>
-                                                Habis
-                                            </span>
-                                        </span>
-
-                                    @endif
 
                                     <a
                                         href="{{ route('public.oleholeh.show', $item->id_oleh_oleh) }}"
                                         class="public-detail-button"
-                                        aria-label="Lihat {{ $item->nama }}"
+                                        aria-label="Lihat detail {{ $item->nama }}"
+                                        title="Lihat detail"
                                     >
-
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
                                             fill="none"
@@ -439,7 +335,6 @@
                                                 d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
                                             />
                                         </svg>
-
                                     </a>
 
                                 </div>
@@ -1412,7 +1307,7 @@
 
         display: flex;
         align-items: flex-end;
-        justify-content: space-between;
+        justify-content: flex-end;
         gap: 14px;
 
         border-top: 1px solid var(--border-soft);
@@ -3120,342 +3015,64 @@
     }
 </style>
 
-<div
-    id="olehCartPopup"
-    class="oleh-cart-popup"
-    aria-hidden="true"
->
-    <div
-        class="oleh-cart-popup-card"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="olehCartPopupTitle"
-        aria-describedby="olehCartPopupText"
-    >
-
-        <div class="oleh-cart-popup-icon">
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke-width="1.8"
-                stroke="currentColor"
-            >
-                <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="m5 12 4 4L19 6"
-                />
-            </svg>
-        </div>
-
-        <h3
-            id="olehCartPopupTitle"
-            class="oleh-cart-popup-title"
-        >
-            Berhasil Ditambahkan
-        </h3>
-
-        <p
-            id="olehCartPopupText"
-            class="oleh-cart-popup-text"
-        >
-            Pesanan sudah masuk ke keranjang.
-        </p>
-
-        <div class="oleh-cart-popup-actions">
-
-            <button
-                type="button"
-                id="olehCartPopupClose"
-                class="oleh-cart-popup-button secondary"
-            >
-                Lanjut Belanja
-            </button>
-
-            <a
-                href="{{ route('pesanan.keranjang') }}"
-                class="oleh-cart-popup-button primary"
-            >
-                Lihat Keranjang
-            </a>
-
-        </div>
-
-    </div>
-</div>
-
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-
     const form = document.getElementById('olehOlehFilterForm');
 
-    if (form) {
-
-        const search = form.querySelector('[name="search"]');
-        const jenis = form.querySelector('[name="jenis"]');
-        const sort = form.querySelector('[name="sort"]');
-        const clearSearch = document.getElementById('clearOlehOlehSearch');
-
-        let timer = null;
-
-        function submitFilter() {
-            form.submit();
-        }
-
-        if (jenis) {
-            jenis.addEventListener('change', submitFilter);
-        }
-
-        if (sort) {
-            sort.addEventListener('change', submitFilter);
-        }
-
-        if (search) {
-
-            search.addEventListener('input', function () {
-                const hasValue = search.value.trim().length > 0;
-
-                if (clearSearch) {
-                    clearSearch.classList.toggle('is-visible', hasValue);
-                }
-
-                clearTimeout(timer);
-                timer = setTimeout(submitFilter, 500);
-            });
-
-            search.addEventListener('keydown', function (event) {
-
-                if (event.key === 'Enter') {
-
-                    event.preventDefault();
-
-                    clearTimeout(timer);
-
-                    submitFilter();
-
-                }
-
-            });
-
-        }
-
-        if (clearSearch) {
-
-            clearSearch.addEventListener('click', function () {
-
-                if (search) {
-                    search.value = '';
-                }
-
-                clearSearch.classList.remove('is-visible');
-
-                submitFilter();
-
-            });
-
-        }
-
-    }
-
-    const cartForms = document.querySelectorAll('.menu-cart-form');
-    const popup = document.getElementById('olehCartPopup');
-    const popupText = document.getElementById('olehCartPopupText');
-    const popupClose = document.getElementById('olehCartPopupClose');
-
-    if (!cartForms.length || !popup) {
+    if (!form) {
         return;
     }
 
-    let popupTimer = null;
-    let previousFocus = null;
-    let previousBodyOverflow = '';
+    const search = form.querySelector('[name="search"]');
+    const jenis = form.querySelector('[name="jenis"]');
+    const sort = form.querySelector('[name="sort"]');
+    const clearSearch = document.getElementById('clearOlehOlehSearch');
 
-    function showCartPopup(itemName) {
+    let timer = null;
 
-        if (popupText) {
-            popupText.textContent = itemName
-                ? itemName + ' sudah masuk ke keranjang.'
-                : 'Pesanan sudah masuk ke keranjang.';
-        }
-
-        previousFocus = document.activeElement;
-        previousBodyOverflow = document.body.style.overflow;
-        popup.classList.add('is-visible');
-        popup.setAttribute('aria-hidden', 'false');
-
-        document.body.style.overflow = 'hidden';
-
-        if (popupClose) {
-            popupClose.focus();
-        }
-
-        clearTimeout(popupTimer);
-
-        popupTimer = setTimeout(function () {
-            hideCartPopup();
-        }, 4500);
-
+    function submitFilter() {
+        form.submit();
     }
 
-    function hideCartPopup() {
-
-        clearTimeout(popupTimer);
-
-        popup.classList.remove('is-visible');
-        popup.setAttribute('aria-hidden', 'true');
-
-        document.body.style.overflow = previousBodyOverflow;
-
-        if (previousFocus && typeof previousFocus.focus === 'function') {
-            previousFocus.focus();
-        }
-
+    if (jenis) {
+        jenis.addEventListener('change', submitFilter);
     }
 
-    if (popupClose) {
-        popupClose.addEventListener('click', hideCartPopup);
+    if (sort) {
+        sort.addEventListener('change', submitFilter);
     }
 
-    popup.addEventListener('click', function (event) {
+    if (search) {
+        search.addEventListener('input', function () {
+            const hasValue = search.value.trim().length > 0;
 
-        if (event.target === popup) {
-            hideCartPopup();
-        }
-
-    });
-
-    popup.addEventListener('keydown', function (event) {
-        if (event.key !== 'Tab') return;
-
-        const focusable = Array.from(popup.querySelectorAll(
-            'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
-        )).filter(function (element) {
-            return element.offsetParent !== null;
-        });
-
-        if (!focusable.length) return;
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-        }
-    });
-
-    document.addEventListener('keydown', function (event) {
-
-        if (
-            event.key === 'Escape' &&
-            popup.classList.contains('is-visible')
-        ) {
-            hideCartPopup();
-        }
-
-    });
-
-    cartForms.forEach(function (form) {
-
-        form.addEventListener('submit', async function (event) {
-
-            event.preventDefault();
-
-            const button =
-                form.querySelector('.public-cart-button');
-
-            if (
-                !button ||
-                button.classList.contains('is-loading')
-            ) {
-                return;
+            if (clearSearch) {
+                clearSearch.classList.toggle('is-visible', hasValue);
             }
 
-            const originalHTML = button.innerHTML;
-
-            const card =
-                form.closest('.public-menu-card');
-
-            const nameElement =
-                card
-                    ? card.querySelector('.menu-card-name a')
-                    : null;
-
-            const itemName =
-                nameElement
-                    ? nameElement.textContent.trim()
-                    : '';
-
-            button.classList.add('is-loading');
-            button.innerHTML = '<span>Menambahkan...</span>';
-
-            try {
-
-                const response = await fetch(
-                    form.action,
-                    {
-                        method: 'POST',
-                        body: new FormData(form),
-                        headers: {
-                            'X-Requested-With': 'XMLHttpRequest',
-                            'Accept': 'text/html, application/xhtml+xml'
-                        },
-                        credentials: 'same-origin'
-                    }
-                );
-
-                const contentType = response.headers.get('content-type') || '';
-                let requestSucceeded = false;
-
-                if (response.ok && contentType.includes('application/json')) {
-                    const result = await response.json();
-                    requestSucceeded = result.success === true || result.status === 'success';
-                } else if (response.ok && response.redirected) {
-                    const finalUrl = new URL(response.url, window.location.href);
-                    requestSucceeded = finalUrl.pathname.toLowerCase().includes('keranjang');
-                }
-
-                if (!requestSucceeded) {
-                    throw new Error('Pesanan belum berhasil ditambahkan.');
-                }
-
-                button.classList.remove('is-loading');
-                button.classList.add('is-added');
-                button.innerHTML = '<span>✓ Ditambahkan</span>';
-
-                showCartPopup(itemName);
-
-                setTimeout(function () {
-
-                    button.classList.remove('is-added');
-                    button.innerHTML = originalHTML;
-
-                }, 1800);
-
-            } catch (error) {
-
-                button.classList.remove('is-loading');
-                button.innerHTML = originalHTML;
-
-                window.alert(
-                    'Pesanan belum berhasil ditambahkan. Silakan coba lagi.'
-                );
-
-                console.error(
-                    'Add to cart error:',
-                    error
-                );
-
-            }
-
+            clearTimeout(timer);
+            timer = setTimeout(submitFilter, 500);
         });
 
-    });
+        search.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                clearTimeout(timer);
+                submitFilter();
+            }
+        });
+    }
 
+    if (clearSearch) {
+        clearSearch.addEventListener('click', function () {
+            if (search) {
+                search.value = '';
+            }
+
+            clearSearch.classList.remove('is-visible');
+            submitFilter();
+        });
+    }
 });
 </script>
 

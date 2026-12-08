@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Edit Paket Bundling</title>
+    <title>Edit Paket Outing</title>
 
     @vite([
         'resources/css/app.css',
@@ -1603,7 +1603,7 @@ textarea{
     <main class="container-custom" id="editPaketPage">
 
         <header class="page-header">
-            <h1 class="text-gradient">Edit Paket Bundling</h1>
+            <h1 class="text-gradient">Edit Paket Outing</h1>
             <p class="page-description">
                 Perbarui data, status, serta kombinasi menu dan wahana pada paket bundling.
             </p>
@@ -1657,17 +1657,21 @@ textarea{
                                 required
                                 autocomplete="off"
                                 class="form-input"
-                                placeholder="Contoh: Paket Liburan Keluarga"
+                                placeholder="Contoh: Paket Outing 1"
                             >
                         </div>
 
                         <div class="form-two-col">
 
                             <div class="form-field">
-                                <label class="form-label" for="untuk">Untuk</label>
+                                <label class="form-label" for="untuk">
+                                    Jenjang Sekolah
+                                </label>
 
                                 <div class="select-wrap">
-                                    <select id="untuk" name="untuk" required class="form-select">
+                                    <select id="untuk" class="form-select" disabled>
+                                        <option selected>TK / SD / SMP</option>
+                                    </select>
                                         <option value="">Pilih target</option>
 
                                         <option
@@ -1724,9 +1728,15 @@ textarea{
 
                         <div class="form-field">
                             <label class="form-label" for="harga">
-                                Harga Paket
+                                Harga per Rombongan
                                 <span style="color:var(--text-dim);font-size:12px;font-weight:600;">(Rp)</span>
                             </label>
+
+                            <small style="color: var(--text-muted);">
+                                Harga berlaku untuk satu rombongan sekolah
+                                dan sudah termasuk tiket masuk (HTM).
+                            </small>
+
                             <div class="price-wrap">
                                 <span class="price-prefix">Rp</span>
                                 <input
@@ -1742,7 +1752,12 @@ textarea{
                                     maxlength="7"
                                 >
                             </div>
-                            <small class="form-help">Minimal Rp 10.000 dan maksimal Rp 500.000.</small>
+
+                        <small class="form-help">
+                            Masukkan harga keseluruhan untuk satu rombongan.
+                            Harga sudah termasuk HTM dan guide.
+                        </small>
+
                         </div>
 
                         <div class="form-field">
@@ -1796,37 +1811,34 @@ textarea{
 
                         <div class="glass-card side-card">
                             <div class="side-title">
-                                <i class="fas fa-ticket"></i>
-                                <span>Tiket Masuk</span>
+                                <i class="fas fa-circle-check"></i>
+                                <span>Fasilitas Termasuk</span>
                             </div>
 
                             <p class="side-description">
-                                Tentukan harga tiket masuk yang digunakan saat ini. Nilainya dapat diubah kapan saja ketika harga tiket berubah.
+                                Fasilitas berikut otomatis termasuk
+                                dalam setiap Paket Outing.
                             </p>
 
                             <div class="ticket-price-box">
-                                <label class="form-label" for="harga_tiket_masuk">
-                                    Harga Tiket Masuk
-                                </label>
+                                <div style="display:flex;flex-direction:column;gap:12px;color:var(--accent);">
 
-                                <div class="price-wrap">
-                                    <span class="price-prefix">Rp</span>
-                                    <input
-                                        type="text"
-                                        id="harga_tiket_masuk"
-                                        name="harga_tiket_masuk"
-                                        value="{{ old('harga_tiket_masuk', $paketBundling->harga_tiket_masuk ?? '') }}"
-                                        class="form-input price-input"
-                                        inputmode="numeric"
-                                        autocomplete="off"
-                                        required
-                                        placeholder="40.000"
-                                        maxlength="15"
-                                    >
+                                    <div>
+                                        <i class="fas fa-check-circle"></i>
+                                        &nbsp; Tiket Masuk (HTM)
+                                    </div>
+
+                                    <div>
+                                        <i class="fas fa-check-circle"></i>
+                                        &nbsp; Guide / Pemandu Kegiatan
+                                    </div>
+
                                 </div>
 
                                 <small class="form-help">
-                                    Ketik angka saja. Titik ribuan muncul otomatis, misalnya 40000 → 40.000.
+                                    Tidak ada biaya tambahan.
+                                    Seluruh fasilitas sudah termasuk
+                                    dalam harga paket.
                                 </small>
                             </div>
                         </div>
@@ -1871,8 +1883,24 @@ textarea{
                                         >
                                     </div>
 
+                                    <div style="
+                                        padding: 12px 15px;
+                                        margin-bottom: 15px;
+                                        border: 1px solid rgba(226,201,151,.18);
+                                        border-radius: 12px;
+                                        background: rgba(226,201,151,.06);
+                                        color: var(--accent);
+                                        font-size: 13px;
+                                        line-height: 1.6;
+                                    ">
+                                        <i class="fas fa-circle-info"></i>
+                                        Tiket Masuk (HTM) otomatis disertakan dalam
+                                        setiap Paket Outing. Pilih wahana lainnya
+                                        sesuai fasilitas paket yang ditawarkan.
+                                    </div>
+
                                     <div class="multi-options" id="wahanaOptions">
-                                        @forelse($wahanas as $wahana)
+                                        @forelse($wahanas->where('kategori', '!=', 'HTM') as $wahana)
                                             @php
                                                 $wahanaId = $wahana->id_tiket_wahana;
                                                 $wahanaNama =
@@ -2097,7 +2125,7 @@ textarea{
                     </a>
 
                     <button type="submit" class="btn-primary-travel" id="submitButton">
-                        <i class="fas fa-floppy-disk"></i>&nbsp; Update Paket Bundling
+                        <i class="fas fa-floppy-disk"></i>&nbsp; Update Paket Outing
                     </button>
                 </div>
 
@@ -2110,7 +2138,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('formPaketBundling');
 
     const hargaInput = document.getElementById('harga');
-    const ticketPriceInput = document.getElementById('harga_tiket_masuk');
 
     const warning = document.getElementById('componentWarning');
     const jumlahMenu = document.getElementById('jumlahMenu');
@@ -2175,7 +2202,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     attachPriceFormatter(hargaInput);
-    attachPriceFormatter(ticketPriceInput);
 
     function positionDropdown(container) {
         if (!container) return;
@@ -2482,7 +2508,6 @@ document.addEventListener('DOMContentLoaded', function () {
             const selectedWahana = selectionCount('.wahana-checkbox');
 
             const rawHarga = Number(digitsOnly(hargaInput?.value));
-            const rawTicket = Number(digitsOnly(ticketPriceInput?.value));
 
             const status = document.getElementById('status');
 
@@ -2494,24 +2519,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 return;
             }
 
-            if (!ticketPriceInput?.value || !digitsOnly(ticketPriceInput.value)) {
-                event.preventDefault();
-                ticketPriceInput?.focus();
-                alert('Silakan masukkan harga tiket masuk.');
-                return;
-            }
-
-            if (!Number.isFinite(rawTicket) || rawTicket <= 0) {
-                event.preventDefault();
-                ticketPriceInput?.focus();
-                alert('Harga tiket masuk harus berupa angka yang lebih besar dari 0.');
-                return;
-            }
-
-            if (!Number.isFinite(rawHarga) || rawHarga < 10000 || rawHarga > 500000) {
+            if (!Number.isInteger(rawHarga) || rawHarga < 1 || rawHarga > 4294967295) {
                 event.preventDefault();
                 hargaInput?.focus();
-                alert('Harga paket harus minimal Rp 10.000 dan maksimal Rp 500.000.');
+                alert('Masukkan harga paket yang valid dan lebih besar dari Rp 0.');
                 return;
             }
 
@@ -2525,7 +2536,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // Kirim nilai numerik tanpa pemisah titik ke backend.
             hargaInput.value = digitsOnly(hargaInput.value);
-            ticketPriceInput.value = digitsOnly(ticketPriceInput.value);
 
             const submitButton = document.getElementById('submitButton');
             if (submitButton) {

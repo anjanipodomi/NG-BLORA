@@ -356,17 +356,14 @@
                             </label>
 
 
-                            <div class="input-wrapper date-wrapper">
-
-                                <input
-                                    type="date"
-                                    id="tanggal"
-                                    name="tanggal"
-                                    value="{{ old('tanggal', optional($event->tanggal)->format('Y-m-d')) }}"
-                                    required
-                                >
-
-                            </div>
+                            @include('Admin.components.calendar', [
+                                'calendarName' => 'tanggal',
+                                'calendarPlaceholder' => 'Pilih tanggal event',
+                                'calendarRequired' => true,
+                                'calendarValue' => old('tanggal', optional($event->tanggal)->format('Y-m-d')),
+                                'minimumDate' => now('Asia/Jakarta')->toDateString(),
+                                'calendarHint' => '',
+                            ])
 
 
                             <span class="field-hint">
@@ -1303,7 +1300,7 @@
                 function (event)
                 {
                     const tanggalInput = document.getElementById('tanggal');
-                    const today = new Date().toISOString().split('T')[0];
+                    const today = @json(now('Asia/Jakarta')->toDateString());
 
                     if (tanggalInput && tanggalInput.value < today) {
                         event.preventDefault();
@@ -2743,6 +2740,10 @@
                 transition:none !important;
             }
         }
+
+    .event-calendar label {
+    display: none !important;
+}
     </style>
 
 </body>

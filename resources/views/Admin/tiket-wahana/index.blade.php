@@ -101,8 +101,8 @@
                 </h1>
 
                 <p class="dashboard-desc">
-                    Kelola daftar tiket wahana, harga tiket,
-                    ketentuan, gambar, dan status ketersediaan wahana.
+                    Kelola daftar tiket masuk (HTM) dan tiket wahana,
+                    harga tiket, ketentuan, gambar, dan status ketersediaan.
                 </p>
 
             </div>
@@ -230,12 +230,52 @@
                 <input
                     type="text"
                     id="searchTiket"
-                    placeholder="Cari nama wahana..."
+                    placeholder="Cari nama tiket..."
                     autocomplete="off"
                 >
 
             </div>
 
+            <div class="page-size-box kategori-filter-box">
+                <label for="filterKategori">
+                    Kategori
+                </label>
+
+                <select
+                    id="filterKategori"
+                    aria-label="Filter kategori tiket"
+                >
+                    <option value="">Semua Kategori</option>
+                    <option value="HTM">Tiket Masuk (HTM)</option>
+                    <option value="Wahana">Wahana</option>
+                </select>
+            </div>
+
+            <div class="page-size-box outlet-filter-box">
+                <label for="filterOutlet">
+                    Outlet
+                </label>
+
+                <select
+                    id="filterOutlet"
+                    aria-label="Filter outlet wahana"
+                >
+                    <option value="">
+                        Semua Outlet
+                    </option>
+
+                    <option value="unassigned">
+                        Belum Ditentukan
+                    </option>
+
+                    @foreach($outlets as $outlet)
+                        <option value="{{ $outlet->id_outlet }}">
+                            {{ $outlet->nama_outlet }}
+                            {{ $outlet->status !== 'Aktif' ? '(Nonaktif)' : '' }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
             <div class="page-size-box">
                 <label for="itemsPerPage">
                     Tampilkan
@@ -268,7 +308,15 @@
                         <tr>
 
                             <th>
-                                Wahana
+                                Nama Tiket
+                            </th>
+
+                            <th width="140">
+                                Kategori
+                            </th>
+
+                            <th width="200">
+                                Outlet Wahana
                             </th>
 
                             <th>
@@ -300,6 +348,8 @@
                             <tr
                                 class="tiket-row"
                                 data-nama="{{ strtolower($tiket->nama_wahana) }}"
+                                data-kategori="{{ $tiket->kategori ?? 'Wahana' }}"
+                                data-outlet="{{ $tiket->id_outlet ?? 'unassigned' }}"
                             >
 
 
@@ -357,6 +407,53 @@
 
                                     </div>
 
+                                </td>
+
+                                <td>
+                                    @if($tiket->kategori === 'HTM')
+
+                                        <span class="kategori-badge kategori-htm">
+                                            <i class="fas fa-ticket-alt"></i>
+                                            HTM
+                                        </span>
+
+                                    @else
+
+                                        <span class="kategori-badge kategori-wahana">
+                                            <i class="fas fa-ticket-alt"></i>
+                                            Wahana
+                                        </span>
+
+                                    @endif
+                                </td>
+
+                                {{-- OUTLET WAHANA --}}
+                                <td>
+                                    @if($tiket->outlet)
+
+                                        <div class="tiket-outlet-info">
+
+                                            <span class="tiket-outlet-name">
+                                                <i class="fas fa-store"></i>
+                                                {{ $tiket->outlet->nama_outlet }}
+                                            </span>
+
+                                            @if($tiket->outlet->status !== 'Aktif')
+                                                <span class="tiket-outlet-inactive">
+                                                    Outlet Nonaktif
+                                                </span>
+                                            @endif
+
+                                        </div>
+
+                                    @else
+
+                                        <span class="tiket-outlet-empty">
+                                            <i class="fas fa-circle-exclamation"></i>
+                                            Belum ditentukan
+                                        </span>
+
+                                    @endif
                                 </td>
 
 
@@ -474,7 +571,7 @@
                                             type="button"
                                             class="btn-action delete-btn"
                                             onclick="openDeleteModal({{ $tiket->id_tiket_wahana }})"
-                                            title="Hapus Tiket"
+                                            title="Nonakif Tiket"
                                         >
 
                                             <i class="fas fa-trash-can"></i>
@@ -515,7 +612,7 @@
 
                             <tr id="emptyDataRow">
 
-                                <td colspan="5">
+                                <td colspan="7">
 
                                     <div class="empty-state">
 
@@ -564,7 +661,7 @@
                             style="display:none;"
                         >
 
-                            <td colspan="5">
+                            <td colspan="7">
 
                                 <div class="empty-state search-empty">
 
@@ -674,14 +771,15 @@
 
 
             <h3 id="deleteModalTitle">
-                Hapus Tiket?
+                Nonaktif Tiket?
             </h3>
 
 
             <p>
-                Tindakan ini bersifat permanen.
-                Data tiket wahana yang dipilih akan
-                dihapus beserta yang sudah masuk di  bundling.
+                Tiket yang dipilih akan dinonaktifkan
+                dan tidak ditampilkan pada katalog publik.
+                Data tiket dan riwayat transaksi tetap tersimpan.
+                Tiket dapat diaktifkan kembali melalui menu edit.
             </p>
 
 
@@ -705,7 +803,7 @@
                     <i class="fas fa-trash-can"></i>
 
                     <span>
-                        Ya, Hapus
+                        Ya, Nonaktifkan
                     </span>
 
                 </button>
@@ -943,7 +1041,7 @@
 
                             confirmDeleteBtn.innerHTML =
                                 '<i class="fas fa-spinner fa-spin"></i>' +
-                                '<span>Menghapus...</span>';
+                                '<span>Menonaktifkan...</span>';
 
 
                             form.submit();
@@ -1018,6 +1116,11 @@
                         'searchTiket'
                     );
 
+                const filterKategori =
+                    document.getElementById('filterKategori');
+
+                const filterOutlet =
+                    document.getElementById('filterOutlet');
 
                 const tiketRows =
                     Array.from(
@@ -1071,37 +1174,48 @@
                 let currentPage =
                     1;
 
-
                 function getFilteredRows()
                 {
-                    if (!searchTiket) {
-                        return tiketRows;
-                    }
+                    const keyword = searchTiket
+                        ? searchTiket.value.toLowerCase().trim()
+                        : '';
 
-                    const keyword =
-                        searchTiket.value
-                            .toLowerCase()
-                            .trim();
+                    const kategori = filterKategori
+                        ? filterKategori.value
+                        : '';
 
-                    if (!keyword) {
-                        return tiketRows;
-                    }
+                    const outlet = filterOutlet
+                        ? filterOutlet.value
+                        : '';
 
-                    return tiketRows.filter(
-                        function (row) {
+                    return tiketRows.filter(function (row) {
 
-                            const nama =
-                                (
-                                    row.dataset.nama ||
-                                    ''
-                                ).toLowerCase();
+                        const nama =
+                            (row.dataset.nama || '').toLowerCase();
 
-                            return nama.includes(keyword);
+                        const kategoriTiket =
+                            row.dataset.kategori || 'Wahana';
 
-                        }
-                    );
+                        const outletTiket =
+                            row.dataset.outlet || 'unassigned';
+
+                        const cocokNama =
+                            nama.includes(keyword);
+
+                        const cocokKategori =
+                            kategori === '' ||
+                            kategoriTiket === kategori;
+
+                        const cocokOutlet =
+                            outlet === '' ||
+                            outletTiket === outlet;
+
+                        return cocokNama &&
+                            cocokKategori &&
+                            cocokOutlet;
+
+                    });
                 }
-
 
                 function renderButtons(totalPages)
                 {
@@ -1283,17 +1397,28 @@
                         }
                     );
 
-                    if (searchEmptyRow) {
-                        if (
-                            searchTiket &&
-                            searchTiket.value.trim() !== '' &&
-                            totalItems === 0
-                        ) {
-                            searchEmptyRow.style.display = '';
-                        } else {
-                            searchEmptyRow.style.display = 'none';
-                        }
+                    if (searchEmptyRow) { 
+                    const adaPencarian =
+                        searchTiket &&
+                        searchTiket.value.trim() !== '';
+
+                    const adaFilter =
+                        (filterKategori &&
+                            filterKategori.value !== '') ||
+                        (filterOutlet &&
+                            filterOutlet.value !== '');
+
+                    if (
+                        (adaPencarian || adaFilter) &&
+                        totalItems === 0 &&
+                        tiketRows.length > 0
+                    ) {
+                        searchEmptyRow.style.display = '';
+                    } else {
+                        searchEmptyRow.style.display = 'none';
                     }
+
+                }
 
                     renderButtons(totalPages);
 
@@ -1374,6 +1499,32 @@
                 if (searchTiket) {
                     searchTiket.addEventListener(
                         'input',
+                        function () {
+
+                            currentPage = 1;
+
+                            renderPagination();
+
+                        }
+                    );
+                }
+
+                if (filterKategori) {
+                    filterKategori.addEventListener(
+                        'change',
+                        function () {
+
+                            currentPage = 1;
+
+                            renderPagination();
+
+                        }
+                    );
+                }
+
+                if (filterOutlet) {
+                    filterOutlet.addEventListener(
+                        'change',
                         function () {
 
                             currentPage = 1;
@@ -1730,7 +1881,7 @@
 
         .table-filter-wrapper{
             display:grid;
-            grid-template-columns:minmax(0,1fr) auto;
+            grid-template-columns:minmax(0,1fr) auto auto auto;
             align-items:center;
             gap:14px;
             margin-bottom:22px;
@@ -1848,7 +1999,7 @@
 
         .custom-table{
             width:100%;
-            min-width:980px;
+            min-width:1100px;
             border-collapse:separate;
             border-spacing:0;
             text-align:left;
@@ -1992,6 +2143,35 @@
             font-size:12px;
             font-weight:700;
         }
+
+        .kategori-badge{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap:7px;
+        padding:7px 12px;
+        border:1px solid transparent;
+        border-radius:var(--radius-full);
+        font-size:12px;
+        font-weight:750;
+        white-space:nowrap;
+    }
+
+    .kategori-htm{
+        color:var(--accent);
+        background:rgba(226,201,151,.10);
+        border-color:rgba(226,201,151,.25);
+    }
+
+    .kategori-wahana{
+        color:var(--text-secondary);
+        background:rgba(255,255,255,.045);
+        border-color:rgba(255,255,255,.10);
+    }
+
+    .kategori-filter-box select{
+        min-width:145px;
+    }
 
         .status-badge{
             display:inline-flex;
@@ -2896,6 +3076,120 @@
     .admin-sidebar-overlay{
         transition:none !important;
     }
+}
+
+/* =========================================================
+   OUTLET WAHANA
+========================================================= */
+
+.outlet-filter-box{
+    min-width:0;
+}
+
+.outlet-filter-box select{
+    min-width:150px;
+    max-width:220px;
+}
+
+.outlet-filter-box select option{
+    background:#151515;
+    color:var(--text-primary);
+}
+
+.tiket-outlet-info{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:6px;
+    min-width:150px;
+}
+
+.tiket-outlet-name{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:var(--accent);
+    font-size:13px;
+    font-weight:700;
+    line-height:1.5;
+}
+
+.tiket-outlet-name i{
+    color:var(--accent-dark);
+    font-size:12px;
+    flex-shrink:0;
+}
+
+.tiket-outlet-empty{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    color:var(--text-muted);
+    font-size:12px;
+    font-style:italic;
+    white-space:nowrap;
+}
+
+.tiket-outlet-empty i{
+    color:var(--accent-dark);
+    font-size:11px;
+}
+
+.tiket-outlet-inactive{
+    color:#ef9999;
+    font-size:11px;
+    font-weight:600;
+}
+
+.custom-table{
+    min-width:1280px;
+}
+
+/* RESPONSIVE FILTER */
+
+@media (max-width:1500px){
+
+    .table-filter-wrapper{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+
+    .table-filter-wrapper .search-box{
+        grid-column:1 / -1;
+    }
+
+    .table-filter-wrapper .page-size-box{
+        min-width:0;
+        justify-content:space-between;
+    }
+
+    .table-filter-wrapper .page-size-box select{
+        flex:1;
+        min-width:0;
+        max-width:100%;
+    }
+
+}
+
+@media (max-width:768px){
+
+    .table-filter-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .outlet-filter-box{
+        width:100%;
+        justify-content:space-between;
+    }
+
+    .outlet-filter-box select{
+        min-width:110px;
+        max-width:70%;
+    }
+
+    .custom-table{
+        min-width:1100px;
+    }
+
 }
 
 </style>

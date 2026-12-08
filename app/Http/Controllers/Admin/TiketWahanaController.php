@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\TiketWahana;
+use App\Models\Outlet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
 
@@ -21,12 +21,17 @@ class TiketWahanaController extends Controller
     public function index()
     {
         $tiketWahanas = TiketWahana::query()
+            ->with('outlet')
             ->orderByDesc('id_tiket_wahana')
+            ->get();
+
+        $outlets = Outlet::query()
+            ->orderBy('nama_outlet')
             ->get();
 
         return view(
             'admin.tiket-wahana.index',
-            compact('tiketWahanas')
+            compact('tiketWahanas', 'outlets')
         );
     }
 
@@ -39,7 +44,15 @@ class TiketWahanaController extends Controller
 
     public function create()
     {
-        return view('admin.tiket-wahana.create');
+        $outlets = Outlet::query()
+            ->where('status', 'Aktif')
+            ->orderBy('nama_outlet')
+            ->get();
+
+        return view(
+            'admin.tiket-wahana.create',
+            compact('outlets')
+        );
     }
 
 
@@ -73,10 +86,22 @@ class TiketWahanaController extends Controller
         ]);
 
         $validated = $request->validate([
+            'id_outlet' => [
+                'nullable',
+                'integer',
+                'exists:outlets,id_outlet',
+            ],
+
             'nama_wahana' => [
                 'required',
                 'string',
                 'max:255',
+            ],
+
+            'kategori' => [
+                'sometimes',
+                'required',
+                'in:HTM,Wahana',
             ],
 
             'harga' => [
@@ -150,15 +175,23 @@ class TiketWahanaController extends Controller
     public function edit($id)
     {
         $tiketWahana = TiketWahana::query()
-            ->where(
-                'id_tiket_wahana',
-                $id
-            )
+            ->where('id_tiket_wahana', $id)
             ->firstOrFail();
+
+        $outlets = Outlet::query()
+            ->where(function ($query) use ($tiketWahana) {
+                $query->where('status', 'Aktif')
+                    ->orWhere(
+                        'id_outlet',
+                        $tiketWahana->id_outlet
+                    );
+            })
+            ->orderBy('nama_outlet')
+            ->get();
 
         return view(
             'admin.tiket-wahana.edit',
-            compact('tiketWahana')
+            compact('tiketWahana', 'outlets')
         );
     }
 
@@ -191,10 +224,22 @@ class TiketWahanaController extends Controller
         ]);
 
         $validated = $request->validate([
+            'id_outlet' => [
+                'nullable',
+                'integer',
+                'exists:outlets,id_outlet',
+            ],
+
             'nama_wahana' => [
                 'required',
                 'string',
                 'max:255',
+            ],
+
+            'kategori' => [
+                'sometimes',
+                'required',
+                'in:HTM,Wahana',
             ],
 
             'harga' => [
@@ -299,307 +344,22 @@ class TiketWahanaController extends Controller
     |
     */
 
+
     public function destroy($id)
     {
         $tiketWahana = TiketWahana::query()
-            ->where(
-                'id_tiket_wahana',
-                $id
-            )
+            ->where('id_tiket_wahana', $id)
             ->firstOrFail();
 
-        $tiketId = (int) $tiketWahana->id_tiket_wahana;
-        $gambar = $tiketWahana->gambar;
+        $tiketWahana->update([
+            'status' => 'Tidak Tersedia',
+        ]);
 
-        try {
-            DB::transaction(function () use ($tiketId) {
-
-                /*
-                |--------------------------------------------------------------------------
-                | HAPUS SEMUA CHILD RECORD
-                |--------------------------------------------------------------------------
-                |
-                | Foreign key checks tetap aktif.
-                | Child dihapus lebih dahulu, baru parent.
-                |
-                */
-
-                $this->deleteChildrenRecursively(
-                    'tiket_wahanas',
-                    'id_tiket_wahana',
-                    $tiketId
-                );
-
-
-                /*
-                |--------------------------------------------------------------------------
-                | HAPUS TIKET UTAMA
-                |--------------------------------------------------------------------------
-                */
-
-                DB::table('tiket_wahanas')
-                    ->where(
-                        'id_tiket_wahana',
-                        $tiketId
-                    )
-                    ->delete();
-            });
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | HAPUS GAMBAR
-            |--------------------------------------------------------------------------
-            */
-
-            if (
-                $gambar &&
-                Storage::disk('public')->exists($gambar)
-            ) {
-                Storage::disk('public')->delete($gambar);
-            }
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | SUCCESS
-            |--------------------------------------------------------------------------
-            */
-
-            return redirect()
-                ->route('admin.tiket-wahana.index')
-                ->with(
-                    'success',
-                    'Tiket wahana dan seluruh data turunannya berhasil dihapus sampai ke akar.'
-                );
-
-        } catch (Throwable $e) {
-
-            report($e);
-
-            /*
-            |--------------------------------------------------------------------------
-            | TAMPILKAN ERROR ASLI
-            |--------------------------------------------------------------------------
-            |
-            | Jangan lagi menampilkan pesan lama "sudah digunakan pada pesanan".
-            | Jika database masih mempunyai relasi yang belum bisa dihapus,
-            | pesan error asli akan membantu mengetahui tabel mana yang
-            | menyebabkan masalah.
-            |
-            */
-
-            $message = $e->getMessage();
-
-            if (
-                app()->environment('local') &&
-                !empty($message)
-            ) {
-                $errorMessage =
-                    'Penghapusan gagal: ' .
-                    $message;
-            } else {
-                $errorMessage =
-                    'Tiket wahana belum dapat dihapus. Database membatalkan proses penghapusan. Periksa storage/logs/laravel.log untuk detail.';
-            }
-
-            return redirect()
-                ->route('admin.tiket-wahana.index')
-                ->with(
-                    'error',
-                    $errorMessage
-                );
-        }
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | DELETE CHILDREN RECURSIVELY
-    |--------------------------------------------------------------------------
-    |
-    | Mencari seluruh foreign key yang menunjuk ke tabel parent.
-    |
-    | Contoh otomatis:
-    |
-    | tiket_wahanas
-    |       ↓
-    | detail_pesanans
-    |
-    | lalu apabila detail_pesanans ternyata mempunyai child:
-    |
-    | tiket_wahanas
-    |       ↓
-    | detail_pesanans
-    |       ↓
-    | tabel_lain
-    |
-    | maka tabel_lain dihapus terlebih dahulu.
-    |
-    */
-
-    private function deleteChildrenRecursively(
-        string $parentTable,
-        string $parentColumn,
-        int|string $parentValue,
-        array &$visited = []
-    ): void {
-        $connection = DB::connection();
-        $databaseName = $connection->getDatabaseName();
-
-        $relations = $connection->select(
-            "
-            SELECT
-                TABLE_NAME,
-                COLUMN_NAME,
-                CONSTRAINT_NAME
-            FROM information_schema.KEY_COLUMN_USAGE
-            WHERE
-                CONSTRAINT_SCHEMA = ?
-                AND REFERENCED_TABLE_SCHEMA = ?
-                AND REFERENCED_TABLE_NAME = ?
-                AND REFERENCED_COLUMN_NAME = ?
-            ",
-            [
-                $databaseName,
-                $databaseName,
-                $parentTable,
-                $parentColumn,
-            ]
-        );
-
-
-        foreach ($relations as $relation) {
-
-            $childTable = $relation->TABLE_NAME;
-            $childColumn = $relation->COLUMN_NAME;
-
-            /*
-            |--------------------------------------------------------------------------
-            | CEGAH LOOP
-            |--------------------------------------------------------------------------
-            */
-
-            $visitKey =
-                $childTable .
-                '.' .
-                $childColumn .
-                '=' .
-                (string) $parentValue;
-
-            if (isset($visited[$visitKey])) {
-                continue;
-            }
-
-            $visited[$visitKey] = true;
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | AMBIL ID CHILD
-            |--------------------------------------------------------------------------
-            */
-
-            $childRows = DB::table($childTable)
-                ->where(
-                    $childColumn,
-                    $parentValue
-                )
-                ->get();
-
-
-            if ($childRows->isEmpty()) {
-                continue;
-            }
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | TELUSURI TURUNAN CHILD
-            |--------------------------------------------------------------------------
-            |
-            | Cari primary key child supaya child tersebut bisa dijadikan
-            | parent pada level berikutnya.
-            |
-            */
-
-            $primaryKey = $this->getPrimaryKeyColumn(
-                $childTable
+        return redirect()
+            ->route('admin.tiket-wahana.index')
+            ->with(
+                'success',
+                'Tiket berhasil dinonaktifkan dari katalog. Riwayat transaksi tetap tersimpan.'
             );
-
-
-            if ($primaryKey) {
-
-                foreach ($childRows as $childRow) {
-
-                    if (
-                        !isset(
-                            $childRow->{$primaryKey}
-                        )
-                    ) {
-                        continue;
-                    }
-
-                    $this->deleteChildrenRecursively(
-                        $childTable,
-                        $primaryKey,
-                        $childRow->{$primaryKey},
-                        $visited
-                    );
-                }
-            }
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | HAPUS CHILD
-            |--------------------------------------------------------------------------
-            */
-
-            DB::table($childTable)
-                ->where(
-                    $childColumn,
-                    $parentValue
-                )
-                ->delete();
-        }
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | GET PRIMARY KEY
-    |--------------------------------------------------------------------------
-    */
-
-    private function getPrimaryKeyColumn(
-        string $table
-    ): ?string {
-        $connection = DB::connection();
-        $databaseName = $connection->getDatabaseName();
-
-        $primaryKey = $connection->selectOne(
-            "
-            SELECT
-                COLUMN_NAME
-            FROM information_schema.KEY_COLUMN_USAGE
-            WHERE
-                CONSTRAINT_SCHEMA = ?
-                AND TABLE_SCHEMA = ?
-                AND TABLE_NAME = ?
-                AND CONSTRAINT_NAME = 'PRIMARY'
-            ORDER BY ORDINAL_POSITION ASC
-            LIMIT 1
-            ",
-            [
-                $databaseName,
-                $databaseName,
-                $table,
-            ]
-        );
-
-        return $primaryKey
-            ? $primaryKey->COLUMN_NAME
-            : null;
-    }
+    }    
 }

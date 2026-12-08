@@ -9,36 +9,33 @@ use Illuminate\View\View;
 
 class MenuController extends Controller
 {
-
-
+    /**
+     * Menampilkan katalog menu untuk pengunjung.
+     * Harga dan transaksi tidak ditampilkan di halaman public.
+     */
     public function index(Request $request): View
     {
-
         $query = Menu::query()
             ->where('status', 'Tersedia');
 
+        // Pencarian nama, kategori, dan deskripsi menu.
         if ($request->filled('search')) {
-
             $search = trim(
                 (string) $request->input('search')
             );
 
             if ($search !== '') {
-
                 $query->where(function ($q) use ($search) {
-
                     $q->where(
                         'nama_menu',
                         'like',
                         '%' . $search . '%'
                     )
-
                     ->orWhere(
                         'kategori',
                         'like',
                         '%' . $search . '%'
                     )
-
                     ->orWhere(
                         'deskripsi',
                         'like',
@@ -48,15 +45,13 @@ class MenuController extends Controller
             }
         }
 
-
+        // Filter berdasarkan kategori.
         if ($request->filled('kategori')) {
-
             $kategori = trim(
                 (string) $request->input('kategori')
             );
 
             if ($kategori !== '') {
-
                 $query->where(
                     'kategori',
                     $kategori
@@ -64,69 +59,11 @@ class MenuController extends Controller
             }
         }
 
-
-        $sort = $request->input(
-            'sort',
-            'nama_asc'
+        // Urutkan menu berdasarkan nama.
+        $query->orderBy(
+            'nama_menu',
+            'asc'
         );
-
-        switch ($sort) {
-
-            case 'nama_asc':
-
-                $query->orderBy(
-                    'nama_menu',
-                    'asc'
-                );
-
-                break;
-
-            case 'nama_desc':
-
-                $query->orderBy(
-                    'nama_menu',
-                    'desc'
-                );
-
-                break;
-
-
-            case 'harga_asc':
-
-                $query->orderBy(
-                    'harga',
-                    'asc'
-                );
-
-                break;
-
-            case 'harga_desc':
-
-                $query->orderBy(
-                    'harga',
-                    'desc'
-                );
-
-                break;
-
-            case 'terbaru':
-
-                $query->orderByDesc(
-                    'id_menu'
-                );
-
-                break;
-
-            default:
-
-                $query->orderBy(
-                    'nama_menu',
-                    'asc'
-                );
-
-                break;
-        }
-
 
         $menus = $query->get();
 
@@ -146,14 +83,13 @@ class MenuController extends Controller
         );
     }
 
+    /**
+     * Menampilkan detail menu.
+     */
     public function show(int $id): View
     {
-
         $menu = Menu::query()
-            ->where(
-                'status',
-                'Tersedia'
-            )
+            ->where('status', 'Tersedia')
             ->findOrFail($id);
 
         return view(

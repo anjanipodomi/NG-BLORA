@@ -104,7 +104,7 @@
 
     .payment-panel {
         min-width: 0;
-        overflow: hidden;
+        overflow: visible;
         border: 1px solid var(--payment-border);
         border-radius: var(--payment-radius-lg);
         background:
@@ -401,6 +401,10 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
+    }
+
+    .payment-method-options.qris-only {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .payment-method-card {
@@ -1188,6 +1192,47 @@
             animation-iteration-count: 1 !important;
         }
     }
+
+        /* Penyesuaian judul seperti Reservasi Paket Outing */
+    .payment-page .payment-heading {
+        width: 100%;
+        text-align: center;
+        margin: 0 auto 32px;
+    }
+
+    .payment-page .payment-title {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(28px, 3.5vw, 44px);
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: normal;
+        color: #f8f4ed;
+        margin: 0 0 12px;
+        text-align: center;
+    }
+
+    .payment-page .payment-description {
+        max-width: 700px;
+        margin: 0 auto;
+        font-size: 15px;
+        line-height: 1.7;
+        color: #a89988;
+        text-align: center;
+    }
+
+    @media (max-width: 640px) {
+        .payment-page .payment-heading {
+            margin-bottom: 24px;
+        }
+
+        .payment-page .payment-title {
+            font-size: 28px;
+        }
+
+        .payment-page .payment-description {
+            font-size: 13px;
+        }
+    }
 </style>
 
 @php
@@ -1215,6 +1260,10 @@
     }
 
     $cart = $normalizedCart;
+
+    $containsWahana = collect($cart)->contains(
+    fn ($item) => ($item['type'] ?? null) === 'wahana'
+);
 @endphp
 
 <div class="payment-page">
@@ -1227,15 +1276,149 @@
             </h1>
 
             <p class="payment-description">
-                Lengkapi data pemesan, lalu pilih pembayaran Cash di kasir atau QRIS
-                melalui halaman pembayaran Midtrans.
+                @if($containsWahana)
+                    Lengkapi data pemesan dan tanggal kunjungan, lalu lakukan
+                    pembayaran tiket wahana secara online melalui QRIS.
+                @else
+                    Lengkapi data pemesan, lalu pilih pembayaran Cash di kasir
+                    atau QRIS melalui halaman pembayaran Midtrans.
+                @endif
             </p>
+
         </div>
 
         <div class="payment-grid">
 
             <div class="payment-panel">
+                @if($containsWahana)
+                            <div class="payment-guide">
+
+                                <div class="payment-guide-head">
+                                    <div class="payment-guide-icon">
+                                        <i class="fa-solid fa-clipboard-list"></i>
+                                    </div>
+
+                                    <div>
+                                        <h3 class="payment-guide-title">
+                                            Ketentuan Pembelian Tiket Wahana
+                                        </h3>
+
+                                        <p class="payment-guide-description">
+                                            Harap baca dan pahami ketentuan berikut
+                                            sebelum melanjutkan pembayaran.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <ol class="payment-step-list">
+
+                                    <li class="payment-step">
+                                        <div>
+                                            <strong>Ketentuan Tiket Masuk (HTM)</strong><br>
+                                            Setiap pengunjung wajib memiliki tiket masuk
+                                            Noyo Gimbal sebesar Rp2.500 per orang.
+                                            Tiket masuk dapat dibeli secara online melalui
+                                            halaman Home atau langsung di loket pintu masuk.
+                                            Tiket masuk dan tiket wahana dijual terpisah.
+                                        </div>
+                                    </li>
+
+                                    <li class="payment-step">
+                                        <div>
+                                            <strong>Penggunaan Tiket</strong><br>
+                                            Seluruh tiket dalam satu pesanan wajib digunakan
+                                            pada tanggal kunjungan yang dipilih.
+                                            Tiket yang tidak digunakan pada hari tersebut
+                                            akan hangus dan tidak dapat digunakan kembali.
+                                        </div>
+                                    </li>
+
+                                    <li class="payment-step">
+                                        <div>
+                                            <strong>Perubahan Jadwal (Reschedule)</strong><br>
+                                            Perubahan tanggal kunjungan hanya diperbolehkan
+                                            sebelum hari kunjungan. Pelanggan wajib
+                                            menghubungi Admin Noyo Gimbal melalui WhatsApp
+                                            untuk mengajukan perubahan jadwal.
+                                        </div>
+                                    </li>
+
+                                    <li class="payment-step">
+                                        <div>
+                                            <strong>Pembatalan dan Refund</strong><br>
+                                            Pelanggan dapat mengajukan refund sebelum
+                                            tanggal kunjungan. Pembatalan berlaku untuk
+                                            seluruh tiket dalam satu pesanan dan tidak
+                                            dapat dilakukan sebagian.
+                                        </div>
+                                    </li>
+
+                                    <li class="payment-step">
+                                        <div>
+                                            <strong>Waktu Pengembalian Dana</strong><br>
+                                            Dana refund dikembalikan maksimal
+                                            3 × 24 jam setelah permohonan refund diproses
+                                            oleh pengelola.
+                                        </div>
+                                    </li>
+
+                                </ol>
+
+                                <div class="payment-note">
+                                    <strong>Perhatian:</strong>
+                                    Pastikan tanggal kunjungan dan seluruh tiket
+                                    yang dipesan sudah sesuai sebelum melakukan pembayaran.
+                                </div>
+
+                                <label style="
+                                    display: flex;
+                                    align-items: flex-start;
+                                    gap: 12px;
+                                    margin-top: 20px;
+                                    padding: 16px;
+                                    border: 1px solid rgba(226, 201, 151, .30);
+                                    border-radius: 12px;
+                                    background: rgba(226, 201, 151, .06);
+                                    color: var(--payment-text);
+                                    font-size: 14px;
+                                    line-height: 1.7;
+                                    cursor: pointer;
+                                ">
+                                    <input
+                                        type="checkbox"
+                                        name="persetujuan_ketentuan"
+                                        form="paymentForm"
+                                        value="1"
+                                        required
+                                        {{ old('persetujuan_ketentuan') ? 'checked' : '' }}
+                                        style="
+                                            width: 19px;
+                                            height: 19px;
+                                            flex: 0 0 19px;
+                                            margin-top: 3px;
+                                            accent-color: var(--payment-gold);
+                                            cursor: pointer;
+                                        "
+                                    >
+
+                                    <span>
+                                        Saya telah membaca, memahami, dan menyetujui
+                                        seluruh ketentuan pembelian tiket wahana,
+                                        termasuk aturan HTM, penggunaan tiket,
+                                        reschedule, dan refund.
+                                    </span>
+                                </label>
+
+                                @error('persetujuan_ketentuan')
+                                    <div class="payment-error">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
+
+                            </div>
+                        @endif
                 <div class="payment-panel-header">
+
                     <h2 class="payment-panel-title">
                         Data Pemesan
                     </h2>
@@ -1294,51 +1477,51 @@
                             @enderror
                         </div>
 
-                        <div class="payment-form-group">
-                            <label for="no_wa" class="payment-label">
-                                Nomor WhatsApp <span>*</span>
-                            </label>
+                        @include('public.components.whatsapp-input')
 
-                            <input
-                                type="tel"
-                                id="no_wa"
-                                name="no_wa"
-                                class="payment-input"
-                                value="{{ old('no_wa') }}"
-                                placeholder="Contoh: 081234567890"
-                                maxlength="20"
-                                inputmode="tel"
-                                required
-                                autocomplete="tel"
-                            >
+                        @if($containsWahana)
 
-                            <div class="payment-hint">
-                                Nomor ini digunakan untuk memudahkan kasir menemukan pesanan
-                                dan menghubungi kamu jika diperlukan.
-                            </div>
+                        @include('public.components.visit-calendar', [
+                            'minimumDate' => now('Asia/Jakarta')->toDateString(),
+                            'calendarHint' => 'Seluruh tiket dalam satu pesanan berlaku pada tanggal kunjungan yang sama.'
+                        ])
 
-                            @error('no_wa')
-                                <div class="payment-error">
-                                    {{ $message }}
-                                </div>
-                            @enderror
+                        <div class="payment-hint" style="margin-top:-12px; margin-bottom:24px;">
+                            Perubahan tanggal kunjungan hanya dapat diajukan
+                            melalui Admin sebelum hari kunjungan.
                         </div>
+
+                    @endif
 
                         <div class="payment-method-heading">
                             Metode Pembayaran
                         </div>
 
-                        <input type="hidden" name="metode_pembayaran" id="paymentMethod" value="{{ old('metode_pembayaran', 'Cash') }}">
+                        <input
+                            type="hidden"
+                            name="metode_pembayaran"
+                            id="paymentMethod"
+                            value="{{ $containsWahana ? 'QRIS' : old('metode_pembayaran', 'Cash') }}"
+                        >
 
-                        <div class="payment-method-options" role="radiogroup" aria-label="Pilih metode pembayaran">
+                        <div class="payment-method-options {{ $containsWahana ? 'qris-only' : '' }}" role="radiogroup" aria-label="Pilih metode pembayaran">
+                            @if(!$containsWahana)
                             <button type="button" class="payment-method-card {{ old('metode_pembayaran', 'Cash') === 'Cash' ? 'is-selected' : '' }}" data-payment-method="Cash" role="radio" aria-checked="{{ old('metode_pembayaran', 'Cash') === 'Cash' ? 'true' : 'false' }}" tabindex="{{ old('metode_pembayaran', 'Cash') === 'Cash' ? '0' : '-1' }}">
                                 <span class="payment-method-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"></path></svg></span>
                                 <span class="payment-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18"></path><path d="M7 15h4"></path></svg></span>
                                 <span class="payment-method-name">Cash</span>
                                 <span class="payment-method-description">Bayar langsung di kasir Noyo Gimbal setelah pesanan dibuat.</span>
                             </button>
+                            @endif
 
-                            <button type="button" class="payment-method-card {{ old('metode_pembayaran') === 'QRIS' ? 'is-selected' : '' }}" data-payment-method="QRIS" role="radio" aria-checked="{{ old('metode_pembayaran') === 'QRIS' ? 'true' : 'false' }}" tabindex="{{ old('metode_pembayaran') === 'QRIS' ? '0' : '-1' }}">
+
+                                <button
+                                    type="button"
+                                    class="payment-method-card {{ ($containsWahana || old('metode_pembayaran') === 'QRIS') ? 'is-selected' : '' }}"
+                                    data-payment-method="QRIS"
+                                    role="radio"
+                                    aria-checked="{{ ($containsWahana || old('metode_pembayaran') === 'QRIS') ? 'true' : 'false' }}"
+                                    tabindex="{{ ($containsWahana || old('metode_pembayaran') === 'QRIS') ? '0' : '-1' }}">
                                 <span class="payment-method-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 4 4L19 6"></path></svg></span>
                                 <span class="payment-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v2M17 20h4M20 18v3"></path></svg></span>
                                 <span class="payment-method-name">QRIS</span>
@@ -1346,6 +1529,7 @@
                             </button>
                         </div>
 
+                        @if(!$containsWahana)
                         <div class="payment-guide" id="cashGuide" {{ old('metode_pembayaran', 'Cash') === 'QRIS' ? 'hidden' : '' }}>
                             <div class="payment-guide-head">
                                 <div class="payment-guide-icon" aria-hidden="true">
@@ -1366,8 +1550,13 @@
                             </ol>
                             <div class="payment-note"><strong>Catatan:</strong> Pastikan nama dan nomor WhatsApp sudah benar agar pesanan mudah ditemukan oleh kasir.</div>
                         </div>
+                        @endif
 
-                        <div class="payment-guide" id="qrisGuide" {{ old('metode_pembayaran', 'Cash') !== 'QRIS' ? 'hidden' : '' }}>
+                        
+                        <div
+                            class="payment-guide"
+                            id="qrisGuide"
+                            {{ (!$containsWahana && old('metode_pembayaran', 'Cash') !== 'QRIS') ? 'hidden' : '' }}>
                             <div class="payment-guide-head">
                                 <div class="payment-guide-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v2M17 20h4M20 18v3"></path></svg>
@@ -1385,6 +1574,7 @@
                             </ol>
                             <div class="payment-note"><strong>Catatan:</strong> Kode QR tidak dibuat oleh halaman checkout ini; kode ditampilkan oleh Midtrans setelah transaksi berhasil dibuat. Jangan tandai pesanan sebagai lunas sebelum status pembayaran dikonfirmasi.</div>
                         </div>
+
 
                         <div class="payment-submit-area">
                             <button
@@ -1570,11 +1760,14 @@ document.addEventListener('DOMContentLoaded', function () {
     const submitButton = document.getElementById('paymentSubmit');
     const methodInput = document.getElementById('paymentMethod');
     const methodCards = document.querySelectorAll('[data-payment-method]');
+    const isWahanaCheckout = @json($containsWahana);
     const cashGuide = document.getElementById('cashGuide');
     const qrisGuide = document.getElementById('qrisGuide');
 
     function setPaymentMethod(method) {
         if (!methodInput || !['Cash', 'QRIS'].includes(method)) return;
+        // Wahana online tidak boleh memilih Cash.
+        if (isWahanaCheckout && method !== 'QRIS') return;
         methodInput.value = method;
         methodCards.forEach(function (card) {
             const selected = card.dataset.paymentMethod === method;
@@ -1594,7 +1787,17 @@ document.addEventListener('DOMContentLoaded', function () {
         card.addEventListener('keydown', function (event) {
             if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
                 event.preventDefault();
-                const method = event.key === 'Home' ? 'Cash' : event.key === 'End' ? 'QRIS' : card.dataset.paymentMethod === 'Cash' ? 'QRIS' : 'Cash';
+            const method = isWahanaCheckout
+                ? 'QRIS'
+                : (
+                    event.key === 'Home'
+                        ? 'Cash'
+                        : event.key === 'End'
+                            ? 'QRIS'
+                            : card.dataset.paymentMethod === 'Cash'
+                                ? 'QRIS'
+                                : 'Cash'
+                );
                 setPaymentMethod(method);
                 const target = document.querySelector('[data-payment-method="' + method + '"]');
                 if (target) target.focus();
@@ -1602,7 +1805,18 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    setPaymentMethod(methodInput && ['Cash', 'QRIS'].includes(methodInput.value) ? methodInput.value : 'Cash');
+    
+    setPaymentMethod(
+        isWahanaCheckout
+            ? 'QRIS'
+            : (
+                methodInput &&
+                ['Cash', 'QRIS'].includes(methodInput.value)
+                    ? methodInput.value
+                    : 'Cash'
+            )
+    );
+
 
     if (!form || !modal || !cancelButton || !confirmButton) {
         return;
@@ -1650,21 +1864,6 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!form.checkValidity()) {
             form.reportValidity();
             return;
-        }
-
-        const waInput = document.getElementById('no_wa');
-
-        if (waInput) {
-            const digits = waInput.value.replace(/[^0-9]/g, '');
-
-            if (digits.length < 10 || digits.length > 15) {
-                waInput.setCustomValidity(
-                    'Nomor WhatsApp harus berisi 10-15 digit.'
-                );
-                waInput.reportValidity();
-                waInput.setCustomValidity('');
-                return;
-            }
         }
 
         const modalText = document.getElementById('paymentModalDescription');

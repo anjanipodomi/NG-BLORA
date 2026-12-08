@@ -1219,6 +1219,261 @@
             flex-basis: 39px;
         }
     }
+
+
+    /* ============================================================
+       FEATURED TICKET — HARGA TIKET MASUK (HTM)
+       ============================================================ */
+
+    .ng-htm-section {
+        padding: 0 0 36px;
+    }
+
+    .ng-htm-heading {
+        margin-bottom: 20px;
+    }
+
+    .ng-htm-heading > span {
+        display: inline-block;
+        margin-bottom: 8px;
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+    }
+
+    .ng-htm-heading h2 {
+        margin: 0;
+        color: var(--text-primary);
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(24px, 3vw, 32px);
+        font-weight: 700;
+    }
+
+    .ng-htm-heading p {
+        margin: 8px 0 0;
+        color: var(--text-muted);
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .ng-htm-card {
+        display: grid;
+        grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+        align-items: center;
+        gap: 30px;
+        padding: 22px;
+        margin-bottom: 16px;
+        border: 1px solid var(--border-gold-strong);
+        border-radius: 24px;
+        background: linear-gradient(
+            120deg,
+            rgba(226, 201, 151, .075),
+            #121212 65%
+        );
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+        transition: border-color .25s ease;
+    }
+
+    .ng-htm-card:hover {
+        border-color: var(--accent-dark);
+    }
+
+    .ng-htm-image {
+        width: 100%;
+        height: 220px;
+        overflow: hidden;
+        border-radius: 16px;
+        background: #1a1a1a;
+    }
+
+    .ng-htm-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .ng-htm-content {
+        min-width: 0;
+        padding: 4px 10px 4px 0;
+    }
+
+    .ng-htm-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 12px;
+        margin-bottom: 12px;
+        border: 1px solid var(--border-gold);
+        border-radius: 999px;
+        background: rgba(226, 201, 151, .08);
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .1em;
+    }
+
+    .ng-htm-content h3 {
+        margin: 0;
+        color: var(--text-primary);
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(24px, 3vw, 32px);
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    .ng-htm-description {
+        margin: 10px 0 18px;
+        color: var(--text-muted);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .ng-htm-price {
+        margin-bottom: 18px;
+        color: var(--accent);
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .ng-htm-price small {
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .ng-htm-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        min-height: 44px;
+        padding: 0 20px;
+        border: 1px solid var(--accent);
+        border-radius: 12px;
+        background: linear-gradient(
+            135deg,
+            var(--accent),
+            var(--accent-hover)
+        );
+        color: #0a0a0a;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all .25s ease;
+    }
+
+    .ng-htm-button:hover {
+        background: var(--accent-hover);
+        color: #0a0a0a;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(226, 201, 151, .12);
+    }
+
+    .ng-htm-button span {
+        font-size: 18px;
+    }
+
+    /* RESPONSIVE HTM */
+
+    @media (max-width: 768px) {
+        .ng-htm-card {
+            grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+            gap: 20px;
+            padding: 16px;
+        }
+
+        .ng-htm-image {
+            height: 200px;
+        }
+
+        .ng-htm-content h3 {
+            font-size: 24px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .ng-htm-section {
+            padding-bottom: 24px;
+        }
+
+        .ng-htm-card {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+            padding: 14px;
+            border-radius: 20px;
+        }
+
+        .ng-htm-image {
+            height: 180px;
+        }
+
+        .ng-htm-content {
+            padding: 0 4px 4px;
+        }
+
+        .ng-htm-price {
+            font-size: 26px;
+        }
+
+        .ng-htm-button {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+
+
+    /* ============================================================
+       HTM — CART & DETAIL ACTIONS
+       ============================================================ */
+
+    .ng-htm-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .ng-htm-actions .ng-wahana-cart-form {
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .ng-htm-actions .ng-htm-cart-button {
+        width: 46px;
+        min-width: 46px;
+        height: 46px;
+        min-height: 46px;
+        border-radius: 12px;
+    }
+
+    .ng-htm-cart-button svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .ng-htm-actions .ng-htm-button {
+        min-height: 46px;
+        box-sizing: border-box;
+    }
+
+    @media (max-width: 600px) {
+        .ng-htm-actions {
+            width: 100%;
+        }
+
+        .ng-htm-actions .ng-htm-button {
+            flex: 1;
+            width: auto;
+            min-width: 0;
+            padding: 0 12px;
+            gap: 10px;
+        }
+    }
+
+
 </style>
 
 
@@ -1806,26 +2061,26 @@ document.addEventListener('DOMContentLoaded', function () {
                     body: new FormData(form),
                     headers: {
                         'X-Requested-With': 'XMLHttpRequest',
-                        'Accept': 'text/html'
+                        'Accept': 'application/json'
                     },
                     credentials: 'same-origin',
                     redirect: 'follow'
                 });
 
-                let successfulAdd = false;
                 const contentType = response.headers.get('content-type') || '';
 
-                if (response.ok && contentType.includes('application/json')) {
-                    const result = await response.json();
-                    successfulAdd = result.success === true || result.status === 'success';
-                } else if (response.ok && response.redirected) {
-                    const finalUrl = new URL(response.url, window.location.origin);
-                    const finalPath = finalUrl.pathname.replace(/\/+$/, '') || '/';
-                    successfulAdd = finalPath === expectedCartPath;
+                if (!response.ok || !contentType.includes('application/json')) {
+                    throw new Error('Respons server tidak valid.');
                 }
 
-                if (!successfulAdd) {
-                    throw new Error('Server tidak mengonfirmasi bahwa tiket berhasil ditambahkan.');
+                const result = await response.json();
+
+                if (result.success !== true) {
+                    throw new Error(result.message || 'Tiket gagal ditambahkan.');
+                }
+
+                if (typeof window.updateCartBadge === 'function') {
+                    window.updateCartBadge(result.cart_count);
                 }
 
                 button.innerHTML = '<span aria-hidden="true">✓</span>';

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Kelola Paket Bundling</title>
+    <title>Kelola Paket Outing</title>
 
     @vite([
         'resources/css/app.css',
@@ -18,7 +18,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
-        @import "tailwindcss";
 
         /* =========================
            DESIGN SYSTEM
@@ -232,8 +231,9 @@
         }
 
         .action-button{
-            width:46px;
-            height:46px;
+            width:42px;
+            height:42px;
+            flex:0 0 42px;
             display:inline-flex;
             align-items:center;
             justify-content:center;
@@ -312,7 +312,7 @@
         ========================= */
         .filter-toolbar{
             display:grid;
-            grid-template-columns:minmax(0,1fr) minmax(430px,470px);
+            grid-template-columns:minmax(0,1fr) minmax(400px,440px);
             gap:12px;
             margin-bottom:18px;
             padding:13px;
@@ -417,11 +417,11 @@
 
         .filter-select-wrap select{
             width:100%;
-            min-width:215px;
+            min-width:0;
             height:56px;
             appearance:none;
             -webkit-appearance:none;
-            padding:0 46px 0 84px;
+            padding:0 36px 0 42px;
             border:1px solid rgba(255,255,255,.07);
             border-radius:15px;
             outline:none;
@@ -462,7 +462,7 @@
         ========================= */
         .filter-controls-right{
             display:grid;
-            grid-template-columns:minmax(215px,1fr) 205px;
+            grid-template-columns:minmax(190px,1fr) 205px;
             align-items:center;
             gap:12px;
             min-width:0;
@@ -495,7 +495,7 @@
             height:40px;
             min-width:72px;
             width:72px;
-            padding:0 24px 0 13px;
+            padding:0 6px;
             border:1px solid rgba(226,201,151,.13);
             border-radius:11px;
             background:#181818;
@@ -588,34 +588,36 @@
 
         .table-scroll{
             width:100%;
-            overflow-x:hidden;
+            overflow-x:auto;
             overflow-y:hidden;
+            scrollbar-width:thin;
+            scrollbar-color:rgba(226,201,151,.28) transparent;
         }
 
         .bundling-table{
             width:100%;
-            min-width:0;
+            min-width:1240px;
             table-layout:fixed;
             border-collapse:separate;
             border-spacing:0;
         }
 
         .bundling-table th:nth-child(1),
-        .bundling-table td:nth-child(1){width:9%;}
+        .bundling-table td:nth-child(1){width:8%;}
         .bundling-table th:nth-child(2),
         .bundling-table td:nth-child(2){width:15%;}
         .bundling-table th:nth-child(3),
         .bundling-table td:nth-child(3){width:11%;}
         .bundling-table th:nth-child(4),
-        .bundling-table td:nth-child(4){width:17%;}
+        .bundling-table td:nth-child(4){width:16%;}
         .bundling-table th:nth-child(5),
-        .bundling-table td:nth-child(5){width:17%;}
+        .bundling-table td:nth-child(5){width:16%;}
         .bundling-table th:nth-child(6),
-        .bundling-table td:nth-child(6){width:10%;}
+        .bundling-table td:nth-child(6){width:11%;}
         .bundling-table th:nth-child(7),
-        .bundling-table td:nth-child(7){width:12%;}
+        .bundling-table td:nth-child(7){width:13%;}
         .bundling-table th:nth-child(8),
-        .bundling-table td:nth-child(8){width:9%;}
+        .bundling-table td:nth-child(8){width:10%;}
 
         .bundling-table thead th{
             padding:18px 12px;
@@ -628,7 +630,7 @@
             letter-spacing:.65px;
             text-align:left;
             text-transform:uppercase;
-            white-space:nowrap;
+            white-space:normal;
         }
 
         .bundling-table thead th.center{
@@ -691,11 +693,12 @@
             max-width:270px;
             overflow:hidden;
             color:var(--text-primary);
-            font-size:16px;
-            font-weight:800;
+            font-size:15px;
+            font-weight:700;
             line-height:1.4;
-            text-overflow:ellipsis;
-            white-space:nowrap;
+            text-overflow:clip;
+            white-space:normal;
+            overflow-wrap:anywhere;
         }
 
 
@@ -719,7 +722,7 @@
             flex-direction:column;
             gap:5px;
             width:min(100%,220px);
-            min-width:150px;
+            min-width:0;
         }
 
         .item-list span{
@@ -747,8 +750,8 @@
         .price{
             color:var(--accent);
             font-family:'Inter',sans-serif;
-            font-size:16px;
-            font-weight:800;
+            font-size:15px;
+            font-weight:700;
             white-space:nowrap;
         }
 
@@ -758,9 +761,9 @@
             justify-content:center;
             gap:7px;
             min-height:38px;
-            padding:0 14px;
+            padding:0 10px;
             border-radius:var(--radius-full);
-            font-size:14px;
+            font-size:13px;
             font-weight:800;
             white-space:nowrap;
         }
@@ -1054,7 +1057,7 @@
             }
         }
 
-        @media (max-width:1100px) and (min-width:901px){
+        @media (max-width:1200px) and (min-width:901px){
             .page-header{
                 align-items:flex-start;
                 flex-direction:column;
@@ -1079,7 +1082,7 @@
             }
 
             .filter-select-wrap select{
-                padding-left:88px;
+                padding-left:42px;
             }
 
             .per-page-wrap{
@@ -1273,14 +1276,14 @@
             }
 
             .bundling-table{
-                min-width:1080px;
+                min-width:1240px;
                 table-layout:fixed;
             }
         }
 
         @media (max-width:600px){
             .bundling-table{
-                min-width:1040px;
+                min-width:1240px;
             }
         }
 
@@ -1669,7 +1672,7 @@
             <header class="page-header">
                 <div class="page-header-copy">
                     <h1 class="page-title text-gradient">
-                        Kelola Paket Bundling
+                        Kelola Paket Outing
                     </h1>
 
                     <p class="page-description">
@@ -1747,12 +1750,10 @@
                     <div class="filter-select-wrap">
                         <span class="filter-select-label">
                             <i class="fas fa-sliders"></i>
-                            Untuk
                         </span>
                         <select id="filterTarget" aria-label="Filter target paket">
-                            <option value="all">Semua Target</option>
-                            <option value="anak-anak">Anak-anak</option>
-                            <option value="dewasa">Dewasa</option>
+                            <option value="all">Semua Jenjang</option>
+                            <option value="tk/sd/smp">TK / SD / SMP</option>
                         </select>
                         <i class="fas fa-chevron-down filter-select-arrow" aria-hidden="true"></i>
                     </div>
@@ -1775,10 +1776,10 @@
                             <tr>
                                 <th>Gambar</th>
                                 <th>Nama Paket</th>
-                                <th>Untuk</th>
+                                <th>Jenjang Sekolah</th>
                                 <th>Wahana</th>
                                 <th>Menu</th>
-                                <th>Harga</th>
+                                <th>Harga / Rombongan</th>
                                 <th class="center">Status</th>
                                 <th class="center">Aksi</th>
                             </tr>
@@ -1828,7 +1829,7 @@
                                         </strong>
                                     </td>
 
-                                    <td data-label="Untuk">
+                                    <td data-label="Jenjang Sekolah">
                                         <span class="target-badge">
                                             {{ $paket->untuk }}
                                         </span>
@@ -1872,7 +1873,7 @@
                                         @endif
                                     </td>
 
-                                    <td data-label="Harga">
+                                    <td data-label="Harga / Rombongan">
                                         <strong class="price">
                                             Rp {{ number_format(
                                                 (int) $paket->harga,
@@ -1919,11 +1920,11 @@
                                                 <button
                                                     type="button"
                                                     class="action-button delete"
-                                                    title="Hapus Paket"
-                                                    aria-label="Hapus Paket {{ $paket->nama_paket }}"
+                                                    title="Nonaktif Paket"
+                                                    aria-label="Nonaktif Paket {{ $paket->nama_paket }}"
                                                     onclick="openDeleteModal('{{ $paketId }}', @js($paket->nama_paket))"
                                                 >
-                                                    <i class="fas fa-trash"></i>
+                                                    <i class="fas fa-ban"></i>
                                                 </button>
                                             </form>
                                         </div>
@@ -1936,10 +1937,10 @@
                                             <i class="fas fa-box-open"></i>
                                         </div>
 
-                                        <h3>Belum Ada Paket Bundling</h3>
+                                        <h3>Belum Ada Paket Outing</h3>
 
                                         <p>
-                                            Tambahkan paket bundling pertama Anda.
+                                            Tambahkan paket Outing pertama Anda.
                                         </p>
                                     </td>
                                 </tr>
@@ -1990,16 +1991,18 @@
             </button>
 
             <div class="delete-modal-icon" aria-hidden="true">
-                <i class="fas fa-trash-can"></i>
+                <i class="fas fa-ban"></i>
             </div>
 
             <div class="delete-modal-content">
-                <p class="delete-modal-eyebrow">Konfirmasi Hapus</p>
-                <h2 id="deleteModalTitle">Hapus Paket?</h2>
+                <p class="delete-modal-eyebrow">Konfirmasi Nonaktif Paket</p>
+                <h2 id="deleteModalTitle">Nonaktif Paket?</h2>
 
                 <p class="delete-modal-message">
-                    Paket <strong id="deletePackageName">ini</strong> akan dihapus secara permanen.
-                    Data yang sudah dihapus tidak dapat dikembalikan.
+                    Paket <strong id="deletePackageName">ini</strong> akan dinonaktifkan
+                    dan tidak akan tampil pada katalog pengunjung.
+                    Data paket dan riwayat reservasi tetap tersimpan.
+                    Paket dapat diaktifkan kembali melalui halaman edit.
                 </p>
 
                 <div class="delete-modal-actions">
@@ -2016,8 +2019,8 @@
                         class="delete-confirm"
                         id="confirmDeleteButton"
                     >
-                        <i class="fas fa-trash"></i>
-                        Hapus Paket
+                        <i class="fas fa-ban"></i>
+                        Nonaktif Paket
                     </button>
                 </div>
             </div>

@@ -364,6 +364,16 @@
     outline:none;
 }
 
+.qty-btn:disabled,
+.qty-btn:disabled:hover,
+.qty-btn:disabled:focus-visible{
+    opacity:.30;
+    cursor:not-allowed;
+    background:transparent;
+    color:var(--text-muted);
+    box-shadow:none;
+}
+
 .qty-value{
     width:42px !important;
     min-width:42px;
@@ -1122,7 +1132,7 @@
                     'menu' => 'Menu',
                     'wahana' => 'Wahana',
                     'oleh_oleh', 'oleh-oleh', 'oleh oleh' => 'Oleh-Oleh',
-                    'bundling', 'paket', 'paket_bundling' => 'Paket Bundling',
+                    'bundling', 'paket', 'paket_bundling' => 'Paket Outing',
                     default => ucwords(str_replace(['_', '-'], ' ', $type)),
                 };
 
@@ -1164,7 +1174,7 @@
 
                 <p>
                     Belum ada produk yang kamu pilih.
-                    Yuk, jelajahi menu, wahana, oleh-oleh, atau paket bundling Noyo Gimbal.
+                    Yuk, jelajahi tiket masuk, wahana, menu restoran, dan oleh-oleh Noyo Gimbal.
                 </p>
 
                 <a href="{{ route('public.home') }}"
@@ -1206,6 +1216,40 @@
                                 $subtotal = $line['subtotal'];
                                 $image = $line['image'] ?? null;
                                 $fallbackImage = asset('images/no-image.png');
+
+                                if (is_string($image) && trim($image) !== '') {
+
+                                    $image = trim($image);
+
+                                    if (!preg_match('/^https?:\/\//i', $image)) {
+
+                                        $image = str_replace('\\', '/', $image);
+                                        $image = ltrim($image, '/');
+
+                                        if (str_starts_with($image, 'public/')) {
+                                            $image = substr($image, 7);
+                                        }
+
+                                        if (str_starts_with($image, 'storage/')) {
+                                            $image = substr($image, 8);
+                                        }
+
+                                        if (file_exists(public_path($image))) {
+
+                                            $image = asset($image);
+
+                                        } else {
+
+                                            $image = asset('storage/' . $image);
+
+                                        }
+                                    }
+
+                                } else {
+
+                                    $image = null;
+
+                                }
                             @endphp
 
                             <div class="cart-item">
@@ -1287,6 +1331,7 @@
                                                     class="qty-btn"
                                                     aria-label="Kurangi jumlah {{ $name }}"
                                                     onclick="changeQty(this, -1)"
+                                                    @disabled($qty <= 1)
                                                 >
                                                     −
                                                 </button>
@@ -1319,7 +1364,7 @@
                                         <form
                                             method="POST"
                                             action="{{ route('pesanan.keranjang.hapus', ['key' => $key]) }}"
-                                            onsubmit="return confirm('Hapus item ini dari keranjang?')"
+                                            onsubmit="return openDeleteItemModal(event, this)"
                                         >
                                             @csrf
                                             @method('DELETE')
@@ -1459,7 +1504,7 @@
                         Kosongkan Keranjang?
                     </h2>
 
-                    <p class="clear-cart-text">
+                    <p class="clear-cart-text" id="clearCartText">">
                         Semua item yang ada di keranjang akan dihapus.
                         Apakah kamu yakin ingin melanjutkan?
                     </p>
@@ -1476,6 +1521,7 @@
                         <button
                             type="button"
                             class="clear-cart-confirm"
+                            id="clearCartConfirm"
                             onclick="submitClearCart()"
                         >
                             Ya, Kosongkan
@@ -1508,16 +1554,15 @@
             return;
         }
 
-        let value = parseInt(input.value || 1);
+        const currentValue = parseInt(input.value || 1, 10);
 
-        value += amount;
+        const value = Math.max(
+            1,
+            Math.min(99, currentValue + amount)
+        );
 
-        if (value < 1) {
-            value = 1;
-        }
-
-        if (value > 99) {
-            value = 99;
+        if (value === currentValue) {
+            return;
         }
 
         input.value = value;
@@ -1530,8 +1575,39 @@
     }
 
     let previouslyFocusedElement = null;
+    let activeDeleteForm = null;
+
+    function openDeleteItemModal(event, form) {
+        event.preventDefault();
+
+        openClearCartModal();
+
+        activeDeleteForm = form;
+
+        document.getElementById('clearCartTitle').textContent =
+            'Hapus Item?';
+
+        document.getElementById('clearCartText').textContent =
+            'Apakah kamu yakin ingin menghapus item ini dari keranjang?';
+
+        document.getElementById('clearCartConfirm').textContent =
+            'Ya, Hapus';
+
+        return false;
+    }
 
     function openClearCartModal() {
+
+        activeDeleteForm = document.querySelector('.clear-cart-form');
+
+        document.getElementById('clearCartTitle').textContent =
+            'Kosongkan Keranjang?';
+
+        document.getElementById('clearCartText').textContent =
+            'Semua item yang ada di keranjang akan dihapus. Apakah kamu yakin ingin melanjutkan?';
+
+        document.getElementById('clearCartConfirm').textContent =
+            'Ya, Kosongkan';
         const modal = document.getElementById('clearCartModal');
 
         if (!modal) {
@@ -1573,9 +1649,11 @@
     }
 
     function submitClearCart() {
-        const form = document.querySelector('.clear-cart-form');
+        if (activeDeleteForm) {
+            const form = activeDeleteForm;
 
-        if (form) {
+            activeDeleteForm = null;
+
             form.submit();
         }
     }

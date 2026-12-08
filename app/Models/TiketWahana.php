@@ -54,7 +54,9 @@ class TiketWahana extends Model
 
     protected $fillable = [
         'id_user',
+        'id_outlet',
         'nama_wahana',
+        'kategori',
         'harga',
         'ketentuan',
         'gambar',
@@ -71,6 +73,7 @@ class TiketWahana extends Model
     protected $casts = [
         'id_tiket_wahana' => 'integer',
         'id_user'         => 'integer',
+        'id_outlet'       => 'integer',
         'harga'           => 'integer',
     ];
 
@@ -104,6 +107,21 @@ class TiketWahana extends Model
             Admin::class,
             'id_user',
             'id_user'
+        );
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | RELATIONSHIP : OUTLET
+    |--------------------------------------------------------------------------
+    */
+
+    public function outlet(): BelongsTo
+    {
+        return $this->belongsTo(
+            Outlet::class,
+            'id_outlet',
+            'id_outlet'
         );
     }
 

@@ -1053,8 +1053,388 @@ a{
     }
 }
 
-</style>
 
+/* Ringkasan aktivitas pemesanan Admin */
+.operational-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.operational-statistics .stat-card {
+    min-width: 0;
+}
+
+@media (max-width: 1100px) {
+    .operational-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .operational-statistics {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================================
+   DASHBOARD MONITORING PENDAPATAN
+===================================================== */
+
+/* =====================================================
+   MONITORING TRANSAKSI OUTLET WAHANA
+===================================================== */
+
+.outlet-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.outlet-statistics .stat-card {
+    min-width: 0;
+}
+
+.outlet-statistics .stat-value {
+    font-size: clamp(19px, 2vw, 27px);
+    color: var(--accent);
+    overflow-wrap: anywhere;
+}
+
+.outlet-statistics .stat-label {
+    min-height: auto;
+}
+
+.outlet-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.outlet-section-title h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.outlet-section-title p {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.outlet-period-select {
+    padding: 10px 14px;
+    background: var(--bg-secondary);
+    color: var(--accent);
+    border: 1px solid var(--border-gold);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.outlet-period-select option {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.outlet-name {
+    margin-top: 15px;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.outlet-divider {
+    height: 1px;
+    background: var(--border-soft);
+    margin: 14px 0;
+}
+
+.outlet-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.outlet-info-row strong {
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.outlet-htm-card {
+    border-color: rgba(226, 201, 151, .35);
+    background: linear-gradient(
+        145deg,
+        rgba(226, 201, 151, .09),
+        rgba(255, 255, 255, .015)
+    );
+}
+
+.outlet-inactive {
+    color: var(--danger);
+}
+
+.outlet-empty {
+    grid-column: 1 / -1;
+    padding: 25px;
+    text-align: center;
+    color: var(--text-muted);
+    border: 1px dashed var(--border-gold);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+}
+
+.outlet-note {
+    margin: -14px 0 26px;
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media (max-width: 1100px) {
+    .outlet-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .outlet-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .outlet-period-select {
+        width: 100%;
+    }
+
+    .outlet-period-form {
+        width: 100%;
+    }
+}
+
+/* Layout empat card ringkasan HTM dan Wahana */
+
+.outlet-statistics.outlet-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+    .outlet-statistics.outlet-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .outlet-statistics.outlet-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   MONITORING PAKET OUTING
+===================================================== */
+
+.outing-monitoring {
+    margin-bottom: 30px;
+}
+
+.outing-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 17px;
+}
+
+.outing-summary .stat-card {
+    min-width: 0;
+}
+
+.outing-summary .stat-value {
+    color: var(--accent);
+    font-size: clamp(19px, 2vw, 28px);
+    overflow-wrap: anywhere;
+}
+
+.outing-card-description {
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.outing-package-list {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.outing-package-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.outing-package-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.outing-package-name {
+    color: var(--text-primary);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.outing-package-qty {
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.outing-progress-track {
+    height: 8px;
+    background: rgba(255, 255, 255, .055);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.outing-progress-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--accent-dark),
+        var(--accent)
+    );
+    border-radius: 999px;
+}
+
+.outing-package-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 17px;
+    margin-top: 22px;
+    border-top: 1px solid var(--border-gold);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.outing-package-total strong {
+    color: var(--accent);
+    font-size: 22px;
+}
+
+.outing-monitoring-note {
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 13px;
+}
+
+@media (max-width: 1100px) {
+    .outing-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .outing-summary {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .outing-package-header {
+        font-size: 12px;
+    }
+
+    .outing-package-total strong {
+        font-size: 19px;
+    }
+}
+
+.revenue-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.revenue-statistics .stat-card {
+    min-width: 0;
+}
+
+.revenue-statistics .stat-value {
+    font-size: clamp(19px, 2vw, 28px);
+    overflow-wrap: anywhere;
+    color: var(--accent);
+}
+
+.revenue-charts {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 17px;
+    margin-bottom: 30px;
+}
+
+.revenue-chart-panel {
+    min-width: 0;
+}
+
+.revenue-chart-box {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+
+.revenue-chart-box canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.revenue-note {
+    margin-top: 10px;
+    color: var(--text-dim);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media (max-width: 1100px) {
+    .revenue-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .revenue-charts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .revenue-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .revenue-chart-box {
+        height: 260px;
+    }
+}
+
+</style>
 
 <style id="noyo-gimbal-sidebar-reference-final">
 /* =========================================================
@@ -1767,6 +2147,196 @@ a{
 
 </style>
 
+<style id="dashboard-monitoring-revision">
+
+    .pos-revenue-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 16px;
+    }
+
+    .outing-package-finance {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin: 14px 0;
+    }
+
+    .outing-package-finance > div {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        padding: 12px 14px;
+        background: rgba(255,255,255,.025);
+        border: 1px solid rgba(255,255,255,.055);
+        border-radius: 10px;
+    }
+
+    .outing-package-finance span {
+        color: #a89988;
+        font-size: 12px;
+    }
+
+    .outing-package-finance strong {
+        color: #f4f0e9;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+
+        .pos-revenue-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .outing-package-finance {
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+    }
+
+    .dashboard-period-form {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        min-width: 180px;
+    }
+
+    .dashboard-period-form label {
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .dashboard-period-form .outlet-period-select {
+        width: 100%;
+        min-height: 44px;
+        padding: 11px 15px;
+        font-size: 13px;
+        border-radius: 12px;
+    }
+
+    .dashboard-period-form .outlet-period-select:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(226,201,151,.08);
+    }
+
+    .dashboard-period-label {
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 12px;
+        border: 1px solid var(--border-gold);
+        border-radius: 8px;
+        background: rgba(226,201,151,.055);
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .revenue-charts {
+        margin-bottom: 12px;
+    }
+
+    .revenue-note {
+        margin: 0 0 28px;
+        line-height: 1.8;
+    }
+
+    @media (max-width: 650px) {
+
+        .dashboard-header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 16px;
+        }
+
+        .dashboard-period-form {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .dashboard-period-label {
+            font-size: 10px;
+        }
+
+    }
+
+</style>
+
+<style id="dashboard-responsive-final">
+
+    @media (max-width: 900px) {
+
+        .dashboard-wrapper {
+            width: 100%;
+            min-width: 0;
+            margin-left: 0;
+        }
+
+        .dashboard-wrapper > *,
+        .content-grid > *,
+        .statistics > *,
+        .revenue-statistics > *,
+        .revenue-charts > * {
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .dashboard-wrapper canvas {
+            max-width: 100%;
+        }
+
+        .dashboard-header {
+            flex-wrap: wrap;
+        }
+
+        .stat-value {
+            overflow-wrap: anywhere;
+        }
+    }
+
+    @media (max-width: 600px) {
+
+        .dashboard-wrapper {
+            padding: 82px 16px 28px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 25px;
+            line-height: 1.25;
+        }
+
+        .statistics,
+        .content-grid,
+        .quick-menu,
+        .pos-revenue-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .stat-card {
+            padding: 18px;
+        }
+
+        .status-item {
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .dashboard-period-form select {
+            min-height: 44px;
+            font-size: 16px;
+        }
+
+        .hero p {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+    }
+
+</style>
+
 </head>
 
 <body>
@@ -1794,23 +2364,53 @@ a{
 
     <main class="dashboard-wrapper">
 
-        
-
         <header class="dashboard-header">
 
-            <div class="header-left">
-<h1>
-                    Dashboard
-                </h1>
+        <div class="header-left">
+            <h1>Dashboard</h1>
 
-                <p>
-                    Selamat datang di panel pengelolaan Noyo Gimbal.
-                </p>
+            <p>
+                Selamat datang di panel pengelolaan Noyo Gimbal.
+            </p>
+        </div>
 
-            </div>
-        </header>
+        <form
+            method="GET"
+            action="{{ url()->current() }}"
+            class="dashboard-period-form"
+        >
 
-        
+            <label for="periodePendapatan">
+                Periode Monitoring
+            </label>
+
+            <select
+                id="periodePendapatan"
+                name="periode_pendapatan"
+                class="outlet-period-select"
+                onchange="this.form.submit()"
+            >
+
+                <option value="hari_ini"
+                    @selected(($dashboardData['periode_pendapatan'] ?? 'hari_ini') === 'hari_ini')>
+                    Hari Ini
+                </option>
+
+                <option value="minggu_ini"
+                    @selected(($dashboardData['periode_pendapatan'] ?? 'hari_ini') === 'minggu_ini')>
+                    Minggu Ini
+                </option>
+
+                <option value="bulan_ini"
+                    @selected(($dashboardData['periode_pendapatan'] ?? 'hari_ini') === 'bulan_ini')>
+                    Bulan Ini
+                </option>
+
+            </select>
+
+        </form>
+
+    </header>
 
         <section class="hero">
 
@@ -1835,30 +2435,1305 @@ a{
                 </h2>
 
                 <p>
-
-                    Kelola seluruh kebutuhan operasional Noyo Gimbal
-                    mulai dari menu, paket bundling, tiket wahana,
-                    event yang akan datang, hingga produk oleh-oleh
-                    melalui panel administrator.
-
+                    Pantau pendapatan, kunjungan wisatawan, transaksi HTM
+                    dan wahana, reservasi Paket Outing, penjualan menu,
+                    produk oleh-oleh, serta seluruh kegiatan operasional
+                    Noyo Gimbal melalui panel administrator.
                 </p>
 
             </div>
 
         </section>
 
-        
+        {{-- GRAFIK MONITORING PENDAPATAN --}}
+
+        @php
+            $periodeGrafik =
+                $dashboardData['periode_pendapatan'] ?? 'hari_ini';
+
+            $labelPeriodeGrafik = [
+                'hari_ini' => 'Hari Ini',
+                'minggu_ini' => 'Minggu Ini',
+                'bulan_ini' => 'Bulan Ini',
+            ][$periodeGrafik];
+
+            $deskripsiGrafik = [
+                'hari_ini' => 'Pendapatan bersih per jam (WIB)',
+                'minggu_ini' => 'Pendapatan bersih per hari minggu berjalan',
+                'bulan_ini' => 'Pendapatan bersih per tanggal bulan berjalan',
+            ][$periodeGrafik];
+        @endphp
+
+        <div class="section-title">
+            <h2>Analisis Pendapatan</h2>
+            <span>Grafik penerimaan transaksi</span>
+        </div>
+
+        <section class="revenue-charts">
+
+            <div class="panel revenue-chart-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <h3>Tren Pendapatan</h3>
+                        <p>{{ $deskripsiGrafik }}</p>
+                    </div>
+
+                    <div class="panel-tag">
+                        {{ $periodeGrafik === 'hari_ini' ? 'Per Jam' : 'Per Hari' }}
+                    </div>
+                </div>
+
+                <div class="revenue-chart-box">
+                    <canvas
+                        id="revenueTrendChart"
+                        aria-label="Grafik tren pendapatan tujuh hari terakhir"
+                        role="img"
+                    ></canvas>
+                </div>
+            </div>
+
+            <div class="panel revenue-chart-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <h3>Pendapatan per Kanal</h3>
+                        <p>Kontribusi tiap kanal — {{ $labelPeriodeGrafik }}</p>
+                    </div>
+
+                    <div class="panel-tag">
+                        {{ $labelPeriodeGrafik }}
+                    </div>
+                </div>
+
+                <div class="revenue-chart-box">
+                    <canvas
+                        id="revenueChannelChart"
+                        aria-label="Grafik pendapatan berdasarkan kanal transaksi"
+                        role="img"
+                    ></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <p class="revenue-note">
+            Nilai yang ditampilkan adalah penerimaan transaksi tercatat
+            setelah dikurangi refund yang berhasil dicatat.
+            Nilai ini bukan laba bersih.
+        </p>
+
+        {{-- RINGKASAN KEUANGAN GLOBAL --}}
+
+        @php
+            $keuanganGlobal = $dashboardData['pendapatan_global'];
+
+            $keuanganMenu = $dashboardData['pendapatan_menu'];
+
+            $keuanganOlehOleh = $dashboardData['pendapatan_oleholeh'];
+
+            $refundGlobal = $dashboardData['ringkasan_refund_global'];
+
+            $rescheduleGlobal = $dashboardData['ringkasan_reschedule'];
+
+            $labelPeriodeGlobal = [
+                'hari_ini' => 'Hari Ini',
+                'minggu_ini' => 'Minggu Ini',
+                'bulan_ini' => 'Bulan Ini',
+            ][$dashboardData['periode_pendapatan']];
+        @endphp
+
+        <div class="section-title">
+            <h2>Ringkasan Keuangan Seluruh Kanal</h2>
+            <span>{{ $labelPeriodeGlobal }}</span>
+        </div>
+
+        <section class="outlet-statistics outlet-summary">
+
+            @foreach([
+                [
+                    'Total Penerimaan QRIS',
+                    $keuanganGlobal['qris'],
+                    'fa-qrcode',
+                    '#e2c997'
+                ],
+                [
+                    'Total Penerimaan Cash',
+                    $keuanganGlobal['cash'],
+                    'fa-money-bill-wave',
+                    '#e2c997'
+                ],
+                [
+                    'Total Refund',
+                    $keuanganGlobal['refund'],
+                    'fa-rotate-left',
+                    '#e39b9b'
+                ],
+                [
+                    'Total Pendapatan Bersih',
+                    $keuanganGlobal['pendapatan_bersih'],
+                    'fa-wallet',
+                    '#9bc9a7'
+                ],
+            ] as $item)
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid {{ $item[2] }}"></i>
+                        </div>
+
+                        <div class="stat-status">
+                            {{ $labelPeriodeGlobal }}
+                        </div>
+
+                    </div>
+
+                    <div class="stat-label">
+                        {{ $item[0] }}
+                    </div>
+
+                    <div class="stat-value"
+                        style="color:{{ $item[3] }};">
+
+                        Rp {{ number_format(
+                            $item[1], 0, ',', '.'
+                        ) }}
+
+                    </div>
+
+                </div>
+
+            @endforeach
+
+        </section>
+
+        <p class="outlet-note">
+            QRIS dan Cash merupakan penerimaan sebelum refund.
+            Pendapatan bersih merupakan seluruh penerimaan
+            dikurangi refund yang berhasil dicatat.
+            Nilai ini bukan laba bersih.
+        </p>
+
+        @if($keuanganGlobal['metode_lain'] != 0)
+            <p class="outlet-note">
+                Penerimaan metode lainnya:
+                Rp {{ number_format(
+                    $keuanganGlobal['metode_lain'],
+                    0, ',', '.'
+                ) }}
+            </p>
+        @endif
+
+        {{-- MONITORING PENDAPATAN ADMIN --}}
+        <div class="section-title">
+            <h2>Ringkasan Pendapatan Desa Wisata</h2>
+            <span>Pendapatan setelah refund</span>
+        </div>
+
+        <p class="outing-monitoring-note"
+        style="margin:0 0 16px;">
+
+            Ringkasan pendapatan ditampilkan untuk bulan berjalan
+            dan dimulai kembali dari Rp0 setiap awal bulan.
+            Riwayat transaksi tetap tersimpan dalam sistem.
+
+        </p>
+
+        <section class="revenue-statistics">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div class="stat-status">Hari Ini</div>
+                </div>
+
+                <div class="stat-label">
+                    Pendapatan Hari Ini
+                </div>
+
+                <div class="stat-value">
+                    Rp {{ number_format($pendapatan['hari_ini'] ?? 0, 0, ',', '.') }}
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-calendar-week"></i>
+                    </div>
+                    <div class="stat-status">Minggu Ini</div>
+                </div>
+
+                <div class="stat-label">
+                    Pendapatan Minggu Ini
+                </div>
+
+                <div class="stat-value">
+                    Rp {{ number_format($pendapatan['minggu_ini'] ?? 0, 0, ',', '.') }}
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div class="stat-status">Bulan Ini</div>
+                </div>
+
+                <div class="stat-label">
+                    Pendapatan Bulan Ini
+                </div>
+
+                <div class="stat-value">
+                    Rp {{ number_format($pendapatan['bulan_ini'] ?? 0, 0, ',', '.') }}
+                </div>
+            </div>
+
+        </section>
+
+        {{-- =====================================================
+            MONITORING TRANSAKSI HTM DAN WAHANA
+        ===================================================== --}}
+
+        <div class="outlet-section-title">
+
+            <div>
+                <h2>Transaksi HTM & Wahana</h2>
+
+                <p>
+                    Ringkasan penjualan tiket dan kunjungan wisatawan.
+                </p>
+            </div>
+
+            <span class="dashboard-period-label">
+                {{ [
+                    'hari_ini' => 'Hari Ini',
+                    'minggu_ini' => 'Minggu Ini',
+                    'bulan_ini' => 'Bulan Ini',
+                ][$dashboardData['periode_pendapatan'] ?? 'hari_ini'] }}
+            </span>
+
+        </div>
+
+        <section class="outlet-statistics outlet-summary">
+
+            {{-- TOTAL PENJUALAN HTM --}}
+            <div class="stat-card outlet-htm-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-ticket"></i>
+                    </div>
+
+                    <div class="stat-status">HTM</div>
+                </div>
+
+                <div class="stat-label">
+                    Total Penjualan HTM
+                </div>
+
+                <div class="stat-value">
+                    Rp {{ number_format(
+                        $ringkasanPenjualanWahana['penjualan_htm'],
+                        0, ',', '.'
+                    ) }}
+                </div>
+
+                <div class="outlet-divider"></div>
+
+                <div class="outlet-info-row">
+                    <span>Total Transaksi</span>
+
+                    <strong>
+                        {{ number_format(
+                            $ringkasanPenjualanWahana['transaksi_htm'],
+                            0, ',', '.'
+                        ) }}
+                    </strong>
+                </div>
+
+            </div>
+
+            {{-- TOTAL PENJUALAN WAHANA --}}
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+
+                    <div class="stat-status">Wahana</div>
+                </div>
+
+                <div class="stat-label">
+                    Total Penjualan Wahana
+                </div>
+
+                <div class="stat-value">
+                    Rp {{ number_format(
+                        $ringkasanPenjualanWahana['penjualan_wahana'],
+                        0, ',', '.'
+                    ) }}
+                </div>
+
+                <div class="outlet-divider"></div>
+
+                <div class="outlet-info-row">
+                    <span>Total Transaksi</span>
+
+                    <strong>
+                        {{ number_format(
+                            $ringkasanPenjualanWahana['transaksi_wahana'],
+                            0, ',', '.'
+                        ) }}
+                    </strong>
+                </div>
+
+            </div>
+
+            {{-- TOTAL PENJUALAN KESELURUHAN --}}
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+
+                    <div class="stat-status">
+                        Keseluruhan
+                    </div>
+                </div>
+
+                <div class="stat-label">
+                    Total Penjualan HTM & Wahana
+                </div>
+
+                <div class="stat-value">
+                    Rp {{ number_format(
+                        $ringkasanPenjualanWahana['total_penjualan'],
+                        0, ',', '.'
+                    ) }}
+                </div>
+
+                <div class="outlet-divider"></div>
+
+                <div class="outlet-info-row">
+                    <span>Total Transaksi Unik</span>
+
+                    <strong>
+                        {{ number_format(
+                            $ringkasanPenjualanWahana['total_transaksi'],
+                            0, ',', '.'
+                        ) }}
+                    </strong>
+                </div>
+
+            </div>
+
+            {{-- TOTAL PENGUNJUNG REGULER DAN OUTING --}}
+
+            <div class="stat-card outlet-htm-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div class="stat-status">
+                        Tervalidasi
+                    </div>
+
+                </div>
+
+                <div class="stat-label">
+                    Total Pengunjung
+                </div>
+
+                <div class="stat-value">
+                    {{ number_format(
+                        $totalPengunjung,
+                        0, ',', '.'
+                    ) }} Orang
+                </div>
+
+                <div class="outlet-divider"></div>
+
+                <div class="outlet-info-row">
+
+                    <span>Pengunjung Reguler</span>
+
+                    <strong>
+                        {{ number_format(
+                            $totalPengunjungReguler,
+                            0, ',', '.'
+                        ) }} Orang
+                    </strong>
+
+                </div>
+
+                <div class="outlet-info-row"
+                    style="margin-top:8px;">
+
+                    <span>Peserta Paket Outing</span>
+
+                    <strong>
+                        {{ number_format(
+                            $totalPengunjungOuting,
+                            0, ',', '.'
+                        ) }} Orang
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+                {{-- =====================================================
+            RINGKASAN REFUND HTM DAN WAHANA
+        ===================================================== --}}
+
+        @php
+            $refundHariIni = $ringkasan_refund_hari_ini
+                ?? $dashboardData['ringkasan_refund_hari_ini']
+                ?? [
+                    'pelanggan' => 0,
+                    'pesanan' => 0,
+                    'tiket' => 0,
+                    'nominal' => 0,
+                ];
+        @endphp
+
+        {{-- MONITORING REFUND DAN RESCHEDULE GLOBAL --}}
+
+        <div class="section-title">
+            <h2>Monitoring Refund & Reschedule</h2>
+            <span>{{ $labelPeriodeGlobal }}</span>
+        </div>
+
+        <section class="revenue-statistics pos-revenue-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+
+                    <div class="stat-status">
+                        Refund Berhasil
+                    </div>
+
+                </div>
+
+                <div class="stat-label">
+                    Total Nominal Refund
+                </div>
+
+                <div class="stat-value"
+                    style="color:#e39b9b;">
+
+                    Rp {{ number_format(
+                        $refundGlobal['nominal'],
+                        0, ',', '.'
+                    ) }}
+
+                </div>
+
+                <div class="outlet-divider"></div>
+
+                @foreach([
+                    'Pesanan Refund' => $refundGlobal['jumlah_pesanan'],
+                    'Transaksi Refund' => $refundGlobal['jumlah_transaksi'],
+                ] as $label => $nilai)
+
+                    <div class="outlet-info-row"
+                        style="margin-top:8px;">
+
+                        <span>{{ $label }}</span>
+
+                        <strong>{{ $nilai }}</strong>
+
+                    </div>
+
+                @endforeach
+
+                @foreach([
+                    'Refund HTM/Wahana' => $refundGlobal['refund_htm_wahana'],
+                    'Refund Paket Outing' => $refundGlobal['refund_outing'],
+                    'Refund Menu' => $refundGlobal['refund_menu'],
+                    'Refund Oleh-Oleh' => $refundGlobal['refund_oleholeh'],
+                ] as $label => $nilai)
+
+                    <div class="outlet-info-row"
+                        style="margin-top:8px;">
+
+                        <span>{{ $label }}</span>
+
+                        <strong>
+                            Rp {{ number_format(
+                                $nilai, 0, ',', '.'
+                            ) }}
+                        </strong>
+
+                    </div>
+
+                @endforeach
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+
+                    <div class="stat-status">
+                        Perubahan Jadwal
+                    </div>
+
+                </div>
+
+                <div class="stat-label">
+                    Total Reschedule
+                </div>
+
+                <div class="stat-value">
+                    {{ $rescheduleGlobal['total'] }} Perubahan
+                </div>
+
+                <div class="outlet-divider"></div>
+
+                <div class="outlet-info-row">
+
+                    <span>Reschedule HTM/Wahana</span>
+
+                    <strong>
+                        {{ $rescheduleGlobal['htm_wahana'] }}
+                    </strong>
+
+                </div>
+
+                <div class="outlet-info-row"
+                    style="margin-top:8px;">
+
+                    <span>Reschedule Paket Outing</span>
+
+                    <strong>
+                        {{ $rescheduleGlobal['outing'] }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <p class="outlet-note">
+            Refund dihitung berdasarkan tanggal pengembalian dana.
+            Reschedule dihitung berdasarkan waktu perubahan jadwal
+            yang dicatat oleh Administrator.
+        </p>
 
         <div class="section-title">
 
-            <h2>
-                Ringkasan
-            </h2>
+            <h2>Ringkasan Refund HTM/Wahana</h2>
 
-            <span>
-                Data keseluruhan sistem
-            </span>
+            <span>{{ $labelPeriodeGrafik }}</span>
 
+        </div>
+
+        <section class="outlet-statistics outlet-summary">
+
+            @foreach([
+                [
+                    'Pelanggan Refund',
+                    $refundHariIni['pelanggan'] . ' Orang',
+                    'fa-users'
+                ],
+                [
+                    'Pesanan Refund',
+                    $refundHariIni['pesanan'],
+                    'fa-receipt'
+                ],
+                [
+                    'Tiket Refund',
+                    $refundHariIni['tiket'],
+                    'fa-ticket'
+                ],
+                [
+                    'Nominal Refund',
+                    'Rp ' . number_format(
+                        $refundHariIni['nominal'],
+                        0, ',', '.'
+                    ),
+                    'fa-wallet'
+                ],
+            ] as $item)
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid {{ $item[2] }}"></i>
+                        </div>
+
+                        <div class="stat-status">
+                            Refund
+                        </div>
+
+                    </div>
+
+                    <div class="stat-label">
+                        {{ $item[0] }}
+                    </div>
+
+                    <div class="stat-value"
+                         style="color:#e39b9b;">
+
+                        {{ $item[1] }}
+
+                    </div>
+
+                </div>
+
+            @endforeach
+
+        </section>
+
+        <p class="outlet-note">
+
+            @if($refundHariIni['pesanan'] == 0)
+
+                <i class="fa-solid fa-circle-check"
+                   style="color:#9bc9a7;"></i>
+
+                Tidak ada refund HTM/Wahana pada periode yang dipilih.
+
+            @else
+
+                Refund dihitung berdasarkan tanggal
+                pengembalian dana yang berhasil dicatat.
+
+            @endif
+
+        </p>
+
+        {{-- =====================================================
+            RINCIAN TRANSAKSI PER OUTLET
+        ===================================================== --}}
+
+        <div class="section-title">
+
+            <h2>Ringkasan Transaksi Per Outlet</h2>
+
+            <span>Seluruh outlet terdaftar</span>
+
+        </div>
+
+        <section class="outlet-statistics">
+
+            @forelse($ringkasanOutlet as $outlet)
+
+                <div class="stat-card
+                    {{ $outlet['is_htm'] ? 'outlet-htm-card' : '' }}">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid
+                                {{ $outlet['is_htm']
+                                    ? 'fa-ticket'
+                                    : 'fa-store' }}">
+                            </i>
+                        </div>
+
+                        <div class="stat-status
+                            {{ $outlet['status'] !== 'Aktif'
+                                ? 'outlet-inactive'
+                                : '' }}">
+
+                            {{ $outlet['status'] }}
+
+                        </div>
+
+                    </div>
+
+                    <div class="outlet-name">
+                        {{ $outlet['nama_outlet'] }}
+                    </div>
+
+                    <div class="outlet-divider"></div>
+
+                    <div class="outlet-info-row">
+
+                        <span>Total Transaksi</span>
+
+                        <strong>
+                            {{ number_format(
+                                $outlet['total_transaksi'],
+                                0, ',', '.'
+                            ) }}
+                        </strong>
+
+                    </div>
+
+                    <div class="stat-label">
+                        Total Penjualan
+                    </div>
+
+                    <div class="stat-value">
+                        Rp {{ number_format(
+                            $outlet['total_penjualan'],
+                            0, ',', '.'
+                        ) }}
+                    </div>
+
+                </div>
+
+            @empty
+
+                <div class="outlet-empty">
+                    Belum ada outlet wahana yang terdaftar.
+                </div>
+
+            @endforelse
+
+        </section>
+
+        <p class="outlet-note">
+            Pendapatan bersih dihitung berdasarkan penerimaan
+            pembayaran dikurangi refund yang berhasil dicatat
+            sesuai periode yang dipilih.
+            Total pengunjung merupakan jumlah pengunjung reguler
+            berdasarkan HTM yang telah digunakan dan jumlah peserta
+            aktual Paket Outing yang telah dikonfirmasi kedatangannya.
+            Perhitungan mengikuti periode tanggal kunjungan.
+            Satu pesanan gabungan dapat tercatat pada beberapa outlet,
+            tetapi total transaksi unik hanya menghitungnya sekali.
+        </p>
+
+        {{-- =====================================================
+            MONITORING PAKET OUTING
+        ===================================================== --}}
+
+        <section class="outing-monitoring" id="monitoring-outing">
+
+            <div class="outlet-section-title">
+
+                <div>
+                    <h2>Monitoring Paket Outing</h2>
+
+                    <p>
+                        Ringkasan penjualan paket, peserta,
+                        dan pendapatan Outing Class.
+                    </p>
+                </div>
+
+                <span class="dashboard-period-label">
+                    {{ [
+                        'hari_ini' => 'Hari Ini',
+                        'minggu_ini' => 'Minggu Ini',
+                        'bulan_ini' => 'Bulan Ini',
+                    ][$dashboardData['periode_pendapatan'] ?? 'hari_ini'] }}
+                </span>
+
+            </div>
+
+
+            <div class="outing-summary">
+
+                {{-- TOTAL PAKET OUTING TERJUAL --}}
+
+                <div class="stat-card outlet-htm-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                        </div>
+
+                        <div class="stat-status">
+                            Penjualan
+                        </div>
+
+                    </div>
+
+                    <div class="stat-label">
+                        Paket Outing Terjual
+                    </div>
+
+                    <div class="stat-value">
+                        {{ number_format(
+                            $ringkasanOuting['paket_terjual'],
+                            0, ',', '.'
+                        ) }} Paket
+                    </div>
+
+                    <div class="outlet-divider"></div>
+
+                    <div class="outing-card-description">
+                        Jumlah paket dengan reservasi yang sah.
+                    </div>
+
+                </div>
+
+
+                {{-- TOTAL PESERTA TERDAFTAR --}}
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <div class="stat-status">
+                            Terdaftar
+                        </div>
+
+                    </div>
+
+                    <div class="stat-label">
+                        Peserta Outing Terdaftar
+                    </div>
+
+                    <div class="stat-value">
+                        {{ number_format(
+                            $ringkasanOuting['peserta_terdaftar'],
+                            0, ',', '.'
+                        ) }} Orang
+                    </div>
+
+                    <div class="outlet-divider"></div>
+
+                    <div class="outing-card-description">
+                        Jumlah peserta berdasarkan reservasi.
+                    </div>
+
+                </div>
+
+
+                {{-- TOTAL PESERTA AKTUAL --}}
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+
+                        <div class="stat-status">
+                            Kehadiran
+                        </div>
+
+                    </div>
+
+                    <div class="stat-label">
+                        Peserta Outing Aktual
+                    </div>
+
+                    <div class="stat-value">
+                        {{ number_format(
+                            $ringkasanOuting['peserta_aktual'],
+                            0, ',', '.'
+                        ) }} Orang
+                    </div>
+
+                    <div class="outlet-divider"></div>
+
+                    <div class="outing-card-description">
+                        Peserta yang sudah dikonfirmasi datang.
+                    </div>
+
+                </div>
+
+
+                {{-- PENDAPATAN PAKET OUTING --}}
+
+                <div class="stat-card outlet-htm-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+
+                        <div class="stat-status">
+                            Pendapatan
+                        </div>
+
+                    </div>
+
+                    <div class="stat-label">
+                        Pendapatan Paket Outing
+                    </div>
+
+                    <div class="stat-value">
+                        Rp {{ number_format(
+                            $ringkasanOuting['pendapatan'],
+                            0, ',', '.'
+                        ) }}
+                    </div>
+
+                    <div class="outlet-divider"></div>
+
+                    <div class="outlet-info-row">
+
+                        <span>Penerimaan</span>
+
+                        <strong>
+                            Rp {{ number_format(
+                                $ringkasanOuting['penerimaan'],
+                                0, ',', '.'
+                            ) }}
+                        </strong>
+
+                    </div>
+
+                    <div class="outlet-info-row"
+                        style="margin-top:8px;">
+
+                        <span>Refund</span>
+
+                        <strong>
+                            Rp {{ number_format(
+                                $ringkasanOuting['refund'],
+                                0, ',', '.'
+                            ) }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {{-- RINCIAN PENJUALAN SETIAP PAKET --}}
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div class="panel-title">
+
+                        <h3>Rincian Penjualan Paket Outing</h3>
+
+                        <p>
+                            Jumlah paket yang terjual
+                            berdasarkan jenis paket.
+                        </p>
+
+                    </div>
+
+                    <div class="panel-tag">
+                        Outing Class
+                    </div>
+
+                </div>
+
+                @php
+                    $maksimalPenjualanOuting = max(
+                        1,
+                        (int) $ringkasanPerPaketOuting
+                            ->max('total_terjual')
+                    );
+                @endphp
+
+                <div class="outing-package-list">
+
+                    @forelse($ringkasanPerPaketOuting as $paket)
+
+                        <div class="outing-package-row">
+
+                            <div class="outing-package-header">
+
+                                <span class="outing-package-name">
+
+                                    {{ $paket['nama_paket'] }}
+
+                                    @if($paket['status'] !== 'Tersedia')
+                                        <small class="outlet-inactive">
+                                            (Nonaktif)
+                                        </small>
+                                    @endif
+
+                                </span>
+
+                                <span class="outing-package-qty">
+                                    {{ number_format(
+                                        $paket['total_terjual'],
+                                        0, ',', '.'
+                                    ) }} Paket
+                                </span>
+
+                            </div>
+
+                            <div class="outing-package-finance">
+
+                                <div>
+
+                                    <span>Penerimaan</span>
+
+                                    <strong>
+                                        Rp {{ number_format(
+                                            $paket['penerimaan'],
+                                            0, ',', '.'
+                                        ) }}
+                                    </strong>
+
+                                </div>
+
+                                <div>
+
+                                    <span>Refund</span>
+
+                                    <strong style="color:#e39b9b;">
+                                        Rp {{ number_format(
+                                            $paket['refund'],
+                                            0, ',', '.'
+                                        ) }}
+                                    </strong>
+
+                                </div>
+
+                                <div>
+
+                                    <span>Pendapatan Bersih</span>
+
+                                    <strong style="color:#e2c997;">
+                                        Rp {{ number_format(
+                                            $paket['pendapatan'],
+                                            0, ',', '.'
+                                        ) }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <div class="outing-progress-track">
+
+                                <div
+                                    class="outing-progress-fill"
+                                    style="width: {{
+                                        $paket['total_terjual']
+                                        / $maksimalPenjualanOuting
+                                        * 100
+                                    }}%;">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    @empty
+
+                        <div class="outlet-empty">
+                            Belum ada Paket Outing yang terdaftar.
+                        </div>
+
+                    @endforelse
+
+                </div>
+
+                <div class="outing-package-total">
+
+                    <span>Total Paket Outing Terjual</span>
+
+                    <strong>
+                        {{ number_format(
+                            $ringkasanOuting['paket_terjual'],
+                            0, ',', '.'
+                        ) }} Paket
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <p class="outing-monitoring-note">
+
+                Penjualan paket dan peserta terdaftar dihitung
+                berdasarkan tanggal pemesanan yang berstatus sah.
+                Peserta aktual dihitung berdasarkan tanggal kunjungan
+                yang sudah dikonfirmasi. Pendapatan dihitung berdasarkan
+                tanggal pembayaran setelah dikurangi refund.
+
+                @if($ringkasanOuting['peserta_belum_tercatat'] > 0)
+
+                    <br>
+
+                    Terdapat
+                    {{ $ringkasanOuting['peserta_belum_tercatat'] }}
+                    reservasi yang belum memiliki data jumlah
+                    peserta terdaftar.
+
+                @endif
+
+            </p>
+
+        </section>
+
+        {{-- MONITORING PENDAPATAN KASIR POS --}}
+
+        <div class="section-title">
+            <h2>Pendapatan Menu & Oleh-Oleh</h2>
+            <span>{{ $labelPeriodeGlobal }}</span>
+        </div>
+
+        <section class="revenue-statistics pos-revenue-grid">
+
+            @foreach([
+                [
+                    'Pendapatan Kasir Menu',
+                    'fa-utensils',
+                    $keuanganMenu
+                ],
+                [
+                    'Pendapatan Kasir Oleh-Oleh',
+                    'fa-bag-shopping',
+                    $keuanganOlehOleh
+                ],
+            ] as $kasirPendapatan)
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid {{ $kasirPendapatan[1] }}"></i>
+                        </div>
+
+                        <div class="stat-status">
+                            {{ $labelPeriodeGlobal }}
+                        </div>
+
+                    </div>
+
+                    <div class="stat-label">
+                        {{ $kasirPendapatan[0] }}
+                    </div>
+
+                    <div class="stat-value">
+                        Rp {{ number_format(
+                            $kasirPendapatan[2]['pendapatan_bersih'],
+                            0, ',', '.'
+                        ) }}
+                    </div>
+
+                    <div class="outlet-divider"></div>
+
+                    <div class="outlet-info-row">
+                        <span>Penerimaan QRIS</span>
+                        <strong>
+                            Rp {{ number_format(
+                                $kasirPendapatan[2]['qris'],
+                                0, ',', '.'
+                            ) }}
+                        </strong>
+                    </div>
+
+                    <div class="outlet-info-row"
+                        style="margin-top:8px;">
+
+                        <span>Penerimaan Cash</span>
+
+                        <strong>
+                            Rp {{ number_format(
+                                $kasirPendapatan[2]['cash'],
+                                0, ',', '.'
+                            ) }}
+                        </strong>
+
+                    </div>
+
+                    <div class="outlet-info-row"
+                        style="margin-top:8px;">
+
+                        <span>Refund</span>
+
+                        <strong style="color:#e39b9b;">
+                            Rp {{ number_format(
+                                $kasirPendapatan[2]['refund'],
+                                0, ',', '.'
+                            ) }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            @endforeach
+
+        </section>
+
+        <p class="outlet-note">
+            Pendapatan berdasarkan transaksi POS masing-masing kasir.
+            Nominal telah termasuk dalam pendapatan global.
+        </p>
+        
+        <div class="section-title">
+            <h2>Data Master Tiket & Outlet</h2>
+            <span>Keseluruhan Data</span>
+        </div>
+
+        <section class="revenue-statistics pos-revenue-grid">
+
+            @foreach([
+                [
+                    'Total Jenis Tiket HTM',
+                    $statistics['total_htm'],
+                    'fa-ticket'
+                ],
+                [
+                    'Total Outlet Wahana',
+                    $statistics['total_outlet'],
+                    'fa-store'
+                ],
+            ] as $item)
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon">
+                            <i class="fa-solid {{ $item[2] }}"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-label">
+                        {{ $item[0] }}
+                    </div>
+
+                    <div class="stat-value">
+                        {{ number_format(
+                            $item[1], 0, ',', '.'
+                        ) }}
+                    </div>
+
+                </div>
+
+            @endforeach
+
+        </section>
+
+        <div class="section-title">
+            <h2>Ringkasan Data Master</h2>
+            <span>Data keseluruhan sistem</span>
         </div>
 
         <section class="statistics">
@@ -1957,7 +3832,7 @@ a{
                 </div>
 
                 <div class="stat-label">
-                    Total Paket Bundling
+                    Total Jenis Paket Outing
                 </div>
 
                 <div class="stat-value">
@@ -1994,11 +3869,64 @@ a{
 
         </section>
 
-        
+        <div class="section-title">
+            <h2>Monitoring Pesanan</h2>
+            <span>Ringkasan aktivitas pemesanan</span>
+        </div>
+
+        <section class="operational-statistics">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-ticket"></i>
+                    </div>
+                </div>
+
+                <div class="stat-label">
+                    Pesanan Tiket Wahana
+                </div>
+
+                <div class="stat-value">
+                    {{ number_format($ringkasanPesanan['total_pesanan_wahana'] ?? 0) }}
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+                </div>
+
+                <div class="stat-label">
+                    Pesanan Paket Outing Class
+                </div>
+
+                <div class="stat-value">
+                    {{ number_format($ringkasanPesanan['total_pesanan_outing'] ?? 0) }}
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                </div>
+
+                <div class="stat-label">
+                    Pesanan Menunggu Pembayaran
+                </div>
+
+                <div class="stat-value">
+                    {{ number_format($ringkasanPesanan['menunggu_pembayaran'] ?? 0) }}
+                </div>
+            </div>
+
+        </section>
 
         <section class="content-grid">
-
-            
 
             <div class="panel">
 
@@ -2067,11 +3995,11 @@ a{
                         <div class="quick-content">
 
                             <strong>
-                                Paket Bundling
+                                Paket Outing
                             </strong>
 
                             <span>
-                                Kelola paket dan kombinasi produk.
+                                Kelola jenis paket kegiatan Outing Class.
                             </span>
 
                         </div>
@@ -2192,7 +4120,7 @@ a{
 
             </div>
 
-            
+            {{----}}
 
             <div class="panel">
 
@@ -2393,6 +4321,144 @@ document.addEventListener('DOMContentLoaded', function () {
 
         openButton.setAttribute('aria-expanded', 'true');
     });
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    if (typeof Chart === 'undefined') {
+        console.warn('Chart.js tidak berhasil dimuat.');
+        return;
+    }
+
+    const trendCanvas = document.getElementById('revenueTrendChart');
+    const channelCanvas = document.getElementById('revenueChannelChart');
+
+    const trendLabels = @json($grafikPendapatan['harian']['labels'] ?? []);
+    const trendValues = @json($grafikPendapatan['harian']['values'] ?? []);
+
+    const channelLabels = @json($grafikPendapatan['kanal']['labels'] ?? []);
+    const channelValues = @json($grafikPendapatan['kanal']['values'] ?? []);
+
+    const gold = '#e2c997';
+    const goldSoft = 'rgba(226, 201, 151, 0.15)';
+    const muted = '#a89988';
+    const gridColor = 'rgba(255, 255, 255, 0.06)';
+
+    const formatRupiah = function (value) {
+        return 'Rp ' + Number(value).toLocaleString('id-ID');
+    };
+
+    if (trendCanvas) {
+        new Chart(trendCanvas, {
+            type: 'line',
+            data: {
+                labels: trendLabels,
+                datasets: [{
+                    label: 'Penerimaan Bersih',
+                    data: trendValues,
+                    borderColor: gold,
+                    backgroundColor: goldSoft,
+                    borderWidth: 3,
+                    tension: 0.35,
+                    fill: true,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    pointBackgroundColor: gold
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return formatRupiah(context.parsed.y);
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: muted },
+                        grid: { display: false }
+                    },
+                    y: {
+                        ticks: {
+                            color: muted,
+                            callback: function (value) {
+                                return formatRupiah(value);
+                            }
+                        },
+                        grid: { color: gridColor }
+                    }
+                }
+            }
+        });
+    }
+
+    if (channelCanvas) {
+        new Chart(channelCanvas, {
+            type: 'bar',
+            data: {
+                labels: channelLabels,
+                datasets: [{
+                    label: 'Penerimaan Bersih',
+                    data: channelValues,
+                    backgroundColor: gold,
+                    borderRadius: 7,
+                    maxBarThickness: 50
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return formatRupiah(context.parsed.y);
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            color: muted,
+                            maxRotation: 45,
+                            minRotation: 0
+                        },
+                        grid: { display: false }
+                    },
+                    y: {
+                        ticks: {
+                            color: muted,
+                            callback: function (value) {
+                                return formatRupiah(value);
+                            }
+                        },
+                        grid: { color: gridColor }
+                    }
+                }
+            }
+        });
+    }
 });
 </script>
 

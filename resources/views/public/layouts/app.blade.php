@@ -329,10 +329,19 @@
             background: #555555;
         }
 
-
         /* =========================================================
-           RESPONSIVE
+        RESPONSIVE PUBLIC
         ========================================================= */
+
+        .public-grid > *,
+        .public-section-heading {
+            min-width: 0;
+        }
+
+        .public-button {
+            max-width: 100%;
+            text-align: center;
+        }
 
         @media (max-width: 1100px) {
 
@@ -340,33 +349,37 @@
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
+            .public-section {
+                padding: 85px 0;
+            }
         }
 
         @media (max-width: 800px) {
 
             .public-container {
-                width: min(
-                    calc(100% - 32px),
-                    var(--ng-container)
-                );
+                width: calc(100% - 32px);
             }
 
             .public-section {
-                padding: 75px 0;
+                padding: 65px 0;
             }
 
             .public-section-header {
                 display: block;
+                margin-bottom: 28px;
             }
 
             .public-section-header .public-button {
-                margin-top: 24px;
+                margin-top: 20px;
+            }
+
+            .public-grid {
+                gap: 18px;
             }
 
             .public-grid-3 {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
-
         }
 
         @media (max-width: 600px) {
@@ -378,17 +391,55 @@
             .public-grid-4,
             .public-grid-3,
             .public-grid-2 {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .public-grid {
+                gap: 16px;
             }
 
             .public-section {
-                padding: 60px 0;
+                padding: 48px 0;
             }
 
             .public-section-title {
-                font-size: 34px;
+                font-size: clamp(28px, 7vw, 34px);
             }
 
+            .public-section-description {
+                font-size: 14px;
+                line-height: 1.75;
+            }
+
+            .public-section-header {
+                margin-bottom: 24px;
+            }
+
+            .public-button {
+                min-height: 48px;
+                padding: 12px 18px;
+            }
+
+            .public-empty {
+                padding: 40px 18px;
+            }
+
+            .public-page input:not([type="checkbox"]):not([type="radio"]),
+            .public-page select,
+            .public-page textarea {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 360px) {
+
+            .public-container {
+                width: calc(100% - 24px);
+            }
+
+            .public-section-title {
+                font-size: 28px;
+            }
         }
 
     </style>

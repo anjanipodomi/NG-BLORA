@@ -80,8 +80,17 @@ class DashboardController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $role = $kasir->role ?? '';
+        $role = $kasir->role ?? null;
 
+        $outlet = null;
+
+        if ($role === 'kasir_wahana') {
+
+            $outlet = $kasir->outlet()
+                ->where('status', 'Aktif')
+                ->first();
+
+        }
 
         /*
         |--------------------------------------------------------------------------
@@ -135,6 +144,12 @@ class DashboardController extends Controller
         */
 
         $roleName = $config['name'];
+
+        if ($role === 'kasir_wahana') {
+            $roleName = $outlet
+                ? 'Kasir Outlet - ' . $outlet->nama_outlet
+                : 'Kasir Wahana - Belum Memiliki Outlet Aktif';
+        }
 
         $orderType = $config['order_type'];
 
@@ -195,11 +210,6 @@ class DashboardController extends Controller
         */
 
         $bundlingUrl = null;
-
-        if (in_array($role, ['kasir_menu', 'kasir_wahana'], true)) {
-            $bundlingUrl = $this->resolveBundlingRoute($role);
-        }
-
 
         /*
         |--------------------------------------------------------------------------
@@ -399,6 +409,7 @@ class DashboardController extends Controller
 
                 'roleName' => $roleName,
 
+                'outlet' => $outlet,
 
                 /*
                 |--------------------------------------------------------------------------
@@ -592,12 +603,12 @@ class DashboardController extends Controller
                     '/kasir-wahana/home',
 
                 'order_routes' => [
-                    'kasir.wahana.pesanan',
+                    'kasir.wahana.satuan.index',
                     'kasir.wahana.orders',
                 ],
 
                 'order_fallback' =>
-                    '/kasir-wahana/pesanan',
+                    '/kasir-wahana/wahana',
             ],
 
 
