@@ -35,9 +35,16 @@ class HomeController extends Controller
         */
 
         $menus = Menu::query()
-            ->where('status', 'Tersedia')
-            ->orderBy('nama_menu', 'asc')
-            ->get();
+        ->where('status', 'Tersedia')
+        ->orderByRaw(
+            "CASE
+                WHEN LOWER(nama_menu) LIKE '%nasi%' THEN 0
+                ELSE 1
+            END"
+        )
+        ->orderBy('harga', 'desc')
+        ->orderBy('nama_menu', 'asc')
+        ->get();
 
 
         /*
