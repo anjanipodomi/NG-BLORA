@@ -45,11 +45,22 @@ body{
 a{color:inherit}button,input,textarea,select{font:inherit}
 .admin-main{min-height:100vh;margin-left:290px;padding:52px 54px 70px}
 .page-header{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:34px}
-.page-title{
- margin:0 0 12px;font-family:'Playfair Display',serif;font-size:clamp(38px,4vw,58px);
- line-height:1.08;font-weight:700;letter-spacing:-1.4px;
- background:linear-gradient(135deg,#fff 0%,var(--accent) 68%,var(--accent-dark) 100%);
- -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+.page-title {
+    margin: 0 0 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.7px;
+    background: linear-gradient(
+        135deg,
+        var(--accent) 0%,
+        #f8f4ed 50%,
+        var(--accent-dark) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 .page-description{max-width:760px;margin:0;color:var(--text-muted);font-size:16px;line-height:1.75}
 .mobile-menu-button{
@@ -1197,7 +1208,7 @@ a{color:inherit}button,input,textarea,select{font:inherit}
                             class="btn btn-back"
                         >
                             <i class="fa-solid fa-arrow-left"></i>
-                            Kembali
+                            Batal
                         </a>
 
                         <button

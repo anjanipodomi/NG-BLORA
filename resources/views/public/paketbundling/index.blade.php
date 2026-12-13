@@ -161,47 +161,6 @@
                 <div class="menu-filter-field paket-filter-field">
 
                     <label
-                        for="untuk"
-                        class="menu-filter-label"
-                    >
-                        Tampilkan
-                    </label>
-
-                    <div class="menu-select-wrapper">
-
-                        <select
-                            id="untuk"
-                            name="untuk"
-                            class="menu-form-input menu-auto-submit"
-                        >
-
-                            <option value="">
-                                Semua Paket
-                            </option>
-
-                            <option
-                                value="Anak-anak"
-                                @selected(request('untuk') === 'Anak-anak')
-                            >
-                                Anak-anak
-                            </option>
-
-                            <option
-                                value="Dewasa"
-                                @selected(request('untuk') === 'Dewasa')
-                            >
-                                Dewasa
-                            </option>
-
-                        </select>
-
-                    </div>
-
-                </div>
-
-                <div class="menu-filter-field paket-filter-field">
-
-                    <label
                         for="sort"
                         class="menu-filter-label"
                     >
@@ -216,9 +175,13 @@
                             class="menu-form-input menu-auto-submit"
                         >
 
+                            <option value="" @selected(!request()->filled('sort'))>
+                                Semua Paket
+                            </option>
+
                             <option
                                 value="price_asc"
-                                @selected(request('sort', 'price_asc') === 'price_asc')
+                                @selected(request('sort') === 'price_asc')
                             >
                                 Harga Terendah
                             </option>
@@ -267,13 +230,6 @@
                         <span class="menu-result-context">
                             untuk
                             "<strong>{{ request('search') }}</strong>"
-                        </span>
-
-                    @elseif(request()->filled('untuk'))
-
-                        <span class="menu-result-context">
-                            untuk
-                            "<strong>{{ request('untuk') }}</strong>"
                         </span>
 
                     @endif
@@ -2327,11 +2283,7 @@
     }
 
     .paket-filter-form {
-        grid-template-columns:
-            minmax(0, 1.7fr)
-            minmax(180px, 1fr)
-            minmax(180px, 1fr)
-            auto;
+        grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr);
     }
 
     .paket-grid {
@@ -2647,12 +2599,10 @@
 
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 992px) {
 
         .paket-filter-form {
-            grid-template-columns:
-                minmax(0, 1fr)
-                minmax(0, 1fr);
+            grid-template-columns: minmax(0, 1fr);
         }
 
         .paket-search-field {

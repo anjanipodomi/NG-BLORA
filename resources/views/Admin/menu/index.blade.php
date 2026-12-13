@@ -198,12 +198,12 @@ select{
 
 .dashboard-title{
     margin:0 0 12px;
-    font-family:'Playfair Display',serif;
+    font-family:'Inter',sans-serif;
     font-size:clamp(36px,4vw,56px);
     font-weight:700;
     line-height:1.08;
     letter-spacing:-.7px;
-    background:linear-gradient(135deg,var(--accent) 0%,#f8f4ed 50%,var(--accent-dark) 100%);
+    background:linear-gradient(135deg,#e2c997 0%,#f8f4ed 50%,#b89a6e 100%);
     -webkit-background-clip:text;
     -webkit-text-fill-color:transparent;
     background-clip:text;
@@ -855,10 +855,6 @@ select{
         padding:54px 58px 70px;
     }
 
-    .dashboard-title{
-        font-size:56px;
-    }
-
     .dashboard-desc{
         font-size:16px;
     }
@@ -868,10 +864,6 @@ select{
     .admin-main{
         margin-left:270px;
         padding:48px 38px 60px;
-    }
-
-    .dashboard-title{
-        font-size:48px;
     }
 
     .dashboard-desc{
@@ -891,10 +883,6 @@ select{
 
     .top-section{
         align-items:flex-start;
-    }
-
-    .dashboard-title{
-        font-size:44px;
     }
 
     .dashboard-desc{

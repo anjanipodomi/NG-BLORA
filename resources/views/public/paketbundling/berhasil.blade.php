@@ -411,7 +411,7 @@
             }
         }
     
-.outing-success { --gold:#e2c997; --text:#f8f4ed; --muted:#a89988; --card:#121212; --border:rgba(226,201,151,.16); --green:#9bc9a7; color:var(--text); padding:1px 16px 24px; background:#0a0a0a; }
+.outing-success { --gold:#e2c997; --text:#f8f4ed; --muted:#a89988; --card:#121212; --border:rgba(226,201,151,.16); --green:#9bc9a7; color:var(--text); padding:90px 16px 24px; background:#0a0a0a; }
 .outing-success .btn-whatsapp { text-align:center; color:white; }
 .outing-success .success-heading h1 { font-size:clamp(28px,4vw,38px); }
 .outing-success .success-heading p { max-width:650px; font-size:14px; }
@@ -476,6 +476,13 @@
         font-size: 18px;
     }
 }
+
+@media (max-width: 768px) {
+    .outing-success {
+        padding-top: 80px;
+    }
+}
+
 </style>
 <div class="outing-success">
 <main class="success-container">

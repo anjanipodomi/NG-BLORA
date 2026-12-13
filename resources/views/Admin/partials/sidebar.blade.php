@@ -316,22 +316,6 @@
         </div>
 
         <a
-            href="{{ $menuUrl }}"
-            class="admin-nav-link {{ $isMenu ? 'active' : '' }}"
-            aria-current="{{ $isMenu ? 'page' : 'false' }}"
-        >
-
-            <span class="admin-nav-icon">
-                <i class="fas fa-utensils"></i>
-            </span>
-
-            <span class="admin-nav-text">
-                Menu
-            </span>
-
-        </a>
-
-        <a
             href="{{ $outletUrl }}"
             class="admin-nav-link {{ $isOutlet ? 'active' : '' }}"
             aria-current="{{ $isOutlet ? 'page' : 'false' }}"
@@ -364,7 +348,6 @@
 
         </a>
 
-
         <a
             href="{{ $wahanaUrl }}"
             class="admin-nav-link {{ $isWahana ? 'active' : '' }}"
@@ -377,22 +360,6 @@
 
             <span class="admin-nav-text">
                 Tiket Wahana
-            </span>
-
-        </a>
-
-        <a
-            href="{{ $oleholehUrl }}"
-            class="admin-nav-link {{ $isOlehOleh ? 'active' : '' }}"
-            aria-current="{{ $isOlehOleh ? 'page' : 'false' }}"
-        >
-
-            <span class="admin-nav-icon">
-                <i class="fas fa-bag-shopping"></i>
-            </span>
-
-            <span class="admin-nav-text">
-                Oleh-Oleh
             </span>
 
         </a>
@@ -429,8 +396,7 @@
 
         </a>
 
-                {{-- REFUND / RESCHEDULE HTM DAN WAHANA --}}
-
+        {{-- REFUND / RESCHEDULE HTM DAN WAHANA --}}
         <a
             href="{{ $refundRescheduleUrl }}"
             class="admin-nav-link {{ $isRefundReschedule ? 'active' : '' }}"
@@ -461,6 +427,38 @@
 
             <span class="admin-nav-text">
                 Event
+            </span>
+
+        </a>
+
+        <a
+            href="{{ $oleholehUrl }}"
+            class="admin-nav-link {{ $isOlehOleh ? 'active' : '' }}"
+            aria-current="{{ $isOlehOleh ? 'page' : 'false' }}"
+        >
+
+            <span class="admin-nav-icon">
+                <i class="fas fa-bag-shopping"></i>
+            </span>
+
+            <span class="admin-nav-text">
+                Oleh-Oleh
+            </span>
+
+        </a>
+
+        <a
+            href="{{ $menuUrl }}"
+            class="admin-nav-link {{ $isMenu ? 'active' : '' }}"
+            aria-current="{{ $isMenu ? 'page' : 'false' }}"
+        >
+
+            <span class="admin-nav-icon">
+                <i class="fas fa-utensils"></i>
+            </span>
+
+            <span class="admin-nav-text">
+                Menu
             </span>
 
         </a>
@@ -789,7 +787,7 @@
 
     color:var(--admin-text);
 
-    font-family:'Playfair Display',Georgia,serif;
+    font-family:'Inter',Arial,sans-serif;
     font-size:19px;
     line-height:1.2;
     font-weight:700;

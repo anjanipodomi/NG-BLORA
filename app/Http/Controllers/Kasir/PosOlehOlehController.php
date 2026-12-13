@@ -111,6 +111,11 @@ class PosOlehOlehController extends Controller
         $validated = $request->validate([
             'id_oleh_oleh' => ['required', 'integer'],
             'qty' => ['required', 'integer', 'min:1', 'max:99'],
+        ], [
+            'qty.required' => 'Jumlah barang wajib diisi.',
+            'qty.integer' => 'Jumlah harus berupa angka bulat.',
+            'qty.min' => 'Jumlah minimal 1 barang.',
+            'qty.max' => 'Jumlah maksimal 99 barang.',
         ]);
 
         $cart = $this->getCart();

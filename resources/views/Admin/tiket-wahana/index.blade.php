@@ -1730,17 +1730,22 @@
             color:var(--accent);
         }
 
-        .dashboard-title{
-            margin:0 0 12px;
-            font-family:'Playfair Display',serif;
-            font-size:clamp(36px,4vw,56px);
-            font-weight:700;
-            line-height:1.08;
-            letter-spacing:-.7px;
-            background:linear-gradient(135deg,var(--accent) 0%,#f8f4ed 50%,var(--accent-dark) 100%);
-            -webkit-background-clip:text;
-            -webkit-text-fill-color:transparent;
-            background-clip:text;
+        .dashboard-title {
+            margin: 0 0 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(36px, 4vw, 56px);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -.7px;
+            background: linear-gradient(
+                135deg,
+                var(--accent) 0%,
+                #f8f4ed 50%,
+                var(--accent-dark) 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .dashboard-desc{

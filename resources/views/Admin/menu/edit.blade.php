@@ -143,13 +143,16 @@
         }
 
         .page-title{
-            margin:0;
-            color:var(--text-primary);
-            font-family:'Playfair Display','Inter',serif;
-            font-size:42px;
+            margin:0 0 12px;
+            font-family:'Inter',sans-serif;
+            font-size:clamp(36px,4vw,56px);
             font-weight:700;
-            line-height:1.12;
+            line-height:1.08;
             letter-spacing:-.7px;
+            background:linear-gradient(135deg,#e2c997 0%,#f8f4ed 50%,#b89a6e 100%);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
         }
 
         .page-description{
@@ -719,10 +722,6 @@
                 padding:54px 58px 72px;
             }
 
-            .page-title{
-                font-size:46px;
-            }
-
             .form-card-body{
                 padding:38px 34px;
             }
@@ -732,10 +731,6 @@
             .main-content{
                 padding:46px 40px 62px;
             }
-
-            .page-title{
-                font-size:40px;
-            }
         }
 
         @media (min-width:901px) and (max-width:1100px){
@@ -743,10 +738,6 @@
                 margin-left:255px;
                 width:calc(100% - 255px);
                 padding:40px 28px 54px;
-            }
-
-            .page-title{
-                font-size:36px;
             }
 
             .form-card-body{
@@ -961,20 +952,6 @@
                 animation:none!important;
             }
         }
-    
-        /* Typography alignment: disamakan dengan halaman Tambah Tiket Wahana */
-        .page-title{
-            margin:0 0 12px;
-            font-family:'Playfair Display','Inter',serif;
-            font-size:clamp(38px,4vw,58px);
-            line-height:1.08;
-            font-weight:700;
-            letter-spacing:-1.4px;
-            background:linear-gradient(135deg,#fff 0%,var(--accent) 68%,var(--accent-dark) 100%);
-            -webkit-background-clip:text;
-            -webkit-text-fill-color:transparent;
-            background-clip:text;
-        }
 
         .page-description{
             max-width:760px;
@@ -1090,18 +1067,6 @@
             border-radius:14px;
             font-size:15px;
             font-weight:800;
-        }
-
-        @media (min-width:1400px){
-            .page-title{font-size:58px;}
-        }
-
-        @media (min-width:1101px) and (max-width:1399px){
-            .page-title{font-size:52px;}
-        }
-
-        @media (min-width:901px) and (max-width:1100px){
-            .page-title{font-size:44px;}
         }
 
         @media (max-width:900px){

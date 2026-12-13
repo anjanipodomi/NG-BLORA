@@ -1493,17 +1493,19 @@
 
         .page-title{
             margin:0;
-            font-family:'Playfair Display',Georgia,serif;
-            font-size:clamp(42px,4vw,60px);
-            line-height:1.06;
-            letter-spacing:-1.2px;
+            font-family:'Inter',sans-serif;
+            font-size:clamp(36px,4vw,56px);
             font-weight:700;
+            line-height:1.08;
+            letter-spacing:-.7px;
+
             background:linear-gradient(
                 135deg,
-                var(--accent) 0%,
-                #f8f4ed 52%,
-                var(--accent-dark) 100%
+                #e2c997 0%,
+                #f8f4ed 50%,
+                #b89a6e 100%
             );
+
             -webkit-background-clip:text;
             -webkit-text-fill-color:transparent;
             background-clip:text;
@@ -1694,12 +1696,12 @@
         }
 
         .card-header h2{
-            margin:0 0 2px;
+            margin:0 0 3px;
             color:var(--text-primary);
-            font-family:'Playfair Display',Georgia,serif;
-            font-size:22px;
-            line-height:1.25;
+            font-family:'Inter',sans-serif;
+            font-size:21px;
             font-weight:700;
+            line-height:1.25;
         }
 
         .card-header p{
@@ -2176,10 +2178,6 @@
             .form-layout{
                 grid-template-columns:minmax(0,1.45fr) minmax(320px,.85fr);
                 gap:20px;
-            }
-
-            .page-title{
-                font-size:48px;
             }
         }
 

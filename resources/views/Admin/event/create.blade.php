@@ -144,12 +144,19 @@ button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
 }
 .page-title{
     margin:0;
-    font-family:'Playfair Display',Georgia,serif;
-    font-size:clamp(42px,4vw,58px);
-    line-height:1.08;
-    letter-spacing:-1px;
+    font-family:'Inter',sans-serif;
+    font-size:clamp(36px,4vw,56px);
     font-weight:700;
-    background:linear-gradient(135deg,var(--accent) 0%,#f8f4ed 50%,var(--accent-dark) 100%);
+    line-height:1.08;
+    letter-spacing:-.7px;
+
+    background:linear-gradient(
+        135deg,
+        #e2c997 0%,
+        #f8f4ed 50%,
+        #b89a6e 100%
+    );
+
     -webkit-background-clip:text;
     -webkit-text-fill-color:transparent;
     background-clip:text;
@@ -254,7 +261,14 @@ button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
     color:var(--accent);
     font-size:16px;
 }
-.card-header h2{margin:0 0 3px;color:var(--text-primary);font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:700;line-height:1.25}
+.card-header h2{
+    margin:0 0 3px;
+    color:var(--text-primary);
+    font-family:'Inter',sans-serif;
+    font-size:21px;
+    font-weight:700;
+    line-height:1.25;
+}
 .card-header p{margin:0;color:var(--text-muted);font-size:13px;line-height:1.6}
 .card-body{padding:30px 26px 32px}
 

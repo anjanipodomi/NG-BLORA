@@ -32,7 +32,7 @@
             <a
                 href="{{ route('public.paketbundling.index') }}"
                 class="ng-nav-link {{ request()->routeIs('public.paketbundling.*') ? 'active' : '' }}"
-            >Paket</a>
+            >Paket Outing</a>
 
             <a
                 href="{{ route('public.event.index') }}"
@@ -123,7 +123,7 @@
             @foreach([
                 ['Home', 'public.home', ['public.home', 'public.tiket-masuk.*']],
                 ['Wahana', 'public.tiket-wahana.index', 'public.tiket-wahana.*'],
-                ['Paket', 'public.paketbundling.index', 'public.paketbundling.*'],
+                ['Paket Outing', 'public.paketbundling.index', 'public.paketbundling.*'],
                 ['Event', 'public.event.index', 'public.event.*'],
                 ['Oleh-Oleh', 'public.oleholeh.index', 'public.oleholeh.*'],
                 ['Menu', 'public.menu.index', 'public.menu.*'],

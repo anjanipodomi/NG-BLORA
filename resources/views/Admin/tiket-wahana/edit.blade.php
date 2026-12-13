@@ -175,46 +175,23 @@
 
 
         .page-title {
-
             display: block;
-
             width: 100%;
-
-            margin:
-                0 0 12px;
-
-            font-family:
-                'Playfair Display',
-                serif;
-
-            font-size:
-                clamp(38px, 4vw, 58px);
-
-            line-height:
-                1.08;
-
-            font-weight:
-                700;
-
-            letter-spacing:
-                -1.4px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #fff 0%,
-                    var(--accent) 68%,
-                    var(--accent-dark) 100%
-                );
-
-            -webkit-background-clip:
-                text;
-
-            -webkit-text-fill-color:
-                transparent;
-
-            background-clip:
-                text;
+            margin: 0 0 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(36px, 4vw, 56px);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -.7px;
+            background: linear-gradient(
+                135deg,
+                var(--accent) 0%,
+                #f8f4ed 50%,
+                var(--accent-dark) 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
 
@@ -3024,7 +3001,7 @@
 
                             <i class="fa-solid fa-arrow-left"></i>
 
-                            Kembali
+                            Batal
 
                         </a>
 

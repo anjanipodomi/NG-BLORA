@@ -81,11 +81,11 @@
         }
         .container-custom h1{
             margin:0 !important;
-            font-family:'Playfair Display','Inter',serif !important;
-            font-size:clamp(38px,4vw,58px) !important;
+            font-family:'Inter',sans-serif !important;
+            font-size:clamp(36px,4vw,56px) !important;
             font-weight:700 !important;
             line-height:1.08 !important;
-            letter-spacing:-1px !important;
+            letter-spacing:-.7px !important;
         }
         .container-custom > div:first-child p:last-child{
             margin-top:10px !important;
@@ -272,7 +272,6 @@
                 width:calc(100% - 255px) !important;
                 padding:40px 28px 54px !important;
             }
-            .container-custom h1{font-size:40px !important}
             .container-custom > div:first-child p:last-child{font-size:15px !important}
         }
 
@@ -696,11 +695,6 @@
 
         .container-custom > div:first-child p:first-child{
             display:none !important;
-        }
-
-        .container-custom h1{
-            font-size:clamp(40px,4vw,58px) !important;
-            letter-spacing:-1.2px !important;
         }
 
         .container-custom > div:first-child p:last-child{

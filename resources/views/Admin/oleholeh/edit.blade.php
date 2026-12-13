@@ -1556,10 +1556,10 @@ a{text-decoration:none;color:inherit}
 
 .admin-oleholeh-page h1{
     margin:0!important;
-    font-family:'Playfair Display','Inter',serif!important;
-    font-size:clamp(38px,4vw,58px)!important;
+    font-family:'Inter',sans-serif!important;
+    font-size:clamp(36px,4vw,56px)!important;
     font-weight:700!important;
-    line-height:1.12!important;
+    line-height:1.08!important;
     letter-spacing:-.7px!important;
     background:linear-gradient(135deg,var(--accent) 0%,#f8f4ed 50%,var(--accent-dark) 100%)!important;
     -webkit-background-clip:text!important;
@@ -1793,7 +1793,7 @@ a{text-decoration:none;color:inherit}
     .admin-oleholeh-page{
         padding:46px 40px 62px!important;
     }
-    .admin-oleholeh-page h1{font-size:46px!important}
+
 }
 @media (min-width:1400px){
     .admin-oleholeh-page{
@@ -1815,7 +1815,7 @@ a{text-decoration:none;color:inherit}
         grid-template-columns:1fr!important;
         gap:0!important;
     }
-    .admin-oleholeh-page h1{font-size:44px!important}
+
 }
 
 @media (max-width:600px){
@@ -1832,10 +1832,7 @@ a{text-decoration:none;color:inherit}
     .admin-oleholeh-page > .admin-oleholeh-inner > div:first-child{
         margin-bottom:26px!important;
     }
-    .admin-oleholeh-page h1{
-        font-size:38px!important;
-        letter-spacing:-.4px!important;
-    }
+
     .admin-oleholeh-page h1 + p{
         font-size:15px!important;
         margin-top:9px!important;
@@ -1861,7 +1858,7 @@ a{text-decoration:none;color:inherit}
 }
 @media (max-width:380px){
     .admin-oleholeh-page{padding-left:12px!important;padding-right:12px!important}
-    .admin-oleholeh-page h1{font-size:34px!important}
+
     .admin-oleholeh-page > .admin-oleholeh-inner > .glass-effect{padding:21px 16px!important}
 }
 @media (prefers-reduced-motion:reduce){
@@ -1871,13 +1868,7 @@ a{text-decoration:none;color:inherit}
 
 <style>
 
-.admin-oleholeh-page h1{
-    font-family:'Playfair Display','Inter',serif!important;
-    font-size:clamp(38px,4vw,58px)!important;
-    font-weight:700!important;
-    line-height:1.12!important;
-    letter-spacing:-.7px!important;
-}
+
 
 .admin-oleholeh-page h1 + p{
     font-size:16px!important;
@@ -2023,9 +2014,7 @@ a{text-decoration:none;color:inherit}
         padding:54px 58px 72px!important;
     }
 
-    .admin-oleholeh-page h1{
-        font-size:58px!important;
-    }
+
 
     .form-grid{
         gap:42px!important;
@@ -2037,9 +2026,7 @@ a{text-decoration:none;color:inherit}
         padding:46px 40px 62px!important;
     }
 
-    .admin-oleholeh-page h1{
-        font-size:46px!important;
-    }
+
 }
 
 @media (min-width:601px) and (max-width:1100px){
@@ -2062,9 +2049,7 @@ a{text-decoration:none;color:inherit}
         gap:0!important;
     }
 
-    .admin-oleholeh-page h1{
-        font-size:44px!important;
-    }
+
 
     .form-card,
     .admin-oleholeh-page > .admin-oleholeh-inner > .glass-effect{
@@ -2091,10 +2076,7 @@ a{text-decoration:none;color:inherit}
         margin-bottom:26px!important;
     }
 
-    .admin-oleholeh-page h1{
-        font-size:38px!important;
-        letter-spacing:-.4px!important;
-    }
+
 
     .admin-oleholeh-page h1 + p{
         margin-top:8px!important;
@@ -2154,9 +2136,7 @@ a{text-decoration:none;color:inherit}
         padding-right:12px!important;
     }
 
-    .admin-oleholeh-page h1{
-        font-size:34px!important;
-    }
+
 
     .admin-oleholeh-page > .admin-oleholeh-inner > .glass-effect{
         padding:21px 16px!important;
@@ -2177,14 +2157,7 @@ a{text-decoration:none;color:inherit}
     margin:0 auto;
 }
 
-.admin-oleholeh-page h1,
-.page-title{
-    font-family:'Playfair Display','Inter',serif !important;
-    font-size:clamp(38px,4vw,58px) !important;
-    font-weight:700 !important;
-    line-height:1.12 !important;
-    letter-spacing:-.7px !important;
-}
+
 
 .admin-oleholeh-page h1 + p,
 .page-description{
@@ -2521,6 +2494,21 @@ a{text-decoration:none;color:inherit}
         transition:none !important;
         animation:none !important;
     }
+}
+
+/* Warna dropdown Jenis Oleh-Oleh */
+.admin-oleholeh-page .form-select{
+    color-scheme:dark;
+}
+
+.admin-oleholeh-page .form-select option{
+    background-color:#1a1a1a !important;
+    color:#f8f4ed !important;
+}
+
+.admin-oleholeh-page .form-select option:checked{
+    background-color:#e2c997 !important;
+    color:#0a0a0a !important;
 }
 </style>
 

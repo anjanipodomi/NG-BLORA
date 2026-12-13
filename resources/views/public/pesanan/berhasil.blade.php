@@ -481,7 +481,7 @@
             }
         }
     
-.htm-success { --gold:#e2c997; --text:#f8f4ed; --muted:#a89988; --card:#121212; --border:rgba(226,201,151,.16); --green:#9bc9a7; color:var(--text); padding:1px 16px 24px; background:#0a0a0a; }
+.htm-success { --gold:#e2c997; --text:#f8f4ed; --muted:#a89988; --card:#121212; --border:rgba(226,201,151,.16); --green:#9bc9a7; color:var(--text); padding:90px 16px 24px; background:#0a0a0a; }
 .htm-success .btn-whatsapp { text-align:center; color:white; }
 .htm-success .success-heading h1 { font-size:clamp(28px,4vw,38px); }
 .htm-success .success-heading p { max-width:650px; font-size:14px; }
@@ -494,6 +494,11 @@
 .htm-success .ticket-subtotal {color:var(--gold);font-weight:700;text-align:right;}
 .htm-success .success-icon.warning {color:#dfa69e;border-color:#dfa69e;background:rgba(217,130,118,.06);}
 @media(max-width:550px){.htm-success .ticket-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;}.htm-success .ticket-subtotal{grid-column:2;grid-row:1 / span 2;}}
+@media (max-width: 768px) {
+    .htm-success {
+        padding-top: 80px;
+    }
+}
 </style>
 <div class="htm-success">
 <main class="success-container">

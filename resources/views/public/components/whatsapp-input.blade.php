@@ -150,25 +150,37 @@ document.addEventListener('DOMContentLoaded', function () {
 
         function validate(showError = true) {
 
-            const valid = /^8[0-9]{8,11}$/.test(input.value);
+            const number = input.value;
+            let message = '';
 
-            hidden.value = input.value
+            if (number.length === 0) {
+                message = 'Nomor WhatsApp wajib diisi.';
+            } else if (!/^8/.test(number)) {
+                message = 'Nomor WhatsApp harus diawali angka 8.';
+            } else if (number.length < 9) {
+                message = 'Nomor WhatsApp minimal 9 digit tanpa angka 0 di depan.';
+            } else if (number.length > 12) {
+                message = 'Nomor WhatsApp maksimal 12 digit.';
+            } else if (!/^8[0-9]{8,11}$/.test(number)) {
+                message = 'Format nomor WhatsApp tidak valid.';
+            }
+
+            const valid = message === '';
+
+            hidden.value = valid
                 ? (field.dataset.waFormat === 'local'
-                    ? input.value
-                    : '+62' + input.value)
+                    ? number
+                    : '+62' + number)
                 : '';
 
-            input.setCustomValidity(
-                valid ? '' :
-                'Nomor harus diawali 8 dan terdiri dari 9–12 digit.'
-            );
+            input.setCustomValidity(message);
 
             if (showError) {
-                error.textContent = valid ? '' :
-                    'Nomor harus diawali 8 dan terdiri dari 9–12 digit.';
-
+                error.textContent = message;
                 error.hidden = valid;
+
                 wrapper.classList.toggle('is-invalid', !valid);
+
                 input.setAttribute('aria-invalid', String(!valid));
             }
 
@@ -211,6 +223,18 @@ document.addEventListener('DOMContentLoaded', function () {
             validate(true);
             input.focus();
         });
+
+        const form = input.closest('form');
+
+        if (form) {
+            form.addEventListener('submit', function (event) {
+                if (!validate(true)) {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    input.focus();
+                }
+            }, true);
+        }
 
         validate(false);
 

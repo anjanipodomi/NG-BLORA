@@ -162,10 +162,10 @@ textarea{
 }
 .page-header h1{
     margin:0;
-    font-family:'Playfair Display',Georgia,serif;
-    font-size:clamp(40px,4vw,60px);
+    font-family:'Inter',sans-serif;
+    font-size:clamp(36px,4vw,56px);
     line-height:1.08;
-    letter-spacing:-1.3px;
+    letter-spacing:-.7px;
     font-weight:700;
 }
 .page-description{
@@ -952,6 +952,7 @@ textarea{
 .form-two-help{
     display:block;
     margin-top:9px;
+    margin-bottom:23px;
     color:var(--text-dim);
     font-size:13px;
     line-height:1.6;
@@ -1556,6 +1557,72 @@ textarea{
 }
 </style>
 
+<style>
+    #paketValidationModal {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: min(420px, calc(100% - 32px));
+        max-height: calc(100dvh - 32px);
+        padding: 30px;
+        border: 1px solid rgba(226,201,151,.25);
+        border-radius: 24px;
+        background: #151515;
+        color: #f8f4ed;
+        text-align: center;
+        box-shadow: 0 25px 80px rgba(0,0,0,.65);
+        font-family: 'Inter', sans-serif;
+    }
+
+    #paketValidationModal::backdrop {
+        background: rgba(0,0,0,.70);
+        backdrop-filter: blur(5px);
+    }
+
+    .paket-validation-icon {
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(226,201,151,.08);
+        border: 1px solid rgba(226,201,151,.22);
+        color: #e2c997;
+        font-size: 30px;
+    }
+
+    .paket-validation-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .paket-validation-message {
+        color: #d4c9b5;
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+
+    .paket-validation-button {
+        width: 100%;
+        min-height: 50px;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(135deg,#e2c997,#d4b384);
+        color: #0a0a0a;
+        font-weight: 800;
+        cursor: pointer;
+    }
+
+    .paket-validation-button:hover {
+        background: #d4b384;
+    }
+</style>
+
 </head>
 
 <body>
@@ -1668,29 +1735,14 @@ textarea{
                                     Jenjang Sekolah
                                 </label>
 
-                                <div class="select-wrap">
-                                    <select id="untuk" class="form-select" disabled>
-                                        <option selected>TK / SD / SMP</option>
-                                    </select>
-                                        <option value="">Pilih target</option>
-
-                                        <option
-                                            value="Anak-anak"
-                                            {{ old('untuk', $paketBundling->untuk) === 'Anak-anak' ? 'selected' : '' }}
-                                        >
-                                            Anak-anak
-                                        </option>
-
-                                        <option
-                                            value="Dewasa"
-                                            {{ old('untuk', $paketBundling->untuk) === 'Dewasa' ? 'selected' : '' }}
-                                        >
-                                            Dewasa
-                                        </option>
-                                    </select>
-
-                                    <i class="fas fa-chevron-down"></i>
-                                </div>
+                                <input
+                                    type="text"
+                                    id="untuk"
+                                    class="form-input"
+                                    value="TK / SD / SMP"
+                                    readonly
+                                    style="cursor: default;"
+                                >
                             </div>
 
                             <div class="form-field">
@@ -1723,7 +1775,7 @@ textarea{
                         </div>
 
                         <small class="form-two-help">
-                            Target dan status dapat disesuaikan tanpa mengubah komponen paket.
+                            Paket Outing berlaku untuk jenjang TK, SD, dan SMP.
                         </small>
 
                         <div class="form-field">
@@ -2115,7 +2167,7 @@ textarea{
                     </div>
 
                     <p id="componentWarning" class="component-warning">
-                        Pilih minimal satu menu atau satu wahana untuk paket bundling.
+                        Pilih minimal satu menu dan satu wahana untuk Paket Outing.
                     </p>
                 </div>
 
@@ -2348,7 +2400,7 @@ document.addEventListener('DOMContentLoaded', function () {
         jumlahMenu.textContent = selectedMenu;
         jumlahWahana.textContent = selectedWahana;
 
-        const hasComponent = selectedMenu > 0 || selectedWahana > 0;
+        const hasComponent = selectedMenu > 0 && selectedWahana > 0;
         warning.style.display = hasComponent ? 'none' : 'block';
 
         const menuSelect = document.getElementById('menuSelect');
@@ -2445,7 +2497,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
             gambar.value = '';
-            alert('File gambar harus berupa JPG, JPEG, PNG, atau WEBP.');
+            showPaketValidation('File gambar harus berupa JPG, JPEG, PNG, atau WEBP.');
             return;
         }
 
@@ -2515,22 +2567,22 @@ document.addEventListener('DOMContentLoaded', function () {
                 event.preventDefault();
                 status?.focus();
                 status?.scrollIntoView({behavior:'smooth', block:'center'});
-                alert('Silakan pilih status paket terlebih dahulu.');
+                showPaketValidation('Silakan pilih status paket terlebih dahulu.');
                 return;
             }
 
             if (!Number.isInteger(rawHarga) || rawHarga < 1 || rawHarga > 4294967295) {
                 event.preventDefault();
                 hargaInput?.focus();
-                alert('Masukkan harga paket yang valid dan lebih besar dari Rp 0.');
+                showPaketValidation('Masukkan harga paket yang valid dan lebih besar dari Rp 0.');
                 return;
             }
 
-            if (selectedMenu === 0 && selectedWahana === 0) {
+            if (selectedMenu === 0 || selectedWahana === 0) {
                 event.preventDefault();
                 warning.style.display = 'block';
                 warning.scrollIntoView({behavior:'smooth', block:'center'});
-                alert('Pilih minimal satu menu atau satu wahana.');
+                showPaketValidation('Pilih minimal satu menu dan satu wahana.');
                 return;
             }
 
@@ -2550,6 +2602,42 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 
+<dialog id="paketValidationModal"
+        aria-labelledby="paketValidationTitle"
+        aria-describedby="paketValidationMessage">
 
+    <div class="paket-validation-icon">
+        <i class="fas fa-circle-exclamation"></i>
+    </div>
+
+    <h2 class="paket-validation-title"
+        id="paketValidationTitle">
+        Perhatian
+    </h2>
+
+    <p class="paket-validation-message"
+       id="paketValidationMessage">
+    </p>
+
+    <button type="button"
+            class="paket-validation-button"
+            onclick="document.getElementById('paketValidationModal').close()">
+        OK
+    </button>
+
+</dialog>
+
+<script>
+    function showPaketValidation(message) {
+        const modal = document.getElementById('paketValidationModal');
+
+        document.getElementById('paketValidationMessage')
+            .textContent = message;
+
+        if (!modal.open) {
+            modal.showModal();
+        }
+    }
+</script>
 </body>
 </html>

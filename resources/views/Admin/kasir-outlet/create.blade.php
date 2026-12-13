@@ -148,20 +148,22 @@
 
         .ko-header h1 {
             margin: 0 0 12px;
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(38px, 4vw, 58px);
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(36px, 4vw, 56px);
             font-weight: 700;
             line-height: 1.08;
-            letter-spacing: -1.4px;
+            letter-spacing: -.7px;
+
             background: linear-gradient(
                 135deg,
-                #f8f4ed,
-                #e2c997,
-                #b89a6e
+                #e2c997 0%,
+                #f8f4ed 50%,
+                #b89a6e 100%
             );
+
             -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             background-clip: text;
-            color: transparent;
         }
 
         .ko-header p {
@@ -601,29 +603,6 @@
 
         <div class="ko-container">
 
-            {{-- BREADCRUMB --}}
-
-            <div class="ko-breadcrumb">
-
-                <a href="{{ route('admin.dashboard') }}">
-                    Dashboard
-                </a>
-
-                <i class="fas fa-chevron-right"></i>
-
-                <a href="{{ route('admin.kasir-outlet.index') }}">
-                    Akun Kasir Outlet
-                </a>
-
-                <i class="fas fa-chevron-right"></i>
-
-                <span class="current">
-                    Tambah Kasir
-                </span>
-
-            </div>
-
-
             {{-- PAGE HEADER --}}
 
             <div class="ko-header">
@@ -638,17 +617,6 @@
                     </p>
 
                 </div>
-
-                <a
-                    href="{{ route('admin.kasir-outlet.index') }}"
-                    class="ko-back-button"
-                >
-
-                    <i class="fas fa-arrow-left"></i>
-
-                    Kembali
-
-                </a>
 
             </div>
 

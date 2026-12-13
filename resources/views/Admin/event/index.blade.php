@@ -1198,23 +1198,22 @@ a{
 .dashboard-title{
     margin:0;
 
-    font-family:'Playfair Display',Georgia,serif;
-    font-size:clamp(40px,4.2vw,60px);
-    line-height:1.06;
+    font-family:'Inter',sans-serif;
+    font-size:clamp(36px,4vw,56px);
     font-weight:700;
-    letter-spacing:-1.4px;
+    line-height:1.08;
+    letter-spacing:-.7px;
 
-    background:
-        linear-gradient(
-            135deg,
-            var(--accent) 0%,
-            var(--text-primary) 47%,
-            var(--accent-dark) 100%
-        );
+    background:linear-gradient(
+        135deg,
+        #e2c997 0%,
+        #f8f4ed 50%,
+        #b89a6e 100%
+    );
 
     -webkit-background-clip:text;
-    background-clip:text;
     -webkit-text-fill-color:transparent;
+    background-clip:text;
 }
 
 .dashboard-desc{
@@ -3077,10 +3076,6 @@ a{
     .filter-wrapper{
         grid-template-columns:minmax(0,1fr) 210px auto;
     }
-
-    .dashboard-title{
-        font-size:44px;
-    }
 }
 
 @media (min-width:1200px) and (max-width:1399px){
@@ -3090,10 +3085,6 @@ a{
         margin-left:280px;
         padding:48px 40px 64px;
     }
-
-    .dashboard-title{
-        font-size:50px;
-    }
 }
 
 @media (min-width:1400px){
@@ -3102,10 +3093,6 @@ a{
         width:calc(100% - 290px);
         margin-left:290px;
         padding:56px 58px 76px;
-    }
-
-    .dashboard-title{
-        font-size:60px;
     }
 }
 

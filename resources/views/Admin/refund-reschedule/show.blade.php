@@ -5,7 +5,25 @@
 @push('styles')
 <style>
 .refund-main { padding: 52px 54px 70px; }
-.refund-heading { font-family: 'Playfair Display', serif; font-size: clamp(38px,4vw,58px); font-weight:700; line-height:1.08; letter-spacing:-1.4px; color:#f8f4ed; background:linear-gradient(110deg,#f8f4ed,#e2c997); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin:0 0 12px; }
+.refund-heading {
+    margin: 0 0 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.7px;
+
+    background: linear-gradient(
+        135deg,
+        #e2c997 0%,
+        #f8f4ed 50%,
+        #b89a6e 100%
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
 .refund-subtitle { font-size:16px; line-height:1.75; margin-bottom:32px; max-width:760px; }
 .refund-ticket-summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; padding:18px 22px; border:1px solid rgba(226,201,151,.13); border-radius:18px; background:#121212; margin-bottom:24px; }
 .refund-summary-item { display:flex; align-items:center; gap:12px; min-width:0; }

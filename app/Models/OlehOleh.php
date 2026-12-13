@@ -116,7 +116,7 @@ class OlehOleh extends Model
         if (
             Storage::disk('public')->exists($gambar)
         ) {
-            return Storage::disk('public')->url($gambar);
+            return asset('storage/' . $gambar);
         }
 
         return asset('images/no-image.png');

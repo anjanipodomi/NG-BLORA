@@ -534,6 +534,29 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+.qty-update-form {
+    flex-wrap: wrap;
+}
+
+.qty-error-message {
+    display: none;
+    width: 100%;
+    color: #ef7676;
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 3px 0 0;
+}
+
+.qty-error-message.show {
+    display: block;
+}
+
+.qty.invalid {
+    border-color: #ef7676;
+    box-shadow: 0 0 0 3px rgba(239,118,118,.08);
+}
+
     </style>
 </head>
 
@@ -712,7 +735,9 @@
                     <div class="cart-actions">
 
                         <form method="POST"
-                              action="{{ route('kasir.oleholeh.pos.update') }}">
+                            class="qty-update-form"
+                            action="{{ route('kasir.oleholeh.pos.update') }}"
+                            novalidate>
                             @csrf
                             @method('PATCH')
 
@@ -727,11 +752,15 @@
                                 name="qty"
                                 min="1"
                                 max="99"
+                                step="1"
+                                required
                                 value="{{ $item['qty'] }}">
 
                             <button class="small-btn" type="submit">
                                 <i class="fas fa-check"></i>
                             </button>
+
+                            <p class="qty-error-message" role="alert"></p>
                         </form>
 
                         <form method="POST"
@@ -965,5 +994,47 @@ document.addEventListener('DOMContentLoaded', function () {
     perbarui();
 });
 </script>
+
+<script>
+document.querySelectorAll('.qty-update-form').forEach(function (form) {
+    const input = form.querySelector('input[name="qty"]');
+    const error = form.querySelector('.qty-error-message');
+
+    function validasiJumlah() {
+        const nilai = input.value.trim();
+        const jumlah = Number(nilai);
+        let pesan = '';
+
+        if (input.validity.badInput) {
+            pesan = 'Jumlah harus berupa angka bulat.';
+        } else if (nilai === '') {
+            pesan = 'Jumlah barang wajib diisi.';
+        } else if (!Number.isInteger(jumlah)) {
+            pesan = 'Jumlah harus berupa angka bulat.';
+        } else if (jumlah < 1) {
+            pesan = 'Jumlah minimal 1 barang.';
+        } else if (jumlah > 99) {
+            pesan = 'Jumlah maksimal 99 barang.';
+        }
+
+        error.textContent = pesan;
+        error.classList.toggle('show', pesan !== '');
+        input.classList.toggle('invalid', pesan !== '');
+        input.setAttribute('aria-invalid', pesan !== '' ? 'true' : 'false');
+
+        return pesan === '';
+    }
+
+    form.addEventListener('submit', function (event) {
+        if (!validasiJumlah()) {
+            event.preventDefault();
+            input.focus();
+        }
+    });
+
+    input.addEventListener('input', validasiJumlah);
+});
+</script>
+
 </body>
 </html>

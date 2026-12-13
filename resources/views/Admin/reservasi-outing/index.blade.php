@@ -19,7 +19,25 @@
 
         body { margin:0; background:#0a0a0a; color:#f8f4ed; font-family:'Inter',sans-serif; font-size:15px; line-height:1.65; }
         .outing-main { margin-left:var(--admin-sidebar-width,280px); padding:52px 54px 70px; min-height:100vh; min-width:0; }
-        .outing-heading { font-family:'Playfair Display',Georgia,serif; font-size:clamp(38px,4vw,58px); font-weight:700; line-height:1.08; letter-spacing:-1.4px; margin:0 0 12px; background:linear-gradient(135deg,#e2c997,#f8f4ed,#b89a6e); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .outing-heading {
+            margin:0 0 12px;
+            font-family:'Inter',sans-serif;
+            font-size:clamp(36px,4vw,56px);
+            font-weight:700;
+            line-height:1.08;
+            letter-spacing:-.7px;
+
+            background:linear-gradient(
+                135deg,
+                #e2c997 0%,
+                #f8f4ed 50%,
+                #b89a6e 100%
+            );
+
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
         .outing-description { color:#a89988; font-size:16px; margin:0 0 36px; }
         .outing-main .muted { color:#a89988; font-size:13px; }
         .filter-panel { margin-bottom:18px; }

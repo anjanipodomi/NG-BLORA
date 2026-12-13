@@ -93,9 +93,12 @@ a{text-decoration:none;color:inherit}
     text-transform:uppercase;
 }
 .page-title{
-    margin:0;font-family:'Playfair Display','Inter',serif;
-    font-size:clamp(38px,4vw,58px);font-weight:700;
-    line-height:1.12;letter-spacing:-.7px;
+    margin:0;
+    font-family:'Inter',sans-serif;
+    font-size:clamp(36px,4vw,56px);
+    font-weight:700;
+    line-height:1.08;
+    letter-spacing:-.7px;
 }
 .text-gradient{
     background:linear-gradient(135deg,var(--accent) 0%,#f8f4ed 50%,var(--accent-dark) 100%);

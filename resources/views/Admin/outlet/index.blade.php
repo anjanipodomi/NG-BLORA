@@ -61,18 +61,24 @@
             align-items: flex-end;
         }
 
-
         .outlet-title {
-            font-family: 'Playfair Display', Georgia, serif;
-
-
-        
-            font-size: clamp(38px, 4vw, 58px);
+            margin: 0 0 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(36px, 4vw, 56px);
             font-weight: 700;
             line-height: 1.08;
-            letter-spacing: -1.4px;
-            margin: 0 0 12px;
-            color: #f8f4ed;
+            letter-spacing: -.7px;
+
+            background: linear-gradient(
+                135deg,
+                #e2c997 0%,
+                #f8f4ed 50%,
+                #b89a6e 100%
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .outlet-description {

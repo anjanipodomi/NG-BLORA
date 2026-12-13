@@ -134,25 +134,25 @@
         }
 
         .page-title{
-    margin:0 0 12px;
-    font-family:'Playfair Display',serif;
-    font-size:clamp(38px,4vw,58px);
-    line-height:1.08;
-    font-weight:700;
-    letter-spacing:-1.4px;
-    background:linear-gradient(135deg,#fff 0%,var(--accent) 68%,var(--accent-dark) 100%);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-    background-clip:text;
-}
+            margin:0 0 12px;
+            font-family:'Inter',sans-serif;
+            font-size:clamp(36px,4vw,56px);
+            font-weight:700;
+            line-height:1.08;
+            letter-spacing:-.7px;
+            background:linear-gradient(135deg,#e2c997 0%,#f8f4ed 50%,#b89a6e 100%);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
 
         .page-description{
-    max-width:760px;
-    margin:0;
-    color:var(--text-muted);
-    font-size:16px;
-    line-height:1.75;
-}
+            max-width:760px;
+            margin:0;
+            color:var(--text-muted);
+            font-size:16px;
+            line-height:1.75;
+        }
 
         .alert{
             width:100%;
@@ -662,57 +662,11 @@
             transform:translateY(-1px);
         }
 
-        @media (max-width:900px){
-    .main-content{
-        width:100%;
-        margin-left:0;
-        padding:88px 26px 45px;
-    }
-
-    .page-header{
-        align-items:flex-start;
-        flex-direction:column;
-        gap:10px;
-        margin-bottom:25px;
-    }
-
-    .page-title{
-        font-size:36px;
-    }
-
-    .page-description{
-        font-size:15px;
-    }
-
-    .form-grid{
-        grid-template-columns:1fr;
-        gap:23px;
-    }
-
-    .form-group.full{
-        grid-column:auto;
-    }
-}
-        }
-
         @media (min-width:1400px){
-    .main-content{
-        margin-left:285px;
-        width:calc(100% - 285px);
-        padding:54px 58px 70px;
-    }
-
-    .page-title{
-        font-size:46px;
-    }
-
-    .form-card-body{
-        padding:36px 34px;
-    }
-}
-
-            .page-title{
-                font-size:46px;
+            .main-content{
+                margin-left:285px;
+                width:calc(100% - 285px);
+                padding:54px 58px 70px;
             }
 
             .form-card-body{
@@ -721,44 +675,16 @@
         }
 
         @media (min-width:1101px) and (max-width:1399px){
-    .main-content{
-        padding:46px 40px 58px;
-    }
-
-    .page-title{
-        font-size:40px;
-    }
-}
-
-            .page-title{
-                font-size:40px;
+            .main-content{
+                padding:46px 40px 58px;
             }
         }
 
         @media (min-width:901px) and (max-width:1100px){
-    .main-content{
-        margin-left:255px;
-        width:calc(100% - 255px);
-        padding:38px 28px 50px;
-    }
-
-    .page-title{
-        font-size:36px;
-    }
-
-    .form-card-body{
-        padding:28px 25px;
-    }
-
-    .form-card-header,
-    .form-card-footer{
-        padding-left:25px;
-        padding-right:25px;
-    }
-}
-
-            .page-title{
-                font-size:36px;
+            .main-content{
+                margin-left:255px;
+                width:calc(100% - 255px);
+                padding:38px 28px 50px;
             }
 
             .form-card-body{
@@ -807,11 +733,6 @@
         @media (max-width:600px){
     .main-content{
         padding:78px 14px 35px;
-    }
-
-    .page-title{
-        font-size:32px;
-        letter-spacing:-.8px;
     }
 
     .page-description{
@@ -868,7 +789,6 @@
         min-height:52px;
         font-size:15px;
     }
-}
 
             .page-title{
                 font-size:30px;
@@ -1003,9 +923,6 @@
         }
     
 
-/* Typography scale synced with Tambah Tiket Wahana */
-.typography-sync-title{ }
-.page-title{font-size:clamp(38px,4vw,58px);line-height:1.08;font-weight:700;letter-spacing:-1.4px;}
 .page-description{font-size:16px;line-height:1.75;}
 .form-card-title{font-size:20px;line-height:1.35;font-weight:800;}
 .form-card-subtitle{font-size:14px;line-height:1.65;}
@@ -1018,9 +935,6 @@
 .upload-description{font-size:14px;line-height:1.65;}
 .btn{font-size:15px;font-weight:800;}
 
-@media(max-width:1024px){
-    .page-title{font-size:44px;}
-}
 @media(max-width:768px){
     .page-title{font-size:38px;letter-spacing:-.8px;}
     .page-description{font-size:15px;}

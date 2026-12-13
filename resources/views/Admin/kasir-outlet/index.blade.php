@@ -114,20 +114,22 @@
 
         .ko-header h1 {
             margin: 0 0 12px;
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(32px, 3vw, 56px);
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(36px, 4vw, 56px);
             font-weight: 700;
-            line-height: 1.2;
+            line-height: 1.08;
+            letter-spacing: -.7px;
 
             background: linear-gradient(
                 135deg,
-                #e2c997,
-                #f8f4ed
+                #e2c997 0%,
+                #f8f4ed 50%,
+                #b89a6e 100%
             );
 
             -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             background-clip: text;
-            color: transparent;
         }
 
         .ko-header p {
@@ -765,27 +767,6 @@
         </button>
 
         <div class="ko-container">
-
-            {{-- BREADCRUMB --}}
-
-            <div class="ko-breadcrumb">
-
-                <a href="{{ route('admin.dashboard') }}">
-                    Dashboard
-                </a>
-
-                <i class="fas fa-chevron-right"></i>
-
-                <span>Manajemen Akun</span>
-
-                <i class="fas fa-chevron-right"></i>
-
-                <span class="current">
-                    Akun Kasir Outlet
-                </span>
-
-            </div>
-
 
             {{-- PAGE HEADER --}}
 

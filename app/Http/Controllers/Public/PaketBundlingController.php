@@ -31,19 +31,6 @@ class PaketBundlingController extends Controller
 
     public function index(Request $request): View
     {
-        /*
-        |--------------------------------------------------------------------------
-        | QUERY
-        |--------------------------------------------------------------------------
-        |
-        | Hanya paket bundling dengan status Tersedia
-        | yang ditampilkan kepada public.
-        |
-        | Relasi menu dan wahana ikut diambil agar
-        | komponen paket dapat ditampilkan di halaman.
-        |
-        */
-
         $query = PaketBundling::query()
             ->where('status', 'Tersedia')
             ->with([
@@ -51,194 +38,51 @@ class PaketBundlingController extends Controller
                 'wahanas',
             ]);
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | SEARCH
-        |--------------------------------------------------------------------------
-        |
-        | Public dapat mencari berdasarkan:
-        | - nama paket
-        | - untuk
-        | - deskripsi
-        |
-        */
-
+        // Pencarian paket
         if ($request->filled('search')) {
-
-            $search = trim(
-                (string) $request->input('search')
-            );
+            $search = trim((string) $request->input('search'));
 
             $query->where(function ($q) use ($search) {
-
-                $q->where(
-                    'nama_paket',
-                    'like',
-                    '%' . $search . '%'
-                )
-
-                ->orWhere(
-                    'untuk',
-                    'like',
-                    '%' . $search . '%'
-                )
-
-                ->orWhere(
-                    'deskripsi',
-                    'like',
-                    '%' . $search . '%'
-                );
+                $q->where('nama_paket', 'like', '%' . $search . '%')
+                    ->orWhere('untuk', 'like', '%' . $search . '%')
+                    ->orWhere('deskripsi', 'like', '%' . $search . '%');
             });
         }
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | FILTER UNTUK
-        |--------------------------------------------------------------------------
-        |
-        | Digunakan untuk memfilter paket berdasarkan
-        | target/peruntukan paket.
-        |
-        */
-
-        if ($request->filled('untuk')) {
-
-            $untuk = trim(
-                (string) $request->input('untuk')
-            );
-
-            $query->where(
-                'untuk',
-                $untuk
-            );
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | SORTING
-        |--------------------------------------------------------------------------
-        |
-        | Pilihan:
-        | - nama_asc
-        | - nama_desc
-        | - harga_asc
-        | - harga_desc
-        | - terbaru
-        |
-        */
-
-        $sort = $request->input(
-            'sort',
-            'nama_asc'
-        );
+        // Pengurutan paket
+        $sort = $request->input('sort', '');
 
         switch ($sort) {
+            case 'price_asc':
+            case 'harga_asc':
+                $query->orderBy('harga', 'asc');
+                break;
+
+            case 'price_desc':
+            case 'harga_desc':
+                $query->orderBy('harga', 'desc');
+                break;
 
             case 'nama_desc':
-
-                $query->orderBy(
-                    'nama_paket',
-                    'desc'
-                );
-
+                $query->orderBy('nama_paket', 'desc');
                 break;
-
-
-            case 'harga_asc':
-
-                $query->orderBy(
-                    'harga',
-                    'asc'
-                );
-
-                break;
-
-
-            case 'harga_desc':
-
-                $query->orderBy(
-                    'harga',
-                    'desc'
-                );
-
-                break;
-
 
             case 'terbaru':
-
-                $query->orderByDesc(
-                    'id_paket_bundling'
-                );
-
+                $query->orderByDesc('id_paket_bundling');
                 break;
-
 
             default:
-
-                $query->orderBy(
-                    'nama_paket',
-                    'asc'
-                );
-
+                $query->orderBy('nama_paket', 'asc');
                 break;
         }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | DATA
-        |--------------------------------------------------------------------------
-        */
 
         $paketBundlings = $query->get();
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | UNTUK OPTIONS
-        |--------------------------------------------------------------------------
-        |
-        | Mengambil daftar peruntukan paket secara dinamis
-        | dari paket bundling yang tersedia.
-        |
-        */
-
-        $untukOptions = PaketBundling::query()
-            ->where('status', 'Tersedia')
-            ->whereNotNull('untuk')
-            ->where('untuk', '!=', '')
-            ->select('untuk')
-            ->distinct()
-            ->orderBy('untuk', 'asc')
-            ->pluck('untuk');
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | RETURN VIEW
-        |--------------------------------------------------------------------------
-        */
-
         return view(
             'public.paketbundling.index',
-            compact(
-                'paketBundlings',
-                'untukOptions'
-            )
+            compact('paketBundlings')
         );
     }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | SHOW
-    |--------------------------------------------------------------------------
-    | Menampilkan detail satu paket bundling.
-    |--------------------------------------------------------------------------
-    */
 
     public function show(int $id): View
     {

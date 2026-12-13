@@ -33,12 +33,6 @@
             min-height: 100vh;
         }
 
-        h1 {
-            color: #e2c997;
-            font-family: 'Playfair Display', serif;
-            font-size: 38px;
-        }
-
         h2 {
             color: #e2c997;
             font-size: 20px;
@@ -411,7 +405,25 @@
         }
     
         .outing-main { margin-left:var(--admin-sidebar-width,280px); padding:52px 54px 70px; font-size:15px; line-height:1.65; }
-        .outing-main h1 { font-size:clamp(38px,4vw,58px); font-weight:700; line-height:1.08; letter-spacing:-1.4px; margin:18px 0 12px; background:linear-gradient(135deg,#e2c997,#f8f4ed,#b89a6e); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .outing-main h1 {
+            margin:18px 0 12px;
+            font-family:'Inter',sans-serif;
+            font-size:clamp(36px,4vw,56px);
+            font-weight:700;
+            line-height:1.08;
+            letter-spacing:-.7px;
+
+            background:linear-gradient(
+                135deg,
+                #e2c997 0%,
+                #f8f4ed 50%,
+                #b89a6e 100%
+            );
+
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
         .outing-description { color:#a89988; margin:0 0 36px; font-size:16px; }
         .outing-back { display:inline-flex; align-items:center; gap:9px; padding:10px 16px; border:1px solid rgba(226,201,151,.18); border-radius:14px; color:#e2c997; font-size:14px; font-weight:700; text-decoration:none; }
         .outing-back:hover { background:rgba(226,201,151,.08); }

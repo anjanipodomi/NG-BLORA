@@ -88,7 +88,7 @@
 
         <p>
             Noyo Gimbal View merupakan destinasi wisata
-            keluarga yang berlokasi di Bangsri,
+            yang berlokasi di Bangsri,
             Kecamatan Jepon, Kabupaten Blora, Jawa Tengah.
         </p>
 
@@ -138,6 +138,194 @@
 
     $homeImageFallback = asset('images/no-image.png');
 @endphp
+
+{{-- KONTAK DAN JAM OPERASIONAL --}}
+
+<section class="home-contact public-container" id="kontak">
+
+    <div class="home-info-heading">
+
+        <span class="section-eyebrow">
+            INFORMASI KUNJUNGAN
+        </span>
+
+        <h2>Terhubung dengan Kami</h2>
+
+        <p>
+            Informasi jam operasional dan kontak
+            untuk membantu merencanakan kunjunganmu.
+        </p>
+
+    </div>
+
+    <div class="home-contact-grid">
+
+        {{-- JAM OPERASIONAL --}}
+
+        <article class="home-contact-card">
+
+            <div class="home-contact-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6">
+
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Jam Operasional</h3>
+
+            <p>Senin – Minggu</p>
+
+            <strong>07.00 – 21.00 WIB</strong>
+
+        </article>
+
+        {{-- WHATSAPP --}}
+
+        <article class="home-contact-card">
+
+            <div class="home-contact-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6">
+
+                    <path d="M20 11.5a8 8 0 0 1-8 8
+                             8.8 8.8 0 0 1-3.5-.8L4 20
+                             l1.3-4.5A8 8 0 1 1 20 11.5Z"/>
+
+                    <path d="m9 8 1 3-1 1
+                             3 3 1-1 3 1"/>
+
+                </svg>
+
+            </div>
+
+            <h3>WhatsApp</h3>
+
+            <p>0852-8194-8157</p>
+
+            <a
+                href="https://wa.me/6285281948157?text=Halo%20Noyo%20Gimbal%2C%20saya%20ingin%20bertanya%20tentang%20informasi%20kunjungan."
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Hubungi Kami ↗
+            </a>
+
+        </article>
+
+        {{-- INSTAGRAM --}}
+
+        <article class="home-contact-card">
+
+            <div class="home-contact-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6">
+
+                    <rect x="3" y="3" width="18"
+                          height="18" rx="5"/>
+
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r=".8"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Instagram</h3>
+
+            <p>{{ '@noyo_gimbal_view' }}</p>
+
+            <a
+                href="https://www.instagram.com/noyo_gimbal_view/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Kunjungi Instagram ↗
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section class="home-location" id="lokasi">
+
+    <div class="public-container">
+
+        <div class="location-header">
+
+            <div>
+
+                <span class="section-eyebrow">
+                    LOKASI KAMI
+                </span>
+
+                <h2>Temukan Noyo Gimbal</h2>
+
+                <p>
+                    Rencanakan perjalananmu dan nikmati
+                    pengalaman wisata bersama keluarga
+                    di Noyo Gimbal View.
+                </p>
+
+            </div>
+
+            <a
+                href="https://www.google.com/maps/dir/?api=1&destination=NOYO%20GIMBAL%20VIEW%2C%20Bangsri%2C%20Jepon%2C%20Blora"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="location-button"
+            >
+                <span>Petunjuk Arah</span>
+                <span>↗</span>
+            </a>
+
+        </div>
+
+        <div class="location-map">
+
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.145431476958!2d111.44944037381165!3d-6.9921463930089205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e77414ae0c51af5%3A0x158a10d73edbab!2sNOYO%20GIMBAL%20VIEW!5e0!3m2!1sid!2sid!4v1796316837853!5m2!1sid!2sid"
+                width="100%"
+                height="450"
+                style="border:0;"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                title="Lokasi Noyo Gimbal View"
+            ></iframe>
+
+        </div>
+
+        <div class="home-address">
+
+            <span class="section-eyebrow">
+                ALAMAT LENGKAP
+            </span>
+
+            <p>
+                2F42+XM6, Sawah, Bangsri, Kec. Jepon,
+                Kabupaten Blora, Jawa Tengah 58261.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
 
     {{-- TIKET MASUK / HTM --}}
 
@@ -256,6 +444,53 @@
 
     </section>
 
+@if ($tiketWahanas->isNotEmpty())
+    @php
+        $latestWahanas = $tiketWahanas->take(4);
+    @endphp
+
+    <section class="home-section public-container" id="wahana">
+        <div class="section-header">
+            <div>
+                <span class="section-eyebrow">PENGALAMAN</span>
+                <h2>Jelajahi Wahana</h2>
+            </div>
+        </div>
+
+        <div class="wahana-home-grid">
+            @foreach ($latestWahanas as $wahana)
+                <a href="{{ route('public.tiket-wahana.show', $wahana->id_tiket_wahana) }}" class="wahana-home-card">
+                    <div class="wahana-home-image">
+                        <img
+                            src="{{ $resolveHomeImage($wahana->gambar) ?: $homeImageFallback }}"
+                            alt="{{ $wahana->nama_wahana }}"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='{{ $homeImageFallback }}';"
+                        >
+                        <div class="wahana-overlay"></div>
+                        <div class="wahana-price">Rp {{ number_format($wahana->harga, 0, ',', '.') }}</div>
+                    </div>
+
+                    <div class="wahana-home-content">
+                        <span class="small-label">TIKET WAHANA</span>
+                        <h3>{{ $wahana->nama_wahana }}</h3>
+                        @if ($wahana->ketentuan)
+                            <p>{{ \Illuminate\Support\Str::limit($wahana->ketentuan, 85) }}</p>
+                        @endif
+                    </div>
+                </a>
+            @endforeach
+        </div>
+
+        <div class="section-more">
+            <a href="{{ route('public.tiket-wahana.index') }}" class="section-more-link">
+                <span>Wahana Lainnya</span>
+                <span>→</span>
+            </a>
+        </div>
+    </section>
+@endif
+
 @if ($paketBundlings->isNotEmpty())
     <section class="bundling-section">
         <div class="public-container">
@@ -320,53 +555,6 @@
                     <span>→</span>
                 </a>
             </div>
-        </div>
-    </section>
-@endif
-
-@if ($tiketWahanas->isNotEmpty())
-    @php
-        $latestWahanas = $tiketWahanas->take(4);
-    @endphp
-
-    <section class="home-section public-container" id="wahana">
-        <div class="section-header">
-            <div>
-                <span class="section-eyebrow">PENGALAMAN</span>
-                <h2>Jelajahi Wahana</h2>
-            </div>
-        </div>
-
-        <div class="wahana-home-grid">
-            @foreach ($latestWahanas as $wahana)
-                <a href="{{ route('public.tiket-wahana.show', $wahana->id_tiket_wahana) }}" class="wahana-home-card">
-                    <div class="wahana-home-image">
-                        <img
-                            src="{{ $resolveHomeImage($wahana->gambar) ?: $homeImageFallback }}"
-                            alt="{{ $wahana->nama_wahana }}"
-                            loading="lazy"
-                            onerror="this.onerror=null;this.src='{{ $homeImageFallback }}';"
-                        >
-                        <div class="wahana-overlay"></div>
-                        <div class="wahana-price">Rp {{ number_format($wahana->harga, 0, ',', '.') }}</div>
-                    </div>
-
-                    <div class="wahana-home-content">
-                        <span class="small-label">TIKET WAHANA</span>
-                        <h3>{{ $wahana->nama_wahana }}</h3>
-                        @if ($wahana->ketentuan)
-                            <p>{{ \Illuminate\Support\Str::limit($wahana->ketentuan, 85) }}</p>
-                        @endif
-                    </div>
-                </a>
-            @endforeach
-        </div>
-
-        <div class="section-more">
-            <a href="{{ route('public.tiket-wahana.index') }}" class="section-more-link">
-                <span>Wahana Lainnya</span>
-                <span>→</span>
-            </a>
         </div>
     </section>
 @endif
@@ -702,194 +890,6 @@
             <span>→</span>
 
         </a>
-
-    </div>
-
-</section>
-
-<section class="home-location" id="lokasi">
-
-    <div class="public-container">
-
-        <div class="location-header">
-
-            <div>
-
-                <span class="section-eyebrow">
-                    LOKASI KAMI
-                </span>
-
-                <h2>Temukan Noyo Gimbal</h2>
-
-                <p>
-                    Rencanakan perjalananmu dan nikmati
-                    pengalaman wisata bersama keluarga
-                    di Noyo Gimbal View.
-                </p>
-
-            </div>
-
-            <a
-                href="https://www.google.com/maps/dir/?api=1&destination=NOYO%20GIMBAL%20VIEW%2C%20Bangsri%2C%20Jepon%2C%20Blora"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="location-button"
-            >
-                <span>Petunjuk Arah</span>
-                <span>↗</span>
-            </a>
-
-        </div>
-
-        <div class="location-map">
-
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.145431476958!2d111.44944037381165!3d-6.9921463930089205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e77414ae0c51af5%3A0x158a10d73edbab!2sNOYO%20GIMBAL%20VIEW!5e0!3m2!1sid!2sid!4v1796316837853!5m2!1sid!2sid"
-                width="100%"
-                height="450"
-                style="border:0;"
-                allowfullscreen
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                title="Lokasi Noyo Gimbal View"
-            ></iframe>
-
-        </div>
-
-        <div class="home-address">
-
-            <span class="section-eyebrow">
-                ALAMAT LENGKAP
-            </span>
-
-            <p>
-                2F42+XM6, Sawah, Bangsri, Kec. Jepon,
-                Kabupaten Blora, Jawa Tengah 58261.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-{{-- KONTAK DAN JAM OPERASIONAL --}}
-
-<section class="home-contact public-container" id="kontak">
-
-    <div class="home-info-heading">
-
-        <span class="section-eyebrow">
-            INFORMASI KUNJUNGAN
-        </span>
-
-        <h2>Terhubung dengan Kami</h2>
-
-        <p>
-            Informasi jam operasional dan kontak
-            untuk membantu merencanakan kunjunganmu.
-        </p>
-
-    </div>
-
-    <div class="home-contact-grid">
-
-        {{-- JAM OPERASIONAL --}}
-
-        <article class="home-contact-card">
-
-            <div class="home-contact-icon">
-
-                <svg viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.6">
-
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="M12 7v5l3 2"/>
-
-                </svg>
-
-            </div>
-
-            <h3>Jam Operasional</h3>
-
-            <p>Senin – Minggu</p>
-
-            <strong>07.00 – 21.00 WIB</strong>
-
-        </article>
-
-        {{-- WHATSAPP --}}
-
-        <article class="home-contact-card">
-
-            <div class="home-contact-icon">
-
-                <svg viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.6">
-
-                    <path d="M20 11.5a8 8 0 0 1-8 8
-                             8.8 8.8 0 0 1-3.5-.8L4 20
-                             l1.3-4.5A8 8 0 1 1 20 11.5Z"/>
-
-                    <path d="m9 8 1 3-1 1
-                             3 3 1-1 3 1"/>
-
-                </svg>
-
-            </div>
-
-            <h3>WhatsApp</h3>
-
-            <p>0852-8194-8157</p>
-
-            <a
-                href="https://wa.me/6285281948157?text=Halo%20Noyo%20Gimbal%2C%20saya%20ingin%20bertanya%20tentang%20informasi%20kunjungan."
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Hubungi Kami ↗
-            </a>
-
-        </article>
-
-        {{-- INSTAGRAM --}}
-
-        <article class="home-contact-card">
-
-            <div class="home-contact-icon">
-
-                <svg viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="1.6">
-
-                    <rect x="3" y="3" width="18"
-                          height="18" rx="5"/>
-
-                    <circle cx="12" cy="12" r="4"/>
-                    <circle cx="17.5" cy="6.5" r=".8"/>
-
-                </svg>
-
-            </div>
-
-            <h3>Instagram</h3>
-
-            <p>{{ '@noyo_gimbal_view' }}</p>
-
-            <a
-                href="https://www.instagram.com/noyo_gimbal_view/"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Kunjungi Instagram ↗
-            </a>
-
-        </article>
 
     </div>
 
@@ -3231,6 +3231,44 @@
         padding:14px 0 18px;
         font-size:13px;
     }
+}
+
+/* Penyesuaian heading Lokasi Kami */
+#lokasi .location-header {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 22px;
+}
+
+#lokasi .location-header > div {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+#lokasi .location-header h2 {
+    margin: 12px 0 14px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(30px, 3.5vw, 44px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: normal;
+    color: #f8f4ed;
+}
+
+#lokasi .location-header p {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #a89988;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#lokasi .location-button {
+    width: fit-content;
+    align-self: center;
 }
 
 </style>

@@ -168,11 +168,11 @@
 
         .page-title{
             margin:0;
-            font-family:'Playfair Display',Georgia,serif;
-            font-size:clamp(40px,4vw,58px);
+            font-family:'Inter',sans-serif;
+            font-size:clamp(36px,4vw,56px);
             font-weight:700;
             line-height:1.08;
-            letter-spacing:-1.2px;
+            letter-spacing:-.7px;
         }
 
         .text-gradient{
