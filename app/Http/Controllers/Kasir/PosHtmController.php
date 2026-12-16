@@ -46,14 +46,54 @@ class PosHtmController extends Controller
         return Pesanan::query()->where('kode_pesanan', 'like', 'POSH-%')->where('id_user', auth('admin')->id());
     }
 
+    
     public function index(Request $request)
     {
         $search = trim((string) $request->input('search', ''));
-        $tikets = $this->tiket()->when($search !== '', fn ($q) => $q->where('nama_wahana', 'like', "%{$search}%"))->orderBy('nama_wahana')->get();
+
+        $tikets = $this->tiket()
+            ->when(
+                $search !== '',
+                fn ($q) => $q->where(
+                    'nama_wahana',
+                    'like',
+                    "%{$search}%"
+                )
+            )
+            ->orderBy('nama_wahana')
+            ->get();
+
         $cart = $this->getCart();
-        $total = collect($cart)->sum(fn ($item) => $item['harga'] * $item['qty']);
-        return view('kasir.pos-htm.index', compact('tikets', 'cart', 'total', 'search') + ['kasir' => auth('admin')->user(), 'outlet' => $this->outlet()]);
+
+        // Sinkronisasi harga dan nama tiket dari database.
+        foreach ($cart as $id => &$item) {
+            $tiket = $this->tiket()->find($id);
+
+            if ($tiket) {
+                $item['harga'] = (int) $tiket->harga;
+                $item['nama'] = $tiket->nama_wahana;
+            }
+        }
+
+        unset($item);
+
+        // Simpan harga terbaru ke session.
+        session()->put($this->cartKey(), $cart);
+        session()->save();
+
+        $total = collect($cart)->sum(
+            fn ($item) => (int) $item['harga'] * (int) $item['qty']
+        );
+
+        return view(
+            'kasir.pos-htm.index',
+            compact('tikets', 'cart', 'total', 'search') + [
+                'kasir' => auth('admin')->user(),
+                'outlet' => $this->outlet(),
+            ]
+        );
     }
+
 
     public function tambah(Request $request)
     {

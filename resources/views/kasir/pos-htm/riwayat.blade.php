@@ -547,48 +547,46 @@
     </style>
 <style>.summary{max-width:880px;margin:30px auto;padding:22px;background:#151515;border:1px solid #514735;border-radius:20px}.line{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #514735}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.actions a,.actions button{display:inline-block;text-decoration:none}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:15px;border-bottom:1px solid #514735}th{color:#a89988;font-size:12px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}.amount{color:#e2c997;font-size:24px;font-weight:700}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.filters input,.filters select{background:#1a1a1a;color:#f8f4ed;border:1px solid #514735;padding:12px;border-radius:9px}@media(max-width:600px){.cards{grid-template-columns:1fr}.summary{margin:20px 12px}.actions a,.actions form,.actions button{width:100%}}.detail-toggle{display:inline-flex;align-items:center;gap:8px;list-style:none;cursor:pointer;color:var(--accent);padding:10px;border:1px solid var(--border-gold);border-radius:9px;white-space:nowrap}.detail-toggle::-webkit-details-marker{display:none}.ticket-detail{margin-top:12px;padding:12px;background:var(--bg-soft);border:1px solid var(--border-gold);border-radius:10px;min-width:220px}.ticket-detail p{margin:7px 0;font-size:12px;color:var(--text-secondary)}.ticket-detail strong{color:var(--accent)}.ticket-detail h4{margin:0 0 10px}.detail-item+.detail-item{border-top:1px solid var(--border-gold);padding-top:12px;margin-top:12px}</style></head>
 
-<body><header class="topbar">
+<body>
+    
+    <header class="topbar">
         <div class="brand">
             Noyo <span>Gimbal</span>
         </div>
 
-        <div class="nav-right">
-            <span class="username">
-                {{ auth('admin')->user()?->nama ?? 'Kasir HTM' }}
-            </span>
+        <details class="nav-dropdown">
+            <summary>☰ Menu Fitur ▾</summary>
 
-            <details class="nav-dropdown">
-                <summary>
-                    <i class="fas fa-bars"></i>
-                    Menu Fitur
-                    <i class="fas fa-chevron-down"></i>
-                </summary>
+            <nav class="dropdown-content">
 
-                <nav class="dropdown-content">
-                    
                 <a href="{{ route('kasir.htm.pos') }}">
-                    <i class="fas fa-ticket"></i>
-                    Katalog HTM
-                </a>
-                
-                <a href="{{ route('kasir.htm.pos.riwayat') }}">
-                    <i class="fas fa-clock-rotate-left"></i>
-                    Riwayat Transaksi POS
+                    Katalog
                 </a>
 
-                    <a href="{{ route('kasir.wahana.satuan.index') }}">Pesanan Wahana</a>
-                    <a href="{{ route('kasir.wahana.riwayat.index') }}">Riwayat Verifikasi</a>
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit">
-                            <i class="fas fa-right-from-bracket"></i>
-                            Logout
-                        </button>
-                    </form>
-                </nav>
-            </details>
-        </div>
-    </header><main class="page">
+                <a href="{{ route('kasir.wahana.satuan.index') }}">
+                    Pesanan Wahana
+                </a>
+
+                <a href="{{ route('kasir.htm.pos.riwayat') }}">
+                    Riwayat Transaksi
+                </a>
+
+                <a href="{{ route('kasir.wahana.riwayat.index') }}">
+                    Riwayat Verifikasi
+                </a>
+
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit">
+                        Logout
+                    </button>
+                </form>
+
+            </nav>
+        </details>
+    </header>
+
+    <main class="page">
         <h1 style="font-family:Playfair Display">Riwayat Transaksi HTM</h1>
         <p>Pendapatan Hari Ini — {{ $tanggalPendapatan }} WIB</p>
         <div class="cards">@foreach(['Pendapatan QRIS'=>$totalQrisHariIni,'Pendapatan Cash'=>$totalCashHariIni,'Total Pendapatan'=>$totalPendapatanHariIni] as $label=>$nilai)<section class="panel"><p>{{ $label }}</p><strong class="amount">Rp {{ number_format($nilai,0,',','.') }}</strong></section>@endforeach</div>@if(session('error'))<div class="alert">{{ session('error') }}</div>

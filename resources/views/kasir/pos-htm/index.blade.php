@@ -548,48 +548,44 @@
 </head>
 
 <body>
+    
     <header class="topbar">
         <div class="brand">
             Noyo <span>Gimbal</span>
         </div>
 
-        <div class="nav-right">
-            <span class="username">
-                {{ $kasir?->nama ?? 'Kasir HTM' }}
-            </span>
+        <details class="nav-dropdown">
+            <summary>☰ Menu Fitur ▾</summary>
 
-            <details class="nav-dropdown">
-                <summary>
-                    <i class="fas fa-bars"></i>
-                    Menu Fitur
-                    <i class="fas fa-chevron-down"></i>
-                </summary>
+            <nav class="dropdown-content">
 
-                <nav class="dropdown-content">
-                    
                 <a href="{{ route('kasir.htm.pos') }}">
-                    <i class="fas fa-ticket"></i>
-                    Katalog HTM
-                </a>
-                
-                <a href="{{ route('kasir.htm.pos.riwayat') }}">
-                    <i class="fas fa-clock-rotate-left"></i>
-                    Riwayat Transaksi POS
+                    Katalog
                 </a>
 
-                    <a href="{{ route('kasir.wahana.satuan.index') }}">Pesanan Wahana</a>
-                    <a href="{{ route('kasir.wahana.riwayat.index') }}">Riwayat Verifikasi</a>
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit">
-                            <i class="fas fa-right-from-bracket"></i>
-                            Logout
-                        </button>
-                    </form>
-                </nav>
-            </details>
-        </div>
+                <a href="{{ route('kasir.wahana.satuan.index') }}">
+                    Pesanan Wahana
+                </a>
+
+                <a href="{{ route('kasir.htm.pos.riwayat') }}">
+                    Riwayat Transaksi
+                </a>
+
+                <a href="{{ route('kasir.wahana.riwayat.index') }}">
+                    Riwayat Verifikasi
+                </a>
+
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit">
+                        Logout
+                    </button>
+                </form>
+
+            </nav>
+        </details>
     </header>
+
 
     <main class="page">
 

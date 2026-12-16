@@ -471,10 +471,21 @@
     font-size: 11px;
 }
 
+
 .ticket-modal {
+    position: fixed !important;
+    left: 50% !important;
+    top: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+
     width: min(440px, calc(100% - 32px));
     max-height: calc(100vh - 32px);
     overflow-y: auto;
+
     padding: 28px;
     background: var(--panel);
     color: var(--cream);
@@ -488,6 +499,7 @@
     background: rgba(0,0,0,.78);
     backdrop-filter: blur(3px);
 }
+
 
 .ticket-modal-icon {
     display: grid;

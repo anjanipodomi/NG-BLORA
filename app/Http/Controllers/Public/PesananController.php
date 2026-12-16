@@ -83,9 +83,14 @@ class PesananController extends Controller
         }
 
         if (isset($cart[$key])) {
-            $cart[$key]['qty'] = min((int) ($cart[$key]['qty'] ?? 0) + $qty, 99);
-            $cart[$key]['harga'] = (int) ($cart[$key]['harga'] ?? $harga);
-            $cart[$key]['subtotal'] = $cart[$key]['harga'] * $cart[$key]['qty'];
+            $cart[$key]['qty'] = min(
+                (int) ($cart[$key]['qty'] ?? 0) + $qty,
+                99
+            );
+
+            $cart[$key]['harga'] = (int) $harga;
+            $cart[$key]['nama'] = $this->ambilNama($type, $product);
+            $cart[$key]['subtotal'] = $harga * $cart[$key]['qty'];
         } else {
             $cart[$key] = [
                 'key' => $key,
@@ -147,7 +152,7 @@ class PesananController extends Controller
 
         $key = $request->input('key');
         $qty = (int) $request->input('qty');
-        $cart = session()->get('keranjang', []);
+        $cart = $this->bersihkanPaketOutingDariKeranjang();
 
         if (!is_array($cart)) {
             $cart = [];
@@ -1150,7 +1155,7 @@ class PesananController extends Controller
     {
         return filter_var(config('services.midtrans.is_production', false), FILTER_VALIDATE_BOOLEAN);
     }
-
+    
     private function bersihkanPaketOutingDariKeranjang(): array
     {
         $cart = session()->get('keranjang', []);
@@ -1160,18 +1165,56 @@ class PesananController extends Controller
         }
 
         foreach ($cart as $key => $item) {
-            if (
-                is_array($item) &&
-                ($item['type'] ?? null) === 'bundling'
-            ) {
+            if (!is_array($item)) {
                 unset($cart[$key]);
+                continue;
             }
+
+            // Paket Outing tetap melalui formulir reservasi khusus.
+            if (($item['type'] ?? null) === 'bundling') {
+                unset($cart[$key]);
+                continue;
+            }
+
+            $type = $item['type'] ?? null;
+            $id = (int) ($item['id'] ?? 0);
+
+            if (
+                !in_array($type, ['menu', 'wahana', 'oleh_oleh'], true) ||
+                $id < 1
+            ) {
+                continue;
+            }
+
+            // Ambil harga terbaru dari database.
+            $product = $this->ambilProduk($type, $id);
+
+            // Produk yang tidak tersedia tidak diubah.
+            // Validasi checkout tetap akan menolaknya.
+            if (!$product) {
+                continue;
+            }
+
+            $hargaTerbaru = $this->ambilHarga($type, $product);
+
+            if ($hargaTerbaru === null || $hargaTerbaru < 0) {
+                continue;
+            }
+
+            $qty = max(1, min(99, (int) ($item['qty'] ?? 1)));
+
+            $cart[$key]['harga'] = $hargaTerbaru;
+            $cart[$key]['qty'] = $qty;
+            $cart[$key]['nama'] = $this->ambilNama($type, $product);
+            $cart[$key]['gambar'] = $this->ambilGambar($product);
+            $cart[$key]['subtotal'] = $hargaTerbaru * $qty;
         }
 
         session()->put('keranjang', $cart);
+        session()->save();
 
         return $cart;
-    }
+    }   
 
     private function keranjangValid(array $cart): bool
     {

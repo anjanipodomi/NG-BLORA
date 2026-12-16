@@ -1175,6 +1175,30 @@
             }
         }
 
+/* FIX INPUT HARGA MENU */
+.price-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.price-wrapper .price-prefix {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.price-wrapper .price-input {
+    width: 100%;
+    padding-left: 55px !important;
+    padding-right: 16px;
+    text-align: left;
+}
 </style>
 
 
