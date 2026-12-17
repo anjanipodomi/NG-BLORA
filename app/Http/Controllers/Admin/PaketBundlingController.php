@@ -23,7 +23,7 @@ class PaketBundlingController extends Controller
             ->latest('created_at')
             ->get();
 
-        return view('admin.paketbundling.index', compact('paketBundlings'));
+        return view('Admin.paketbundling.index', compact('paketBundlings'));
     }
 
     public function create(): View
@@ -38,7 +38,7 @@ class PaketBundlingController extends Controller
             ->orderBy('nama_wahana')
             ->get();
 
-        return view('admin.paketbundling.create', compact('menus', 'wahanas'));
+        return view('Admin.paketbundling.create', compact('menus', 'wahanas'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -159,7 +159,7 @@ class PaketBundlingController extends Controller
             ->get();
 
         return view(
-            'admin.paketbundling.edit',
+            'Admin.paketbundling.edit',
             compact('paketBundling', 'menus', 'wahanas')
         );
     }

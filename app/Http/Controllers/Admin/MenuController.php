@@ -205,7 +205,7 @@ class MenuController extends Controller
         */
 
         return view(
-            'admin.menu.index',
+            'Admin.menu.index',
             compact(
                 'menus',
                 'kategoriOptions',
@@ -228,7 +228,7 @@ class MenuController extends Controller
         $this->authorizeAdmin();
 
         return view(
-            'admin.menu.create'
+            'Admin.menu.create'
         );
     }
 
@@ -451,7 +451,7 @@ class MenuController extends Controller
 
 
         return view(
-            'admin.menu.show',
+            'Admin.menu.show',
             compact('menu')
         );
     }
@@ -473,7 +473,7 @@ class MenuController extends Controller
 
 
         return view(
-            'admin.menu.edit',
+            'Admin.menu.edit',
             compact('menu')
         );
     }

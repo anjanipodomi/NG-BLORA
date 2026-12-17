@@ -902,7 +902,7 @@ a{text-decoration:none;color:inherit}
         <span></span><span></span><span></span>
     </button>
 
-    @include('admin.partials.sidebar')
+    @include('Admin.partials.sidebar')
 
     <main class="admin-oleholeh-page">
 

@@ -30,7 +30,7 @@ class TiketWahanaController extends Controller
             ->get();
 
         return view(
-            'admin.tiket-wahana.index',
+            'Admin.tiket-wahana.index',
             compact('tiketWahanas', 'outlets')
         );
     }
@@ -50,7 +50,7 @@ class TiketWahanaController extends Controller
             ->get();
 
         return view(
-            'admin.tiket-wahana.create',
+            'Admin.tiket-wahana.create',
             compact('outlets')
         );
     }
@@ -190,7 +190,7 @@ class TiketWahanaController extends Controller
             ->get();
 
         return view(
-            'admin.tiket-wahana.edit',
+            'Admin.tiket-wahana.edit',
             compact('tiketWahana', 'outlets')
         );
     }

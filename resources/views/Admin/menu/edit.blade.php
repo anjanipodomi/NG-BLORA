@@ -1864,7 +1864,7 @@
 
     
 
-    @include('admin.partials.sidebar')
+    @include('Admin.partials.sidebar')
 
 
     

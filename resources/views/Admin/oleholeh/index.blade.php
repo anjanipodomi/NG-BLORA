@@ -1864,7 +1864,7 @@
 </button>
 
 
-@include('admin.partials.sidebar')
+@include('Admin.partials.sidebar')
 
 <main
     class="container-custom"

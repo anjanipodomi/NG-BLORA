@@ -45,7 +45,7 @@ class EventController extends Controller
             ->get();
 
         return view(
-            'admin.event.index',
+            'Admin.event.index',
             compact('events')
         );
     }
@@ -63,7 +63,7 @@ class EventController extends Controller
     {
         $this->authorizeAdmin();
 
-        return view('admin.event.create');
+        return view('Admin.event.create');
     }
 
 
@@ -300,7 +300,7 @@ class EventController extends Controller
         $event = $this->findUpcomingEvent($id);
 
         return view(
-            'admin.event.edit',
+            'Admin.event.edit',
             compact('event')
         );
     }

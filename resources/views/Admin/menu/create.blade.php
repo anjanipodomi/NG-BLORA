@@ -1613,7 +1613,7 @@
 </button>
 
 <div class="page-wrapper">
-@include('admin.partials.sidebar')
+@include('Admin.partials.sidebar')
 <main class="main-content">
 <div class="page-header">
 

@@ -24,7 +24,7 @@ class OlehOlehController extends Controller
             ->get();
 
         return view(
-            'admin.oleholeh.index',
+            'Admin.oleholeh.index',
             compact('olehOleh')
         );
     }
@@ -34,7 +34,7 @@ class OlehOlehController extends Controller
         $this->authorizeAdmin();
 
         return view(
-            'admin.oleholeh.create'
+            'Admin.oleholeh.create'
         );
     }
 
@@ -165,7 +165,7 @@ class OlehOlehController extends Controller
         );
 
         return view(
-            'admin.oleholeh.show',
+            'Admin.oleholeh.show',
             compact('olehOleh')
         );
     }
@@ -179,7 +179,7 @@ class OlehOlehController extends Controller
         );
 
         return view(
-            'admin.oleholeh.edit',
+            'Admin.oleholeh.edit',
             compact('olehOleh')
         );
     }

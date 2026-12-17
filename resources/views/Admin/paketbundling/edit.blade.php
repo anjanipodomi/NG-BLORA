@@ -1639,7 +1639,7 @@ textarea{
         <span></span><span></span><span></span>
     </button>
 
-    @include('admin.partials.sidebar')
+    @include('Admin.partials.sidebar')
 
     @php
         $paketId = $paketBundling->id_paket_bundling;

@@ -26,7 +26,7 @@ class AuthController extends Controller
 
     public function login()
     {
-        return view('admin.auth.login');
+        return view('Admin.auth.login');
     }
 
 
@@ -362,7 +362,7 @@ class AuthController extends Controller
         */
 
         return view(
-            'admin.dashboard',
+            'Admin.dashboard',
             [
 
                 'user' =>
