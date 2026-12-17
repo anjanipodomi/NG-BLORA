@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use Illuminate\Support\Facades\RateLimiter;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -67,6 +68,23 @@ class AuthController extends Controller
             ]
         );
 
+        // BRUTE FORCE PROTECTION
+        $rateLimitKey = 'admin-login:' . hash(
+            'sha256',
+            strtolower((string) $credentials['email']) . '|' . $request->ip()
+        );
+
+        if (RateLimiter::tooManyAttempts($rateLimitKey, 5)) {
+
+            $seconds = RateLimiter::availableIn($rateLimitKey);
+
+            return back()
+                ->withInput($request->only('email'))
+                ->with(
+                    'error',
+                    "Terlalu banyak percobaan login. Silakan coba lagi dalam {$seconds} detik."
+                );
+        }
 
         /*
         |--------------------------------------------------------------------------
@@ -104,6 +122,7 @@ class AuthController extends Controller
         */
 
         if (!$guard->attempt($credentials, $remember)) {
+            RateLimiter::hit($rateLimitKey, 60);
 
             return back()
                 ->withInput(
@@ -219,9 +238,11 @@ class AuthController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        return $this->redirectByRole(
-            $user->role
-        );
+        RateLimiter::clear($rateLimitKey);
+
+            return $this->redirectByRole(
+                $user->role
+            );
     }
 
 

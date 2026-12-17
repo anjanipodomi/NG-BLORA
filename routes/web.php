@@ -166,7 +166,9 @@ Route::controller(AuthController::class)->group(function () {
     Route::post(
         '/login',
         'authenticate'
-    )->name('login.process');
+    )
+        ->middleware('throttle:30,1')
+        ->name('login.process');
 
 });
 

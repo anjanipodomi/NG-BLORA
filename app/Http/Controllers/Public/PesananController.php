@@ -494,6 +494,34 @@ class PesananController extends Controller
             return response()->json(['message' => 'Invalid signature.'], 403);
         }
 
+        // Verifikasi status pembayaran langsung ke API Midtrans.
+        try {
+            $this->aturMidtrans();
+
+            $verifiedPayload = (array) Transaction::status($orderId);
+
+            if (
+                ($verifiedPayload['order_id'] ?? null) !== $orderId ||
+                !is_numeric($verifiedPayload['gross_amount'] ?? null) ||
+                !is_string($verifiedPayload['transaction_status'] ?? null)
+            ) {
+                return response()->json([
+                    'message' => 'Invalid transaction data.',
+                ], 422);
+            }
+
+            // Gunakan data resmi dari API Midtrans.
+            $payload = $verifiedPayload;
+            $grossAmount = $payload['gross_amount'];
+
+        } catch (\Throwable $e) {
+            report($e);
+
+            return response()->json([
+                'message' => 'Unable to verify transaction status.',
+            ], 503);
+        }
+
         if (isset($payload['currency']) && strtoupper((string) $payload['currency']) !== 'IDR') {
             return response()->json(['message' => 'Unsupported currency.'], 422);
         }
